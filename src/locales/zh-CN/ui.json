@@ -42,7 +42,8 @@
     "favorites": "收藏",
     "recent": "最近使用",
     "formula": "组合公式",
-    "custom": "自定义"
+    "custom": "自定义",
+    "keymap": "键盘图"
   },
   "modeTag": {
     "normal": "普通",
@@ -105,7 +106,10 @@
     "favorite": "{{mod}}+D 收藏",
     "select": "j/k 选择",
     "clear": "Esc 清空",
-    "typeToSearch": "输入关键词或按键即可搜索"
+    "typeToSearch": "输入关键词或按键即可搜索",
+    "keymapMove": "←→↑↓ 选择",
+    "keymapOpen": "Enter 详情",
+    "keymapType": "直接按键查看"
   },
   "settings": {
     "title": "设置",
@@ -203,8 +207,14 @@
       "help": "快捷键帮助",
       "escape": "分层退出：子页面 → 列表 → 清空搜索框 → 隐藏面板",
       "allOrigins": "所有字母的由来",
-      "collapse": "收起 / 展开分类和列表（会记住）"
-    }
+      "collapse": "收起 / 展开分类和列表（会记住）",
+      "keymap": "Vim 键盘图",
+      "keymapMove": "在键盘上移动（↑↓ 依次经过上半格、下半格）",
+      "keymapOpen": "打开 / 关闭气泡",
+      "keymapType": "直接跳到这个键并打开说明",
+      "keymapClose": "关闭气泡；再按返回"
+    },
+    "keymap": "键盘图"
   },
   "welcome": {
     "title": "VimTips 已在后台运行",
@@ -246,5 +256,39 @@
     "matrixTitle": "操作符 × 范围",
     "hint": "方向键或 hjkl 选择格子，Enter 打开对应命令；没有现成条目的组合会交给按键解析。",
     "noEntry": "按 Enter 解析"
+  },
+  "keymap": {
+    "title": "Vim 键盘图",
+    "intro": "每个键上半格是按住 Shift 的功能，下半格是直接按。颜色表示功能分类，点一下或直接按那个键查看详情。",
+    "close": "关闭（Esc）",
+    "examples": "常用例子",
+    "related": "相关条目",
+    "mnemonic": "记忆：",
+    "entersInsert": "进入插入模式",
+    "shift": "Shift + {{key}}",
+    "noExamples": "没有常用例子。",
+    "openEntry": "打开详情",
+    "cat": {
+      "motion": "移动",
+      "find": "查找",
+      "insert": "插入",
+      "change": "修改",
+      "delete": "删除",
+      "yank": "复制粘贴",
+      "undo": "撤销 / 重复",
+      "mode": "模式",
+      "register": "宏 / 标记 / 寄存器",
+      "prefix": "前缀键",
+      "other": "其他"
+    },
+    "arg": {
+      "motion": "后接范围（如 w、$、iw）",
+      "char": "后接一个字符",
+      "reg": "后接寄存器名（a–z）",
+      "mark": "后接标记名（a–z）",
+      "next": "再按一个键组成命令",
+      "pattern": "后接搜索内容，回车执行",
+      "cmd": "后接命令，回车执行"
+    }
   }
 }

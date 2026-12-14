@@ -8,10 +8,13 @@ import type { SearchOutput, SearchResult } from '../search/types';
 import { fill } from '../lib/format';
 import { buildMatrix, type FormulaCell } from './formula';
 import { favorites, recent } from './userdata.svelte';
+import { keyAt, type KeymapPos } from './keymap';
 
-export type View = 'list' | 'detail' | 'origin' | 'origins' | 'formula' | 'settings' | 'help' | 'welcome';
-/** 左栏顶部固定的三项 + 组合公式；之后是内容分类 id；有自定义条目时最后加一项「自定义」 */
-export const FIXED_CATEGORIES = ['all', 'favorites', 'recent', 'formula'] as const;
+export type View = 'list' | 'detail' | 'origin' | 'origins' | 'formula' | 'keymap' | 'settings' | 'help' | 'welcome';
+/** 左栏顶部固定的三项 + 组合公式 + 键盘图（后两项打开单独的页面）；之后是内容分类 id；有自定义条目时最后加一项「自定义」 */
+export const FIXED_CATEGORIES = ['all', 'favorites', 'recent', 'formula', 'keymap'] as const;
+/** 左栏里点了会打开单独页面、而不是筛选列表的项 */
+const PAGE_CATEGORIES: Partial<Record<string, View>> = { formula: 'formula', keymap: 'keymap' };
 export const CUSTOM_CATEGORY = 'custom';
 
 class AppStore {
@@ -47,6 +50,9 @@ class AppStore {
   formulaCol = $state(0);
   /** 字母由来索引里的选中项 */
   originsSelected = $state(0);
+  /** 键盘图：光标所在的键（默认在 d 上），以及气泡是否打开 */
+  keymapPos = $state<KeymapPos>({ row: 2, col: 2, upper: false });
+  keymapOpen = $state(false);
   /** user-entries.yaml 原文与路径 */
   userText = $state<string | null>(null);
   userPath = $state<string>('');
@@ -120,6 +126,7 @@ class AppStore {
       switch (this.category) {
         case 'all':
         case 'formula':
+        case 'keymap':
           return true;
         case 'favorites':
           return favorites.ids.includes(e.id);
@@ -339,8 +346,9 @@ class AppStore {
   }
 
   setCategory(id: string) {
-    if (id === 'formula') {
-      this.open('formula');
+    const page = PAGE_CATEGORIES[id];
+    if (page) {
+      this.open(page);
       return;
     }
     if (this.view !== 'list') this.toList();
@@ -350,7 +358,7 @@ class AppStore {
   }
 
   moveCategory(delta: number) {
-    const ids = this.categoryIds.filter((c) => c !== 'formula');
+    const ids = this.categoryIds.filter((c) => !PAGE_CATEGORIES[c]);
     const i = Math.max(0, ids.indexOf(this.category));
     this.setCategory(ids[(i + delta + ids.length) % ids.length]);
   }
@@ -434,6 +442,20 @@ class AppStore {
     return out.parse?.complete ? units.map((u) => u.sentence).filter(Boolean).join(' · ') : '';
   }
 
+  // ---------- 键盘图 ----------
+
+  /** 键盘图光标所在的按键 id */
+  get keymapKey(): string {
+    return keyAt(this.keymapPos);
+  }
+
+  /** 选中一个键；open 为 true 时打开气泡（点同一个已打开的键则关闭） */
+  selectKey(pos: KeymapPos, open: boolean | 'toggle' = true) {
+    const same = keyAt(pos) === this.keymapKey;
+    this.keymapPos = pos;
+    this.keymapOpen = open === 'toggle' ? !(same && this.keymapOpen) : open;
+  }
+
   entry(id: string | null): Entry | undefined {
     return id ? this.entryMap.get(id) : undefined;
   }
@@ -478,6 +500,10 @@ class AppStore {
 
   /** Esc 分层退出：其他视图 → 上一层；有字 → 清空；为空 → 隐藏（钉住时归还焦点） */
   async escape() {
+    if (this.view === 'keymap' && this.keymapOpen) {
+      this.keymapOpen = false;
+      return;
+    }
     if (this.view !== 'list') {
       this.back();
       return;

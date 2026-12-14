@@ -27,10 +27,11 @@ content/*.yaml ──build-content.ts──▶ src/generated/content-<语言>.js
 | **A. 系统层（Rust）** | `src-tauri/**`、`src/lib/backend.ts`、`src/lib/hotkey.ts`、`src/components/HotkeyRecorder.svelte` | IPC 命令和事件（见下表），`Settings` 结构 | M1、M3 的快捷键设置 / 开机自启、M4 安装包 |
 | **B. 内容数据** | `content/**`（条目、文字、语法词典的文字、同义词、组合公式文字） | 数据结构 `src/content/schema.ts`（与 C、D 共同维护） | M2 内容（约 150 条）→ 最终约 250 条 |
 | **C. 搜索与反查** | `src/search/**`、`content/grammar.yaml` 的结构、`tests/keyparse.test.ts`、`tests/exparse.test.ts`、`tests/keyword.test.ts`、`tests/search.test.ts`、`tests/detect.test.ts`、`tests/normalize.test.ts` | `search(query, ctx): SearchOutput`（`src/search/index.ts`）、类型 `src/search/types.ts` | M2 关键词搜索、M3 按键反查与命令行解析 |
-| **D. 前端界面** | `src/App.svelte`、`src/views/**`、`src/components/**`（HotkeyRecorder 除外）、`src/keyboard/**`、`src/stores/**`、`src/lib/i18n.svelte.ts`、`src/lib/markdown.ts`、`src/locales/**`、`src/styles.css`、`src/content/load.ts` | `app` store（`src/stores/app.svelte.ts`）、`ui.json` 的键名 | M2 列表 / 详情 / 国际化 / 输入法、M3 组合公式矩阵与设置页、M4 收藏 / 最近 / 自定义条目 |
+| **D. 前端界面** | `src/App.svelte`、`src/views/**`、`src/components/**`（HotkeyRecorder 除外）、`src/keyboard/**`、`src/stores/**`、`src/lib/i18n.svelte.ts`、`src/lib/markdown.ts`、`src/locales/**`、`src/styles.css`、`src/content/load.ts`、`tests/ui.test.ts`、`tests/keymap.test.ts` | `app` store（`src/stores/app.svelte.ts`）、`ui.json` 的键名 | M2 列表 / 详情 / 国际化 / 输入法、M3 组合公式矩阵与设置页、M4 收藏 / 最近 / 自定义条目 |
 | **共享（改动需在 PR 里说明）** | `src/content/schema.ts`、`src/content/types.ts`、`scripts/build-content.ts`、`package.json`、`docs/**` | — | — |
 
 说明：
+- 键盘图（`KeymapView.svelte`）的数据分两处：`src/stores/keymap.ts` 是与语言无关的部分（键盘布局、每个键的分类、后接参数、例子按键、相关条目 id），`src/locales/<语言>/keymap.json` 是文字（键上的短标签、说明、记忆法、例子说明），键名就是按键字符。`tests/keymap.test.ts` 检查两边一致、相关条目存在。
 - `src/locales/<语言>/ui.json` 由 D 维护，但 Rust 托盘菜单也读取其中 `tray.*`、`notify.*`、`language.name` 这几组键（构建时 `include_str!` 嵌入），改这几组键名要通知 A。
 - `content/grammar.yaml` 的**结构**由 C 决定（解析器要用），**含义文字**（`content/locales/*/grammar.yaml`）由 B 和 C 一起补。
 - 验收（检查）会话只读代码、跑检查、按方案文档的验收清单逐条核对，不直接改代码，问题以 PR 评论或 issue 形式反馈。

@@ -123,7 +123,7 @@
   .cats button { display: flex; justify-content: space-between; width: 100%; text-align: left; padding: 4px 8px; border-radius: 6px; }
   .cats button small { color: var(--muted); }
   .cats button.active { background: var(--selected); }
-  .cats button.fixed:nth-child(4) { margin-bottom: 4px; border-bottom: 1px dashed var(--border); border-radius: 6px 6px 0 0; }
+  .cats button.fixed:nth-child(5) { margin-bottom: 4px; border-bottom: 1px dashed var(--border); border-radius: 6px 6px 0 0; }
   .middle { overflow-y: auto; min-width: 0; }
   .results { list-style: none; margin: 0; padding: 4px; }
   .results button { display: flex; gap: 8px; align-items: center; width: 100%; padding: 5px 8px; border-radius: 6px; text-align: left; }
