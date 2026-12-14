@@ -53,6 +53,8 @@ export interface GrammarItem {
   arg?: 'char' | 'reg' | 'mark' | 'pattern';
   /** 整行类动作（如 j k G gg），影响操作范围的说明 */
   linewise?: boolean;
+  /** 执行后进入的模式（如 i → insert、v → visual），按键解析器据此解析后面的按键 */
+  enters?: 'insert' | 'replace' | 'visual' | 'visual-line' | 'visual-block' | 'normal';
   /** 当前语言的文字，字段因类别而异：name / move / move1 / target / target1 / sentence / sentenceReg / count */
   text: Record<string, string>;
 }
@@ -62,6 +64,14 @@ export interface ExCommand {
   name: string;
   /** 最短缩写，如 s */
   abbr: string;
+  /** 不写范围时的默认范围：line 当前行、all 全文；不写表示命令不作用于行 */
+  range?: 'line' | 'all';
+  /** 参数类型，见 content/grammar.yaml 开头的说明 */
+  arg?: 'sub' | 'global' | 'regcount' | 'address' | 'keys' | 'register' | 'shell' | 'file' | 'number' | 'options' | 'text';
+  /** 允许在命令名后加 ! */
+  bang?: boolean;
+  /** 选项（options）的类型 */
+  type?: 'bool' | 'number' | 'string';
   text: Record<string, string>;
 }
 
@@ -71,6 +81,8 @@ export interface Grammar {
   textobjects: GrammarItem[];
   /** 不带操作符的普通模式命令（x p u i a …） */
   normal: GrammarItem[];
+  /** 插入模式（和替换模式）里的按键（<C-w> <C-r> <Esc> …） */
+  insert: GrammarItem[];
   ex: ExCommand[];
   options: ExCommand[];
   /** :s 标志位 */

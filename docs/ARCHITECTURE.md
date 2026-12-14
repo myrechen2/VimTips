@@ -26,7 +26,7 @@ content/*.yaml ──build-content.ts──▶ src/generated/content-<语言>.js
 |---|---|---|---|
 | **A. 系统层（Rust）** | `src-tauri/**`、`src/lib/backend.ts`、`src/lib/hotkey.ts`、`src/components/HotkeyRecorder.svelte` | IPC 命令和事件（见下表），`Settings` 结构 | M1、M3 的快捷键设置 / 开机自启、M4 安装包 |
 | **B. 内容数据** | `content/**`（条目、文字、语法词典的文字、同义词、组合公式文字） | 数据结构 `src/content/schema.ts`（与 C、D 共同维护） | M2 内容（约 150 条）→ 最终约 250 条 |
-| **C. 搜索与反查** | `src/search/**`、`content/grammar.yaml` 的结构、`tests/keyparse.test.ts`、`tests/search.test.ts`、`tests/detect.test.ts`、`tests/normalize.test.ts` | `search(query, ctx): SearchOutput`（`src/search/index.ts`）、类型 `src/search/types.ts` | M2 关键词搜索、M3 按键反查与命令行解析 |
+| **C. 搜索与反查** | `src/search/**`、`content/grammar.yaml` 的结构、`tests/keyparse.test.ts`、`tests/exparse.test.ts`、`tests/keyword.test.ts`、`tests/search.test.ts`、`tests/detect.test.ts`、`tests/normalize.test.ts` | `search(query, ctx): SearchOutput`（`src/search/index.ts`）、类型 `src/search/types.ts` | M2 关键词搜索、M3 按键反查与命令行解析 |
 | **D. 前端界面** | `src/App.svelte`、`src/views/**`、`src/components/**`（HotkeyRecorder 除外）、`src/keyboard/**`、`src/stores/**`、`src/lib/i18n.svelte.ts`、`src/lib/markdown.ts`、`src/locales/**`、`src/styles.css`、`src/content/load.ts` | `app` store（`src/stores/app.svelte.ts`）、`ui.json` 的键名 | M2 列表 / 详情 / 国际化 / 输入法、M3 组合公式矩阵与设置页、M4 收藏 / 最近 / 自定义条目 |
 | **共享（改动需在 PR 里说明）** | `src/content/schema.ts`、`src/content/types.ts`、`scripts/build-content.ts`、`package.json`、`docs/**` | — | — |
 
@@ -56,7 +56,9 @@ search(query: string, ctx: SearchContext): SearchOutput
 
 - `KeyParse.units[].chips[]` 是解析卡片里的小块，`kind: 'unknown'` 显示为红色「未识别」。
 - `SearchResult.variantId` + `values` 用于预览里高亮变体（如「删除3行」高亮 `3dd`）。
-- 现状：精确匹配（`matchExact`）、模式判断、规范化已实现；**语法解析 `parseKeys`、命令行解析 `parseEx`、关键词打分（同义词、数字提示、Fuse 兜底）是桩**，见各文件 TODO。
+- `KeyParse.units[]` 还带 `source`（这条命令的原始按键）、`open`（进入插入模式后输入了文字但没按 Esc）、`grammar`（操作符 + 范围），供搜索内部使用，UI 可以忽略。
+- 按键反查的结果分数：整体精确匹配 100、多条命令时逐条精确匹配 80、语法匹配（条目 `grammar` 字段与解析出的操作符 + 范围相同）70、精确匹配条目的相关条目 30。
+- 语法词典的结构（`content/grammar.yaml` 开头有字段说明）：普通模式条目可带 `enters`（执行后进入的模式），另有 `insert` 一节放插入模式按键；命令行条目可带 `range`（默认范围）、`arg`（参数类型）、`bang`（允许 `!`）；选项条目带 `type`。
 
 ### IPC 接口（A ↔ D）
 

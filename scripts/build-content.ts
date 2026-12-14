@@ -45,13 +45,26 @@ const SPECIAL = new Set(['categories', 'grammar', 'formula', 'synonyms']);
 // ---------- 语言无关部分 ----------
 const categoryIds = check(z.array(z.string()), load(join(contentDir, 'categories.yaml')), join(contentDir, 'categories.yaml')) ?? [];
 
-const grammarItem = z.object({ key: z.string(), arg: z.enum(['char', 'reg', 'mark', 'pattern']).optional(), linewise: z.boolean().optional() });
-const exItem = z.object({ name: z.string(), abbr: z.string() });
+const grammarItem = z.object({
+  key: z.string(),
+  arg: z.enum(['char', 'reg', 'mark', 'pattern']).optional(),
+  linewise: z.boolean().optional(),
+  enters: z.enum(['insert', 'replace', 'visual', 'visual-line', 'visual-block', 'normal']).optional(),
+});
+const exItem = z.object({
+  name: z.string(),
+  abbr: z.string(),
+  range: z.enum(['line', 'all']).optional(),
+  arg: z.enum(['sub', 'global', 'regcount', 'address', 'keys', 'register', 'shell', 'file', 'number', 'options', 'text']).optional(),
+  bang: z.boolean().optional(),
+  type: z.enum(['bool', 'number', 'string']).optional(),
+});
 const grammarSchema = z.object({
   operators: z.array(grammarItem),
   motions: z.array(grammarItem),
   textobjects: z.array(grammarItem),
   normal: z.array(grammarItem),
+  insert: z.array(grammarItem).default([]),
   ex: z.array(exItem),
   options: z.array(exItem),
   flags: z.array(grammarItem),
@@ -61,6 +74,16 @@ const grammarFile = join(contentDir, 'grammar.yaml');
 const grammarDef = check(grammarSchema, load(grammarFile), grammarFile);
 for (const c of grammarDef?.ex ?? []) {
   if (!c.name.startsWith(c.abbr)) err(rel(grammarFile), `ex.${c.name}: 缩写 ${c.abbr} 必须是完整名的前缀`);
+  // 最短缩写规则下，输入这个缩写只能命中它自己
+  for (const d of grammarDef?.ex ?? []) {
+    if (d !== c && d.name.startsWith(c.abbr) && c.abbr.startsWith(d.abbr)) err(rel(grammarFile), `ex.${c.name}: 输入 ${c.abbr} 同时命中 ${d.name}`);
+  }
+}
+if (grammarDef) {
+  for (const s of ['operators', 'motions', 'textobjects', 'normal', 'insert', 'flags', 'regex'] as const) {
+    const keys = grammarDef[s].map((i) => i.key);
+    for (const k of keys.filter((k, i) => keys.indexOf(k) !== i)) err(rel(grammarFile), `${s}: 按键 ${k} 重复`);
+  }
 }
 
 const formulaFile = join(contentDir, 'formula.yaml');
@@ -147,7 +170,7 @@ function loadTexts(locale: Locale): Texts {
   }
   // 语法词典每一项都要有文字
   if (grammarDef) {
-    const sections = ['operators', 'motions', 'textobjects', 'normal', 'flags', 'regex'] as const;
+    const sections = ['operators', 'motions', 'textobjects', 'normal', 'insert', 'flags', 'regex'] as const;
     for (const s of sections) {
       for (const item of grammarDef[s]) {
         if (!(grammar[s] as Record<string, unknown> | undefined)?.[item.key]) err(`content/locales/${locale}/grammar.yaml`, `${s}.${item.key} 缺少文字`);
@@ -174,6 +197,7 @@ function buildGrammar(t: Texts): Grammar {
     motions: items('motions', d.motions),
     textobjects: items('textobjects', d.textobjects),
     normal: items('normal', d.normal),
+    insert: items('insert', d.insert),
     flags: items('flags', d.flags),
     regex: items('regex', d.regex),
     ex: d.ex.map((c) => ({ ...c, text: g.ex?.[c.name] ?? {} })),

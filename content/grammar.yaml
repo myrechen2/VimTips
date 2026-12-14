@@ -1,68 +1,351 @@
 # 语法词典（语言无关部分），供按键解析器（src/search/keyparse.ts、exparse.ts）使用。
-# 含义文字在 locales/<语言>/grammar.yaml，按同样的 key / name 组织。
-# 这是起步版本，由「搜索与反查」模块负责扩充到附录清单。
+# 含义文字在 locales/<语言>/grammar.yaml，按同样的 key / name 组织。结构由「搜索与反查」模块维护。
+#
+# 普通模式条目（operators / motions / textobjects / normal / insert / flags / regex）字段：
+#   key       按键，可以是多个按键，如 gU、<C-w>s
+#   arg       后面还要跟一个参数：char 单个字符、reg 寄存器名、mark 标记名、pattern 搜索模式（到 <CR> 为止）
+#   linewise  整行类动作（j k G gg …）
+#   enters    执行后进入的模式：insert 插入、replace 替换、visual / visual-line / visual-block 可视、normal 回到普通模式
+#
+# 命令行条目（ex）字段：
+#   name      完整命令名；abbr 最短缩写（输入必须是完整名的前缀且不短于缩写）
+#   range     不写范围时的默认范围：line 当前行、all 全文；不写表示命令不作用于行
+#   arg       参数类型：sub 替换、global 全局命令、regcount 寄存器和行数、address 目标行、keys 普通模式按键、
+#             register 寄存器、shell 外部命令、file 文件名、number 编号、options 选项、text 任意文字；不写表示没有参数
+#   bang      允许在命令名后加 !（含义见文字里的 sentenceBang）
+#
+# 选项条目（options）字段：name 完整名；abbr 缩写；type bool / number / string
 operators:
   - { key: d }
-  - { key: c }
-  - { key: y }
+  - { key: c, enters: insert }
+  - { key: "y" }
   - { key: ">" }
   - { key: "<" }
   - { key: "=" }
   - { key: gU }
   - { key: gu }
   - { key: "g~" }
+  - { key: gq }
+  - { key: "g?" }
+  - { key: "!" }
 motions:
   - { key: h }
   - { key: j, linewise: true }
   - { key: k, linewise: true }
   - { key: l }
+  - { key: <Space> }
+  - { key: <BS> }
   - { key: w }
   - { key: b }
   - { key: e }
+  - { key: ge }
+  - { key: W }
+  - { key: B }
+  - { key: E }
+  - { key: gE }
   - { key: "0" }
   - { key: "^" }
   - { key: "$" }
-  - { key: G, linewise: true }
-  - { key: gg, linewise: true }
+  - { key: g_ }
+  - { key: "|" }
   - { key: f, arg: char }
   - { key: t, arg: char }
+  - { key: F, arg: char }
+  - { key: T, arg: char }
+  - { key: ";" }
+  - { key: "," }
+  - { key: G, linewise: true }
+  - { key: gg, linewise: true }
+  - { key: H, linewise: true }
+  - { key: M, linewise: true }
+  - { key: L, linewise: true }
+  - { key: "+", linewise: true }
+  - { key: "-", linewise: true }
+  - { key: _, linewise: true }
+  - { key: <CR>, linewise: true }
+  - { key: "%" }
+  - { key: "(" }
+  - { key: ")" }
+  - { key: "{" }
+  - { key: "}" }
+  - { key: "n" }
+  - { key: "N" }
+  - { key: "*" }
+  - { key: "#" }
+  - { key: "'", arg: mark, linewise: true }
+  - { key: "`", arg: mark }
+  - { key: /, arg: pattern }
+  - { key: "?", arg: pattern }
 textobjects:
   - { key: iw }
   - { key: aw }
-  - { key: 'i"' }
-  - { key: 'a"' }
+  - { key: iW }
+  - { key: aW }
+  - { key: is }
+  - { key: as }
   - { key: ip }
   - { key: ap }
+  - { key: 'i"' }
+  - { key: 'a"' }
+  - { key: "i'" }
+  - { key: "a'" }
+  - { key: "i`" }
+  - { key: "a`" }
+  - { key: i( }
+  - { key: a( }
+  - { key: i) }
+  - { key: a) }
+  - { key: ib }
+  - { key: ab }
+  - { key: "i{" }
+  - { key: "a{" }
+  - { key: "i}" }
+  - { key: "a}" }
+  - { key: iB }
+  - { key: aB }
+  - { key: "i[" }
+  - { key: "a[" }
+  - { key: "i]" }
+  - { key: "a]" }
+  - { key: i< }
+  - { key: a< }
+  - { key: i> }
+  - { key: a> }
+  - { key: it }
+  - { key: at }
 normal:
+  # 删除、复制、粘贴
   - { key: x }
+  - { key: X }
+  - { key: D }
+  - { key: "Y" }
   - { key: p }
   - { key: P }
+  - { key: gp }
+  - { key: gP }
+  # 修改
+  - { key: s, enters: insert }
+  - { key: S, enters: insert }
+  - { key: C, enters: insert }
+  - { key: r, arg: char }
+  - { key: R, enters: replace }
+  - { key: "~" }
+  - { key: J }
+  - { key: gJ }
+  - { key: <C-a> }
+  - { key: <C-x> }
+  - { key: "&" }
+  # 撤销与重复
   - { key: u }
+  - { key: U }
+  - { key: <C-r> }
+  - { key: . }
+  # 进入插入模式
+  - { key: i, enters: insert }
+  - { key: I, enters: insert }
+  - { key: a, enters: insert }
+  - { key: A, enters: insert }
+  - { key: o, enters: insert }
+  - { key: O, enters: insert }
+  - { key: gi, enters: insert }
+  # 进入可视模式
+  - { key: v, enters: visual }
+  - { key: V, enters: visual-line }
+  - { key: <C-v>, enters: visual-block }
+  - { key: gv, enters: visual }
+  # 宏与标记
+  - { key: "q:" }
   - { key: q, arg: reg }
+  - { key: "@@" }
   - { key: "@", arg: reg }
+  - { key: m, arg: mark }
+  # 滚屏与跳转
+  - { key: zz }
+  - { key: zt }
+  - { key: zb }
+  - { key: <C-f> }
+  - { key: <C-b> }
+  - { key: <C-d> }
+  - { key: <C-u> }
+  - { key: <C-e> }
+  - { key: <C-y> }
+  - { key: <C-o> }
+  - { key: <C-i> }
+  - { key: <Tab> }
+  - { key: gd }
+  - { key: <C-g> }
+  # 窗口与标签页
+  - { key: <C-w>s }
+  - { key: <C-w>v }
+  - { key: <C-w>h }
+  - { key: <C-w>j }
+  - { key: <C-w>k }
+  - { key: <C-w>l }
+  - { key: <C-w>w }
+  - { key: <C-w>q }
+  - { key: <C-w>c }
+  - { key: <C-w>o }
+  - { key: <C-w>= }
+  - { key: <C-w>+ }
+  - { key: <C-w>- }
+  - { key: <C-w>> }
+  - { key: <C-w>< }
+  - { key: <C-w>_ }
+  - { key: <C-w>| }
+  - { key: <C-w>x }
+  - { key: gt }
+  - { key: gT }
+  # 文件与其他
+  - { key: ZZ }
+  - { key: ZQ }
+  - { key: Q }
+  - { key: <Esc> }
+# 插入模式（和替换模式）里的按键
+insert:
+  - { key: <C-w> }
+  - { key: <C-u> }
+  - { key: <C-h> }
+  - { key: <BS> }
+  - { key: <C-r>, arg: reg }
+  - { key: <C-o> }
+  - { key: <C-t> }
+  - { key: <C-d> }
+  - { key: <C-n> }
+  - { key: <C-p> }
+  - { key: <C-v>, arg: char }
+  - { key: <CR> }
+  - { key: <Tab> }
+  - { key: <Esc>, enters: normal }
+  - { key: "<C-[>", enters: normal }
+  - { key: <C-c>, enters: normal }
 ex:
-  - { name: substitute, abbr: s }
-  - { name: write, abbr: w }
-  - { name: quit, abbr: q }
-  - { name: wq, abbr: wq }
-  - { name: delete, abbr: d }
-  - { name: vsplit, abbr: vs }
-  - { name: set, abbr: se }
+  - { name: substitute, abbr: s, range: line, arg: sub }
+  - { name: "&", abbr: "&", range: line, arg: sub }
+  - { name: global, abbr: g, range: all, arg: global, bang: true }
+  - { name: vglobal, abbr: v, range: all, arg: global }
+  - { name: delete, abbr: d, range: line, arg: regcount }
+  - { name: yank, abbr: "y", range: line, arg: regcount }
+  - { name: copy, abbr: co, range: line, arg: address }
+  - { name: t, abbr: t, range: line, arg: address }
+  - { name: move, abbr: m, range: line, arg: address }
+  - { name: normal, abbr: norm, range: line, arg: keys, bang: true }
+  - { name: join, abbr: j, range: line, bang: true }
+  - { name: put, abbr: pu, range: line, arg: register, bang: true }
+  - { name: ">", abbr: ">", range: line }
+  - { name: "<", abbr: "<", range: line }
+  - { name: "!", abbr: "!", arg: shell }
+  - { name: sort, abbr: sor, range: all, arg: text, bang: true }
+  - { name: retab, abbr: ret, range: all, arg: number }
+  - { name: write, abbr: w, range: all, arg: file, bang: true }
+  - { name: wq, abbr: wq, range: all, arg: file, bang: true }
+  - { name: xit, abbr: x, range: all, arg: file, bang: true }
+  - { name: exit, abbr: exi, range: all, arg: file, bang: true }
+  - { name: update, abbr: up, range: all, arg: file, bang: true }
+  - { name: saveas, abbr: sav, arg: file, bang: true }
+  - { name: wall, abbr: wa, bang: true }
+  - { name: quit, abbr: q, bang: true }
+  - { name: qall, abbr: qa, bang: true }
+  - { name: quitall, abbr: quita, bang: true }
+  - { name: wqall, abbr: wqa, bang: true }
+  - { name: xall, abbr: xa, bang: true }
+  - { name: edit, abbr: e, arg: file, bang: true }
+  - { name: read, abbr: r, range: line, arg: file }
+  - { name: split, abbr: sp, arg: file }
+  - { name: vsplit, abbr: vs, arg: file }
+  - { name: new, abbr: new, arg: file }
+  - { name: vnew, abbr: vne, arg: file }
+  - { name: close, abbr: clo, bang: true }
+  - { name: only, abbr: on, bang: true }
+  - { name: tabnew, abbr: tabnew, arg: file }
+  - { name: tabedit, abbr: tabe, arg: file }
+  - { name: tabclose, abbr: tabc, bang: true }
+  - { name: tabnext, abbr: tabn, arg: number }
+  - { name: tabprevious, abbr: tabp, arg: number }
+  - { name: ls, abbr: ls }
+  - { name: buffers, abbr: buffers }
+  - { name: bnext, abbr: bn, bang: true }
+  - { name: bprevious, abbr: bp, bang: true }
+  - { name: buffer, abbr: b, arg: number, bang: true }
+  - { name: bdelete, abbr: bd, arg: number, bang: true }
+  - { name: set, abbr: se, arg: options }
+  - { name: setlocal, abbr: setl, arg: options }
+  - { name: nohlsearch, abbr: noh }
+  - { name: registers, abbr: reg, arg: text }
+  - { name: display, abbr: di, arg: text }
+  - { name: marks, abbr: marks, arg: text }
+  - { name: syntax, abbr: sy, arg: text }
+  - { name: undo, abbr: u }
+  - { name: redo, abbr: red }
+  - { name: help, abbr: h, arg: text }
+  - { name: visual, abbr: vi, arg: file, bang: true }
 options:
-  - { name: number, abbr: nu }
-  - { name: paste, abbr: paste }
-  - { name: hlsearch, abbr: hls }
-  - { name: ignorecase, abbr: ic }
+  - { name: number, abbr: nu, type: bool }
+  - { name: relativenumber, abbr: rnu, type: bool }
+  - { name: paste, abbr: paste, type: bool }
+  - { name: hlsearch, abbr: hls, type: bool }
+  - { name: incsearch, abbr: is, type: bool }
+  - { name: ignorecase, abbr: ic, type: bool }
+  - { name: smartcase, abbr: scs, type: bool }
+  - { name: list, abbr: list, type: bool }
+  - { name: wrap, abbr: wrap, type: bool }
+  - { name: expandtab, abbr: et, type: bool }
+  - { name: autoindent, abbr: ai, type: bool }
+  - { name: cursorline, abbr: cul, type: bool }
+  - { name: ruler, abbr: ru, type: bool }
+  - { name: showcmd, abbr: sc, type: bool }
+  - { name: spell, abbr: spell, type: bool }
+  - { name: readonly, abbr: ro, type: bool }
+  - { name: tabstop, abbr: ts, type: number }
+  - { name: shiftwidth, abbr: sw, type: number }
+  - { name: softtabstop, abbr: sts, type: number }
+  - { name: textwidth, abbr: tw, type: number }
+  - { name: scrolloff, abbr: so, type: number }
+  - { name: fileformat, abbr: ff, type: string }
+  - { name: fileencoding, abbr: fenc, type: string }
+  - { name: encoding, abbr: enc, type: string }
+  - { name: filetype, abbr: ft, type: string }
+  - { name: backspace, abbr: bs, type: string }
+  - { name: mouse, abbr: mouse, type: string }
+  - { name: clipboard, abbr: cb, type: string }
+  - { name: syntax, abbr: syn, type: string }
+# :s 的标志位
 flags:
+  - { key: "&" }
   - { key: g }
   - { key: c }
+  - { key: e }
   - { key: i }
   - { key: I }
   - { key: "n" }
-  - { key: e }
+# 搜索模式里常用的正则写法（默认 magic 模式）。[] 代表方括号字符集合，\{ 代表 \{n,m} 次数
 regex:
   - { key: '\c' }
+  - { key: '\C' }
   - { key: '\<' }
   - { key: '\>' }
   - { key: '\s' }
+  - { key: '\S' }
+  - { key: '\d' }
+  - { key: '\D' }
+  - { key: '\w' }
+  - { key: '\W' }
+  - { key: '\a' }
   - { key: '\+' }
+  - { key: '\=' }
+  - { key: '\?' }
+  - { key: '\{' }
+  - { key: '\|' }
+  - { key: '\(' }
+  - { key: '\)' }
+  - { key: '\zs' }
+  - { key: '\ze' }
+  - { key: '\n' }
+  - { key: '\t' }
+  - { key: '\v' }
+  - { key: '\V' }
+  - { key: "^" }
+  - { key: "$" }
+  - { key: . }
+  - { key: "*" }
+  - { key: "~" }
+  - { key: "[]" }
