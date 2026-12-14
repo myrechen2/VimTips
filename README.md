@@ -6,7 +6,7 @@
 - 默认快捷键：Windows `Alt+V`（被占用时自动改用 `Alt+Shift+V`），macOS `⌃⌥V`（备选 `⌃⌥⇧V`）
 - 界面和内容支持中文 / English，`Ctrl+L`（macOS `⌘L`）即时切换
 
-> 当前状态：**开发中（骨架阶段）**。系统层（快捷键、托盘、弹出 / 隐藏 / 钉住）已写完，内容只有少量示例条目，按键语法解析和命令行解析还是占位实现。模块划分见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+> 当前状态：**v0.1.0 已发布，真机测试中**。需求与实现方案见 [docs/SPEC.md](docs/SPEC.md)，开发过程和已知问题见 [docs/DEVLOG.md](docs/DEVLOG.md)，模块划分见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 ## 技术栈
 
@@ -146,6 +146,9 @@ Mod 在 Windows 上是 Ctrl，在 macOS 上是 ⌘。
 
 Windows：`%APPDATA%\VimTips\`；macOS：`~/Library/Application Support/VimTips/`。里面有 `settings.json`（设置）、`favorites.json`（收藏）、`recent.json`（最近使用）、`user-entries.yaml`（自定义条目）。
 
-## 参与开发
+## 文档
 
-见 [CONTRIBUTING.md](CONTRIBUTING.md) 和 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+- [docs/SPEC.md](docs/SPEC.md)：需求与实现方案
+- [docs/DEVLOG.md](docs/DEVLOG.md)：开发记录（需求确认、模块并行开发、合并问题、验收结果、已知问题）
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：架构与模块划分
+- [CONTRIBUTING.md](CONTRIBUTING.md)：参与开发（分支、PR、提交前检查）
