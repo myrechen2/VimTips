@@ -1,0 +1,26 @@
+delete.line:
+  title: 删除（剪切）当前行
+  summary: 删除光标所在的整行。删掉的内容存进寄存器，可以用 p 粘贴，所以它就是剪切。
+  keywords: [删除行, 删一行, 剪切行, 删除多行, 删掉整行]
+  variants:
+    count: 从当前行开始删除 {n} 行
+    to-file-end: 从当前行删除到文件末尾
+  examples:
+    - keys: 3dd
+      before: "第1行\n▌第2行\n第3行\n第4行\n第5行"
+      after: "第1行\n▌第5行"
+  origin:
+    - key: d
+      kind: etymology
+      word: delete
+      note: d 是 delete 的首字母。
+  pitfalls:
+    - 删除的内容会覆盖无名寄存器，之前复制的内容要用 "0p 才能粘贴回来。
+delete.to-file-end:
+  title: 删除到文件末尾
+  summary: 删除从当前行到最后一行的全部内容（整行删除）。
+  keywords: [删除到末尾, 删到文件尾, 删除后面所有行]
+delete.all:
+  title: 清空全文
+  summary: 删除文件里的所有行。ggdG 先跳到第一行再删到最后一行；:%d 用命令行一步完成。
+  keywords: [删除全部, 清空文件, 删除所有内容, 全部删除]

@@ -1,0 +1,10 @@
+# Synonym groups: the query is expanded before matching. The first word of each group is the canonical one.
+- [delete, remove, erase, cut]
+- [copy, yank]
+- [paste, put]
+- [jump, go, goto, move]
+- [undo, revert]
+- [all, whole, entire, everything]
+- [save, write]
+- [quit, exit, close]
+- [split, window]

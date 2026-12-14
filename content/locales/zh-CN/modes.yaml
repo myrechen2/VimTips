@@ -1,0 +1,4 @@
+modes.visual-block:
+  title: 进入可视块模式
+  summary: 按 Ctrl+v 按矩形（列）选择文本，底部显示 -- VISUAL BLOCK --。
+  keywords: [可视块, 块选择, 列选择, 矩形选择]

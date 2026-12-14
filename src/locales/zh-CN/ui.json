@@ -1,0 +1,134 @@
+{
+  "language": { "name": "中文" },
+  "tray": {
+    "showWithHotkey": "显示面板（{{hotkey}}）",
+    "showNoHotkey": "显示面板",
+    "pin": "钉住面板",
+    "language": "语言",
+    "settings": "设置…",
+    "autostart": "开机自启",
+    "about": "关于 VimTips",
+    "quit": "退出",
+    "tooltip": "VimTips：按 {{hotkey}} 打开",
+    "tooltipFailed": "VimTips：快捷键注册失败，点击托盘菜单打开",
+    "hotkeyFailed": "⚠ 快捷键注册失败，点此去设置"
+  },
+  "notify": {
+    "fallbackTitle": "VimTips 已改用备用快捷键",
+    "fallbackBody": "当前快捷键：{{hotkey}}",
+    "failedTitle": "VimTips 快捷键注册失败",
+    "failedBody": "可以从托盘菜单打开面板，并在设置里换一个快捷键。",
+    "attemptFailed": "{{hotkey}}：{{reason}}"
+  },
+  "search": {
+    "placeholder": "搜索操作，如「删除多行」，或输入按键如 dG、:%s",
+    "modeKeyword": "关键词",
+    "modeKeys": "按键",
+    "modeBoth": "关键词 + 按键",
+    "forced": "（已锁定，Mod+M 切换）",
+    "noResults": "没有找到相关命令",
+    "parseTitle": "按键解析",
+    "unknown": "未识别"
+  },
+  "category": {
+    "all": "全部",
+    "favorites": "收藏",
+    "recent": "最近使用",
+    "formula": "组合公式"
+  },
+  "modeTag": {
+    "normal": "普通",
+    "insert": "插入",
+    "visual": "可视",
+    "visual-line": "可视行",
+    "visual-block": "可视块",
+    "cmdline": "命令行"
+  },
+  "level": { "basic": "基础", "common": "常用", "advanced": "进阶" },
+  "preview": {
+    "variants": "变体",
+    "examples": "例子",
+    "empty": "选择一条命令查看说明"
+  },
+  "detail": {
+    "variants": "所有写法",
+    "examples": "例子",
+    "before": "操作前",
+    "after": "操作后",
+    "origin": "字母由来与记忆方法",
+    "etymology": "词源",
+    "mnemonic": "记忆法",
+    "pitfalls": "常见误区",
+    "related": "相关条目",
+    "details": "说明"
+  },
+  "status": {
+    "move": "↑↓ 选择",
+    "open": "Enter 详情",
+    "copy": "{{mod}}+Enter 复制按键",
+    "category": "Tab 切换分类",
+    "help": "F1 帮助",
+    "back": "Esc 返回",
+    "scroll": "j/k 滚动",
+    "nextPrev": "n/p 下一条/上一条",
+    "yank": "y 复制按键",
+    "pinned": "已钉住",
+    "copied": "已复制 {{keys}}",
+    "favorited": "已收藏",
+    "unfavorited": "已取消收藏"
+  },
+  "settings": {
+    "title": "设置",
+    "hotkey": {
+      "label": "全局快捷键",
+      "record": "点击后按下组合键",
+      "recording": "请按下组合键（Esc 取消，Backspace 恢复默认）",
+      "needModifier": "必须包含至少一个修饰键",
+      "conflict": "可能与「{{label}}」冲突，仍可保存",
+      "inUse": "该组合已被其他程序占用：{{reason}}",
+      "failed": "注册失败：{{reason}}",
+      "saved": "已保存，正在使用 {{hotkey}}",
+      "test": "按一下试试",
+      "testing": "请切到别的窗口，按一下新快捷键（剩余 {{seconds}} 秒）",
+      "verified": "已验证：快捷键可以正常唤出面板",
+      "notVerified": "10 秒内没有收到按键，可能被其他程序拦截",
+      "reset": "恢复默认"
+    },
+    "language": "语言",
+    "languageSystem": "跟随系统",
+    "autostart": "开机自启",
+    "position": "弹出位置",
+    "positionCenter": "鼠标所在屏幕居中",
+    "positionLast": "上次位置",
+    "size": "面板大小",
+    "opacity": "钉住时不透明度",
+    "theme": "主题",
+    "themeSystem": "跟随系统",
+    "themeLight": "浅色",
+    "themeDark": "深色",
+    "fontSize": "字号",
+    "showAdvanced": "显示「进阶」条目",
+    "recent": "记录最近使用",
+    "clearRecent": "清空最近使用",
+    "compact": "钉住时使用紧凑模式",
+    "userEntries": "自定义条目",
+    "openUserEntries": "打开自定义文件",
+    "reloadUserEntries": "重新加载",
+    "userEntriesLoaded": "已加载 {{count}} 条自定义条目",
+    "userEntriesError": "第 {{line}} 行：{{message}}"
+  },
+  "help": {
+    "title": "快捷键帮助",
+    "about": "关于",
+    "version": "版本 {{version}}",
+    "dataDir": "数据目录：{{dir}}"
+  },
+  "welcome": {
+    "title": "VimTips 已在后台运行",
+    "hotkey": "在任何地方按 {{hotkey}} 打开这个面板，再按一次或按 Esc 关闭。",
+    "noHotkey": "快捷键注册失败，可以从托盘图标打开面板，并在设置里换一个快捷键。",
+    "autostartQuestion": "要开机自动启动吗？",
+    "yes": "开启（Y）",
+    "no": "暂不（N）"
+  }
+}

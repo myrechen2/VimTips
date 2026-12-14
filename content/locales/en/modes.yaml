@@ -1,0 +1,4 @@
+modes.visual-block:
+  title: Enter Visual Block mode
+  summary: Ctrl+v selects a rectangle (columns); the bottom line shows -- VISUAL BLOCK --.
+  keywords: [visual block, block select, column select]

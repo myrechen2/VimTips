@@ -1,0 +1,84 @@
+# 语法词典含义（中文）。字段说明：
+#   operators: name 名称；sentence 句子模板，{target} 为操作范围；sentenceReg 带寄存器时的模板
+#   motions:   name；move / move1 单独作为移动（有 / 无次数）；target / target1 作为操作范围（有 / 无次数）
+#   normal:    name；count 带次数的说明；sentenceReg 带寄存器
+operators:
+  d: { name: 删除, sentence: "删除{target}" }
+  c: { name: 修改, sentence: "删除{target}并进入插入模式" }
+  y: { name: 复制, sentence: "复制{target}", sentenceReg: "把{target}复制到寄存器 {reg}" }
+  ">": { name: 向右缩进, sentence: "把{target}向右缩进" }
+  "<": { name: 向左缩进, sentence: "把{target}向左缩进" }
+  "=": { name: 自动缩进, sentence: "自动缩进{target}" }
+  gU: { name: 转大写, sentence: "把{target}转成大写" }
+  gu: { name: 转小写, sentence: "把{target}转成小写" }
+  "g~": { name: 切换大小写, sentence: "切换{target}的大小写" }
+motions:
+  h: { name: 左, move: "向左移动 {n} 个字符", move1: 向左移动一个字符, target: "光标左边的 {n} 个字符", target1: 光标左边的一个字符 }
+  j: { name: 下, move: "向下移动 {n} 行", move1: 向下移动一行, target: "当前行和下面 {n} 行", target1: 当前行和下一行 }
+  k: { name: 上, move: "向上移动 {n} 行", move1: 向上移动一行, target: "当前行和上面 {n} 行", target1: 当前行和上一行 }
+  l: { name: 右, move: "向右移动 {n} 个字符", move1: 向右移动一个字符, target: "光标处起 {n} 个字符", target1: 光标处的字符 }
+  w: { name: 单词, move: "向后移动 {n} 个单词", move1: 移到下一个单词开头, target: "光标后的 {n} 个单词", target1: 光标到下一个单词开头 }
+  b: { name: 前一个单词, move: "向前移动 {n} 个单词", move1: 移到当前或上一个单词开头, target: "光标前的 {n} 个单词", target1: 光标到前一个单词开头 }
+  e: { name: 单词结尾, move: "移到第 {n} 个单词结尾", move1: 移到单词结尾, target: "光标到第 {n} 个单词结尾", target1: 光标到单词结尾 }
+  "0": { name: 行首, move1: 移到行首（第一列）, target1: 光标到行首 }
+  "^": { name: 行首非空字符, move1: 移到行首第一个非空字符, target1: 光标到行首第一个非空字符 }
+  "$": { name: 行尾, move: "移到下面第 {n} 行的行尾", move1: 移到行尾, target: "光标到下面第 {n} 行行尾", target1: 光标到行尾 }
+  G: { name: 文件最后一行, move: "跳到第 {n} 行", move1: 跳到文件最后一行, target: "当前行到第 {n} 行", target1: 当前行到文件最后一行 }
+  gg: { name: 文件第一行, move: "跳到第 {n} 行", move1: 跳到文件第一行, target: "当前行到第 {n} 行", target1: 当前行到文件第一行 }
+  f: { name: 找字符, move: "向右找第 {n} 个字符 {char}", move1: "向右跳到字符 {char} 上", target: "光标到右边第 {n} 个 {char}（含）", target1: "光标到右边的 {char}（含）" }
+  t: { name: 找到字符前, move: "向右跳到第 {n} 个 {char} 前面", move1: "向右跳到字符 {char} 前面", target: "光标到右边第 {n} 个 {char} 之前", target1: "光标到右边的 {char} 之前" }
+textobjects:
+  iw: { name: 光标所在的单词 }
+  aw: { name: 光标所在的单词及后面的空格 }
+  'i"': { name: 双引号里的内容 }
+  'a"': { name: 双引号里的内容连同引号 }
+  ip: { name: 当前段落 }
+  ap: { name: 当前段落及后面的空行 }
+normal:
+  x: { name: 删除光标处的字符, count: "删除光标处起 {n} 个字符" }
+  p: { name: 粘贴到光标后, count: "粘贴到光标后 {n} 次", sentenceReg: "把寄存器 {reg} 的内容粘贴到光标后" }
+  P: { name: 粘贴到光标前, count: "粘贴到光标前 {n} 次", sentenceReg: "把寄存器 {reg} 的内容粘贴到光标前" }
+  u: { name: 撤销, count: "撤销 {n} 次" }
+  q: { name: "开始录制宏到寄存器 {reg}" }
+  "@": { name: "执行寄存器 {reg} 里的宏", count: "执行寄存器 {reg} 里的宏 {n} 次" }
+ex:
+  substitute: { name: 替换 }
+  write: { name: 保存 }
+  quit: { name: 退出 }
+  wq: { name: 保存并退出 }
+  delete: { name: 删除行 }
+  vsplit: { name: 左右分屏 }
+  set: { name: 设置选项 }
+options:
+  number: { name: 显示行号 }
+  paste: { name: 粘贴模式（粘贴时不自动缩进） }
+  hlsearch: { name: 高亮所有搜索匹配 }
+  ignorecase: { name: 搜索时忽略大小写 }
+flags:
+  g: { name: 每行所有匹配都替换（不加只替换每行第一个） }
+  c: { name: 每处替换前逐个确认 }
+  i: { name: 忽略大小写 }
+  I: { name: 区分大小写 }
+  "n": { name: 只统计匹配次数，不替换 }
+  e: { name: 没有匹配时不报错 }
+regex:
+  '\c': { name: 忽略大小写 }
+  '\<': { name: 单词开头 }
+  '\>': { name: 单词结尾 }
+  '\s': { name: 空白字符（空格或 Tab） }
+  '\+': { name: 前一项出现一次或多次 }
+phrases:
+  register: "寄存器 {reg}"
+  count: "{n} 次"
+  line: 当前行
+  lines: "从当前行开始的 {n} 行"
+  withRegister: "{text}（使用寄存器 {reg}）"
+  unknown: 未识别
+  rangeAll: 全文所有行
+  rangeCurrent: 当前行
+  rangeLast: 最后一行
+  rangeLine: "第 {n} 行"
+  rangeFromTo: "{a}到{b}"
+  rangeVisual: 可视模式选中的行
+  searchForward: "向下搜索 {pattern}"
+  searchBackward: "向上搜索 {pattern}"

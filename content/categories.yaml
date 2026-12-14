@@ -1,0 +1,18 @@
+# 17 个内容分类，按「我想做什么」划分。顺序即左栏顺序。名称和说明在 locales/<语言>/categories.yaml。
+- modes
+- insert
+- move
+- jump
+- delete
+- copy
+- change
+- undo
+- search
+- visual
+- textobj
+- register
+- macro
+- file
+- window
+- settings
+- rescue

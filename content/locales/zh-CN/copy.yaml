@@ -1,0 +1,16 @@
+copy.line:
+  title: 复制当前行
+  summary: 把光标所在的整行复制到寄存器，之后用 p 粘贴到下一行。
+  keywords: [复制行, 复制一行, 复制多行, 拷贝行]
+  variants:
+    count: 从当前行开始复制 {n} 行
+    register: 把当前行复制到寄存器 {reg}
+  origin:
+    - key: y
+      kind: etymology
+      word: yank
+      note: y 来自 yank（拽出来），Vi 里「复制」叫 yank。
+copy.all:
+  title: 复制全文
+  summary: 复制文件里的所有行。ggyG 先跳到第一行再复制到最后一行；:%y 用命令行一步完成。
+  keywords: [复制全部, 全选复制, 复制整个文件]

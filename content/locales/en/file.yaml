@@ -1,0 +1,4 @@
+file.save-quit:
+  title: Save and quit
+  summary: Writes the file and quits Vim. :x and ZZ only write when there are changes.
+  keywords: [save and quit, write quit, save exit]

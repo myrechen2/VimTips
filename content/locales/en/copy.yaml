@@ -1,0 +1,16 @@
+copy.line:
+  title: Yank (copy) the current line
+  summary: Copies the whole line under the cursor into a register; p then puts it below.
+  keywords: [copy line, yank line, copy lines]
+  variants:
+    count: Yank {n} lines starting at the current line
+    register: Yank the current line into register {reg}
+  origin:
+    - key: y
+      kind: etymology
+      word: yank
+      note: y comes from yank, Vi's word for copy.
+copy.all:
+  title: Copy the whole file
+  summary: Yanks every line. ggyG jumps to the first line and yanks to the last; :%y does it in one command.
+  keywords: [copy all, yank all, copy whole file]

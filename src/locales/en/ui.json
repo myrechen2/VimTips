@@ -1,0 +1,134 @@
+{
+  "language": { "name": "English" },
+  "tray": {
+    "showWithHotkey": "Show panel ({{hotkey}})",
+    "showNoHotkey": "Show panel",
+    "pin": "Pin panel",
+    "language": "Language",
+    "settings": "Settings…",
+    "autostart": "Start at login",
+    "about": "About VimTips",
+    "quit": "Quit",
+    "tooltip": "VimTips: press {{hotkey}} to open",
+    "tooltipFailed": "VimTips: hotkey registration failed, open from the tray menu",
+    "hotkeyFailed": "⚠ Hotkey registration failed, click to fix"
+  },
+  "notify": {
+    "fallbackTitle": "VimTips switched to the fallback hotkey",
+    "fallbackBody": "Current hotkey: {{hotkey}}",
+    "failedTitle": "VimTips could not register a hotkey",
+    "failedBody": "Open the panel from the tray menu and pick another hotkey in Settings.",
+    "attemptFailed": "{{hotkey}}: {{reason}}"
+  },
+  "search": {
+    "placeholder": "Search an action like \"delete lines\", or type keys like dG, :%s",
+    "modeKeyword": "Keyword",
+    "modeKeys": "Keys",
+    "modeBoth": "Keyword + keys",
+    "forced": "(locked, Mod+M to switch)",
+    "noResults": "No matching commands",
+    "parseTitle": "Key breakdown",
+    "unknown": "not recognized"
+  },
+  "category": {
+    "all": "All",
+    "favorites": "Favorites",
+    "recent": "Recent",
+    "formula": "The formula"
+  },
+  "modeTag": {
+    "normal": "Normal",
+    "insert": "Insert",
+    "visual": "Visual",
+    "visual-line": "V-Line",
+    "visual-block": "V-Block",
+    "cmdline": "Cmdline"
+  },
+  "level": { "basic": "Basic", "common": "Common", "advanced": "Advanced" },
+  "preview": {
+    "variants": "Variants",
+    "examples": "Examples",
+    "empty": "Select a command to see what it does"
+  },
+  "detail": {
+    "variants": "All forms",
+    "examples": "Examples",
+    "before": "Before",
+    "after": "After",
+    "origin": "Where the letters come from",
+    "etymology": "Etymology",
+    "mnemonic": "Mnemonic",
+    "pitfalls": "Common pitfalls",
+    "related": "Related",
+    "details": "Details"
+  },
+  "status": {
+    "move": "↑↓ select",
+    "open": "Enter details",
+    "copy": "{{mod}}+Enter copy keys",
+    "category": "Tab category",
+    "help": "F1 help",
+    "back": "Esc back",
+    "scroll": "j/k scroll",
+    "nextPrev": "n/p next/prev",
+    "yank": "y copy keys",
+    "pinned": "Pinned",
+    "copied": "Copied {{keys}}",
+    "favorited": "Added to favorites",
+    "unfavorited": "Removed from favorites"
+  },
+  "settings": {
+    "title": "Settings",
+    "hotkey": {
+      "label": "Global hotkey",
+      "record": "Click, then press a key combination",
+      "recording": "Press a combination (Esc cancels, Backspace resets to default)",
+      "needModifier": "Must include at least one modifier key",
+      "conflict": "May conflict with \"{{label}}\"; you can still save it",
+      "inUse": "Already used by another program: {{reason}}",
+      "failed": "Registration failed: {{reason}}",
+      "saved": "Saved, now using {{hotkey}}",
+      "test": "Try it",
+      "testing": "Switch to another window and press the new hotkey ({{seconds}}s left)",
+      "verified": "Verified: the hotkey opens the panel",
+      "notVerified": "No key press within 10 seconds; another program may be intercepting it",
+      "reset": "Reset to default"
+    },
+    "language": "Language",
+    "languageSystem": "Follow system",
+    "autostart": "Start at login",
+    "position": "Popup position",
+    "positionCenter": "Centered on the screen with the mouse",
+    "positionLast": "Last position",
+    "size": "Panel size",
+    "opacity": "Opacity when pinned",
+    "theme": "Theme",
+    "themeSystem": "Follow system",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "fontSize": "Font size",
+    "showAdvanced": "Show \"Advanced\" entries",
+    "recent": "Remember recent items",
+    "clearRecent": "Clear recent items",
+    "compact": "Compact mode when pinned",
+    "userEntries": "Custom entries",
+    "openUserEntries": "Open custom file",
+    "reloadUserEntries": "Reload",
+    "userEntriesLoaded": "Loaded {{count}} custom entries",
+    "userEntriesError": "Line {{line}}: {{message}}"
+  },
+  "help": {
+    "title": "Keyboard shortcuts",
+    "about": "About",
+    "version": "Version {{version}}",
+    "dataDir": "Data folder: {{dir}}"
+  },
+  "welcome": {
+    "title": "VimTips is running in the background",
+    "hotkey": "Press {{hotkey}} anywhere to open this panel; press it again or Esc to close.",
+    "noHotkey": "The hotkey could not be registered. Open the panel from the tray icon and pick another hotkey in Settings.",
+    "autostartQuestion": "Start VimTips automatically at login?",
+    "yes": "Yes (Y)",
+    "no": "Not now (N)"
+  }
+}

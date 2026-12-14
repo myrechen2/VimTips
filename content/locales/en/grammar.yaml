@@ -1,0 +1,81 @@
+# Grammar meanings (English). See locales/zh-CN/grammar.yaml for the field descriptions.
+operators:
+  d: { name: delete, sentence: "delete {target}" }
+  c: { name: change, sentence: "delete {target} and enter Insert mode" }
+  y: { name: yank (copy), sentence: "yank (copy) {target}", sentenceReg: "yank {target} into register {reg}" }
+  ">": { name: indent right, sentence: "indent {target} to the right" }
+  "<": { name: indent left, sentence: "indent {target} to the left" }
+  "=": { name: auto-indent, sentence: "auto-indent {target}" }
+  gU: { name: uppercase, sentence: "make {target} uppercase" }
+  gu: { name: lowercase, sentence: "make {target} lowercase" }
+  "g~": { name: toggle case, sentence: "toggle the case of {target}" }
+motions:
+  h: { name: left, move: "move {n} characters left", move1: move one character left, target: "the {n} characters left of the cursor", target1: the character left of the cursor }
+  j: { name: down, move: "move {n} lines down", move1: move one line down, target: "the current line and {n} lines below", target1: the current line and the next one }
+  k: { name: up, move: "move {n} lines up", move1: move one line up, target: "the current line and {n} lines above", target1: the current line and the previous one }
+  l: { name: right, move: "move {n} characters right", move1: move one character right, target: "{n} characters from the cursor", target1: the character under the cursor }
+  w: { name: word, move: "move forward {n} words", move1: move to the start of the next word, target: "the next {n} words", target1: from the cursor to the start of the next word }
+  b: { name: back a word, move: "move back {n} words", move1: move to the start of this or the previous word, target: "the {n} words before the cursor", target1: from the cursor back to the start of the word }
+  e: { name: end of word, move: "move to the end of the {n}th word", move1: move to the end of the word, target: "from the cursor to the end of the {n}th word", target1: from the cursor to the end of the word }
+  "0": { name: line start, move1: move to the first column, target1: from the cursor to the start of the line }
+  "^": { name: first non-blank, move1: move to the first non-blank character, target1: from the cursor to the first non-blank character }
+  "$": { name: end of line, move: "move to the end of the line {n} lines down", move1: move to the end of the line, target: "from the cursor to the end of the line {n} lines down", target1: from the cursor to the end of the line }
+  G: { name: last line, move: "go to line {n}", move1: go to the last line, target: "from the current line to line {n}", target1: from the current line to the end of the file }
+  gg: { name: first line, move: "go to line {n}", move1: go to the first line, target: "from the current line to line {n}", target1: from the current line to the start of the file }
+  f: { name: find character, move: "jump to the {n}th {char} to the right", move1: "jump onto the next {char} to the right", target: "from the cursor up to and including the {n}th {char}", target1: "from the cursor up to and including the next {char}" }
+  t: { name: till character, move: "jump to just before the {n}th {char}", move1: "jump to just before the next {char}", target: "from the cursor up to the {n}th {char}", target1: "from the cursor up to the next {char}" }
+textobjects:
+  iw: { name: the word under the cursor }
+  aw: { name: the word under the cursor plus trailing space }
+  'i"': { name: the text inside double quotes }
+  'a"': { name: the text inside double quotes plus the quotes }
+  ip: { name: the current paragraph }
+  ap: { name: the current paragraph plus the blank line after it }
+normal:
+  x: { name: delete the character under the cursor, count: "delete {n} characters from the cursor" }
+  p: { name: put (paste) after the cursor, count: "put after the cursor {n} times", sentenceReg: "put register {reg} after the cursor" }
+  P: { name: put (paste) before the cursor, count: "put before the cursor {n} times", sentenceReg: "put register {reg} before the cursor" }
+  u: { name: undo, count: "undo {n} times" }
+  q: { name: "start recording a macro into register {reg}" }
+  "@": { name: "run the macro in register {reg}", count: "run the macro in register {reg} {n} times" }
+ex:
+  substitute: { name: substitute }
+  write: { name: write (save) }
+  quit: { name: quit }
+  wq: { name: write and quit }
+  delete: { name: delete lines }
+  vsplit: { name: vertical split }
+  set: { name: set an option }
+options:
+  number: { name: show line numbers }
+  paste: { name: paste mode (no auto-indent while pasting) }
+  hlsearch: { name: highlight all search matches }
+  ignorecase: { name: ignore case when searching }
+flags:
+  g: { name: replace every match in the line (otherwise only the first) }
+  c: { name: confirm each replacement }
+  i: { name: ignore case }
+  I: { name: match case }
+  "n": { name: only count matches, do not replace }
+  e: { name: no error when nothing matches }
+regex:
+  '\c': { name: ignore case }
+  '\<': { name: start of a word }
+  '\>': { name: end of a word }
+  '\s': { name: a whitespace character (space or Tab) }
+  '\+': { name: one or more of the previous item }
+phrases:
+  register: "register {reg}"
+  count: "{n} times"
+  line: the current line
+  lines: "{n} lines starting at the current line"
+  withRegister: "{text} (using register {reg})"
+  unknown: not recognized
+  rangeAll: all lines
+  rangeCurrent: the current line
+  rangeLast: the last line
+  rangeLine: "line {n}"
+  rangeFromTo: "{a} to {b}"
+  rangeVisual: the lines selected in Visual mode
+  searchForward: "search down for {pattern}"
+  searchBackward: "search up for {pattern}"

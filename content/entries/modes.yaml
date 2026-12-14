@@ -1,0 +1,6 @@
+- id: modes.visual-block
+  categories: [modes, visual]
+  mode: normal
+  level: common
+  keys: ["<C-v>"]
+  related: [visual.block-insert]

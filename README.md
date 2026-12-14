@@ -1,0 +1,107 @@
+# VimTips
+
+常驻后台的 Vim 速查面板。在终端里用 Vim 时按一下全局快捷键，面板弹出，输入「删除多行」或 `dG` 立刻看到答案，按 Esc 回到终端继续编辑。整个过程只用键盘。
+
+- 支持 Windows 10/11、macOS 13 及以上
+- 默认快捷键：Windows `Alt+V`（被占用时自动改用 `Alt+Shift+V`），macOS `⌃⌥V`（备选 `⌃⌥⇧V`）
+- 界面和内容支持中文 / English，`Ctrl+L`（macOS `⌘L`）即时切换
+
+> 当前状态：**开发中（骨架阶段）**。系统层（快捷键、托盘、弹出 / 隐藏 / 钉住）已写完，内容只有少量示例条目，按键语法解析和命令行解析还是占位实现。模块划分见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+
+## 技术栈
+
+Tauri 2（Rust 系统层）+ Svelte 5 + TypeScript + Vite。内容数据用 YAML 编写，构建时校验并转成 JSON。
+
+## 准备环境
+
+两个平台都需要：
+
+1. **Node.js 20 或以上**（自带 npm）：https://nodejs.org/
+2. **Rust**（stable）：https://rustup.rs/ ，装完后终端里 `rustc --version` 能看到版本号即可。
+
+### Windows 额外需要
+
+- **Microsoft C++ 生成工具**：安装 [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)，勾选「使用 C++ 的桌面开发」。
+- **WebView2**：Windows 10/11 一般已预装；没有的话装 [WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。
+
+### macOS 额外需要
+
+- **Xcode 命令行工具**：终端执行 `xcode-select --install`。
+
+## 开发运行
+
+```bash
+git clone https://github.com/myrechen2/VimTips.git
+cd VimTips
+npm install
+npm run tauri dev
+```
+
+第一次编译 Rust 依赖需要几分钟。启动后：
+
+- 首次启动会弹出一次面板，提示当前快捷键并询问是否开机自启；之后程序只在托盘（macOS 菜单栏）显示图标。
+- 在任意窗口按快捷键弹出面板，再按一次或按 Esc 隐藏。
+
+只想调界面、不需要系统层时，可以直接 `npm run dev`，用浏览器打开 http://localhost:1420 （此时后端是 mock）。
+
+## 打包
+
+在哪个系统上打包就出哪个系统的安装包（Tauri 不支持从 Windows 交叉编译 Mac 版）：
+
+```bash
+npm run tauri build
+```
+
+产物位置：
+
+| 平台 | 产物 |
+|---|---|
+| Windows | `src-tauri/target/release/bundle/nsis/VimTips_0.1.0_x64-setup.exe`（安装包）；也可以直接拷贝 `src-tauri/target/release/vimtips.exe` 作为免安装版 |
+| macOS | `src-tauri/target/release/bundle/macos/VimTips.app`（拖进「应用程序」）和 `bundle/dmg/*.dmg` |
+
+### 关于未签名提示
+
+本项目只给自己用，不做代码签名：
+
+- **macOS**：在自己的 Mac 上构建并运行，不会有安全提示（本机编译的 App 没有隔离属性）。打包时已自动做临时（ad-hoc）签名，Apple 芯片可以正常运行。只有从浏览器、AirDrop、聊天软件拿到的包才会被拦：macOS 15 起要到「系统设置 → 隐私与安全性」点「仍要打开」。
+- **Windows**：本机构建运行无提示；从网上下载的安装包会出现 SmartScreen「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」。
+
+本工具的全局快捷键和焦点归还都不需要「辅助功能」或「输入监控」权限，所以每次重新构建后也不用重新授权。
+
+## 测试与检查
+
+```bash
+npm run content   # 内容校验，失败即退出
+npm run check     # 类型检查
+npm test          # 单元测试（搜索、解析、内容包）
+cd src-tauri && cargo test
+```
+
+## 使用
+
+| 按键 | 作用 |
+|---|---|
+| 直接输入 | 搜索：中文 / 英文关键词，或按键如 `dG`、`3yy`、`:%s/a/b/g` |
+| ↑ ↓ / Ctrl+P Ctrl+N / Ctrl+K Ctrl+J | 上下选择 |
+| Enter | 打开详情（Esc、h 或 Backspace 返回） |
+| Mod+Enter | 复制选中条目的按键 |
+| Tab / Shift+Tab | 切换分类 |
+| Mod+0 … Mod+9 | 跳到第 n 个分类 |
+| Mod+G | 组合公式 |
+| Mod+M | 锁定搜索模式（关键词 / 按键） |
+| Mod+D | 收藏 / 取消收藏 |
+| Mod+T | 钉住 / 取消钉住（钉住后切走不隐藏） |
+| Mod+L | 中英文切换 |
+| Mod+, | 设置 |
+| F1 | 快捷键帮助 |
+| Esc | 分层退出：详情 → 列表 → 清空搜索框 → 隐藏面板 |
+
+Mod 在 Windows 上是 Ctrl，在 macOS 上是 ⌘。
+
+## 数据位置
+
+Windows：`%APPDATA%\VimTips\`；macOS：`~/Library/Application Support/VimTips/`。里面有 `settings.json`（设置）、`favorites.json`（收藏）、`recent.json`（最近使用）、`user-entries.yaml`（自定义条目）。
+
+## 参与开发
+
+见 [CONTRIBUTING.md](CONTRIBUTING.md) 和 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。

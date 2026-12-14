@@ -1,0 +1,27 @@
+/* 全局样式：跟随系统深浅色，设置里可强制浅色 / 深色 */
+:root {
+  --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, 'Microsoft YaHei Mono', monospace;
+  --sans: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.panel, .panel[data-theme='light'] {
+  --bg: #ffffff; --fg: #1f2328; --muted: #6e7781; --border: #d0d7de; --card: #f6f8fa; --kbd-bg: #f3f4f6;
+  --selected: #dbeafe; --highlight: #fef3c7; --accent: #16a34a; --accent-fg: #fff;
+  --ok: #15803d; --ok-bg: #dcfce7; --warn: #a16207; --warn-bg: #fef9c3; --danger: #b91c1c; --danger-bg: #fee2e2;
+}
+.panel[data-theme='dark'] {
+  --bg: #161b22; --fg: #e6edf3; --muted: #8b949e; --border: #30363d; --card: #0d1117; --kbd-bg: #21262d;
+  --selected: #1f3a5f; --highlight: #3d3200; --accent: #3fb950; --accent-fg: #0d1117;
+  --ok: #3fb950; --ok-bg: #12261b; --warn: #d29922; --warn-bg: #2d2200; --danger: #f85149; --danger-bg: #3a1214;
+}
+@media (prefers-color-scheme: dark) {
+  .panel[data-theme='system'] {
+    --bg: #161b22; --fg: #e6edf3; --muted: #8b949e; --border: #30363d; --card: #0d1117; --kbd-bg: #21262d;
+    --selected: #1f3a5f; --highlight: #3d3200; --accent: #3fb950; --accent-fg: #0d1117;
+    --ok: #3fb950; --ok-bg: #12261b; --warn: #d29922; --warn-bg: #2d2200; --danger: #f85149; --danger-bg: #3a1214;
+  }
+}
+/* 窗口是透明的，圆角由 .panel 画出来 */
+html, body { margin: 0; background: transparent; font-family: var(--sans); overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+input, select { font: inherit; color: inherit; }
+* { box-sizing: border-box; }

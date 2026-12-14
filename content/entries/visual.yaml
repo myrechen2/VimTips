@@ -1,0 +1,6 @@
+- id: visual.block-insert
+  categories: [visual]
+  mode: visual-block
+  level: common
+  keys: ["<C-v>{motion}I{text}<Esc>"]
+  related: [modes.visual-block]

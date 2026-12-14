@@ -1,0 +1,4 @@
+file.save-quit:
+  title: 保存并退出
+  summary: 保存文件后退出 Vim。:x 和 ZZ 只在有修改时才写盘。
+  keywords: [保存退出, 存盘退出, 保存并关闭]

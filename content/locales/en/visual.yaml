@@ -1,0 +1,11 @@
+visual.block-insert:
+  title: Insert on many lines at once (block insert)
+  summary: Select the same column on several lines with Ctrl+v, press I, type, and press Esc; the text appears on every line.
+  keywords: [multi-line insert, column edit, insert on every line]
+  details: |
+    1. Put the cursor where the text should go on the first line and press Ctrl+v.
+    2. Extend the selection down with j or 5j.
+    3. Press capital I and type (only the first line shows it).
+    4. Press Esc and the text appears on every selected line.
+  pitfalls:
+    - It must be capital I; lowercase i starts a text object in Visual mode.

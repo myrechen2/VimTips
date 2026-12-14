@@ -1,0 +1,6 @@
+- id: file.save-quit
+  categories: [file]
+  mode: cmdline
+  level: basic
+  keys: [":wq", ":x", "ZZ"]
+  related: []

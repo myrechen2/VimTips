@@ -1,0 +1,10 @@
+title: "The formula: Vim commands are composed"
+sections:
+  - heading: Normal mode formula
+    body: '["register][count]operator[count]range. The operator says what to do (d delete, c change, y yank, > indent, gU uppercase); the range says where (a motion like w $ G, or a text object like iw i").'
+  - heading: Doubling an operator means the whole line
+    body: dd deletes a line, yy yanks a line, cc rewrites a line, >> indents a line. Add a count for more lines; 3dd deletes 3 lines.
+  - heading: Capital letters often mean "to end of line" or "backwards"
+    body: D is d$, C is c$, Y yanks the whole line, P puts before the cursor.
+  - heading: Command-line formula
+    body: ":[range]command. % is the whole file, 1,10 is lines 1 to 10, '<,'> is the Visual selection. For example :%d deletes everything and :1,10y yanks lines 1 to 10."

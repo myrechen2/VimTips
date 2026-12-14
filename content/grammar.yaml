@@ -1,0 +1,68 @@
+# 语法词典（语言无关部分），供按键解析器（src/search/keyparse.ts、exparse.ts）使用。
+# 含义文字在 locales/<语言>/grammar.yaml，按同样的 key / name 组织。
+# 这是起步版本，由「搜索与反查」模块负责扩充到附录清单。
+operators:
+  - { key: d }
+  - { key: c }
+  - { key: y }
+  - { key: ">" }
+  - { key: "<" }
+  - { key: "=" }
+  - { key: gU }
+  - { key: gu }
+  - { key: "g~" }
+motions:
+  - { key: h }
+  - { key: j, linewise: true }
+  - { key: k, linewise: true }
+  - { key: l }
+  - { key: w }
+  - { key: b }
+  - { key: e }
+  - { key: "0" }
+  - { key: "^" }
+  - { key: "$" }
+  - { key: G, linewise: true }
+  - { key: gg, linewise: true }
+  - { key: f, arg: char }
+  - { key: t, arg: char }
+textobjects:
+  - { key: iw }
+  - { key: aw }
+  - { key: 'i"' }
+  - { key: 'a"' }
+  - { key: ip }
+  - { key: ap }
+normal:
+  - { key: x }
+  - { key: p }
+  - { key: P }
+  - { key: u }
+  - { key: q, arg: reg }
+  - { key: "@", arg: reg }
+ex:
+  - { name: substitute, abbr: s }
+  - { name: write, abbr: w }
+  - { name: quit, abbr: q }
+  - { name: wq, abbr: wq }
+  - { name: delete, abbr: d }
+  - { name: vsplit, abbr: vs }
+  - { name: set, abbr: se }
+options:
+  - { name: number, abbr: nu }
+  - { name: paste, abbr: paste }
+  - { name: hlsearch, abbr: hls }
+  - { name: ignorecase, abbr: ic }
+flags:
+  - { key: g }
+  - { key: c }
+  - { key: i }
+  - { key: I }
+  - { key: "n" }
+  - { key: e }
+regex:
+  - { key: '\c' }
+  - { key: '\<' }
+  - { key: '\>' }
+  - { key: '\s' }
+  - { key: '\+' }

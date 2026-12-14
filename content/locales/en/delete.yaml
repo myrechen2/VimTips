@@ -1,0 +1,26 @@
+delete.line:
+  title: Delete (cut) the current line
+  summary: Deletes the whole line under the cursor. The text goes into a register so p can put it back, which makes it a cut.
+  keywords: [delete line, cut line, remove line, delete lines]
+  variants:
+    count: Delete {n} lines starting at the current line
+    to-file-end: Delete from the current line to the end of the file
+  examples:
+    - keys: 3dd
+      before: "line 1\n▌line 2\nline 3\nline 4\nline 5"
+      after: "line 1\n▌line 5"
+  origin:
+    - key: d
+      kind: etymology
+      word: delete
+      note: d stands for delete.
+  pitfalls:
+    - Deleting overwrites the unnamed register; use "0p to put what you yanked before.
+delete.to-file-end:
+  title: Delete to the end of the file
+  summary: Deletes every line from the current one to the last one.
+  keywords: [delete to end, delete rest of file]
+delete.all:
+  title: Clear the whole file
+  summary: Deletes every line. ggdG jumps to the first line and deletes to the last; :%d does it in one command.
+  keywords: [delete all, clear file, delete everything]

@@ -1,0 +1,21 @@
+- id: copy.line
+  categories: [copy]
+  mode: normal
+  level: basic
+  keys: ["yy", "Y"]
+  variants:
+    - id: count
+      keys: "{n}yy"
+      example: "3yy"
+    - id: register
+      keys: '"{reg}yy'
+      example: '"ayy'
+  related: [delete.line, copy.all]
+  grammar: { operator: y, range: line }
+
+- id: copy.all
+  categories: [copy]
+  mode: normal
+  level: common
+  keys: ["ggyG", ":%y"]
+  related: [copy.line, delete.all]

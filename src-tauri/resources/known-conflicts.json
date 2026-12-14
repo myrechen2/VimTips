@@ -1,0 +1,24 @@
+{
+  "$comment": "已知冲突清单：录入快捷键时若命中则给出黄色提示，但允许保存。accelerator 用 Tauri / global-hotkey 的写法。可自行扩充。",
+  "windows": [
+    { "accelerator": "Super+L", "label": { "zh-CN": "Windows 锁屏（Win+L）", "en": "Windows lock screen (Win+L)" } },
+    { "accelerator": "Super+D", "label": { "zh-CN": "Windows 显示桌面（Win+D）", "en": "Windows show desktop (Win+D)" } },
+    { "accelerator": "Control+Alt+Delete", "label": { "zh-CN": "Windows 安全选项（Ctrl+Alt+Del）", "en": "Windows security screen (Ctrl+Alt+Del)" } },
+    { "accelerator": "F12", "label": { "zh-CN": "F12 被系统保留给调试器", "en": "F12 is reserved by Windows for the debugger" } },
+    { "accelerator": "Super+V", "label": { "zh-CN": "Windows 剪贴板历史（Win+V）", "en": "Windows clipboard history (Win+V)" } },
+    { "accelerator": "Super+Space", "label": { "zh-CN": "Windows 切换输入法（Win+Space）", "en": "Windows switch input method (Win+Space)" } },
+    { "accelerator": "Alt+Tab", "label": { "zh-CN": "切换窗口（Alt+Tab）", "en": "Switch windows (Alt+Tab)" } },
+    { "accelerator": "Alt+F4", "label": { "zh-CN": "关闭窗口（Alt+F4）", "en": "Close window (Alt+F4)" } }
+  ],
+  "macos": [
+    { "accelerator": "Super+Space", "label": { "zh-CN": "Spotlight 搜索（⌘Space）", "en": "Spotlight (⌘Space)" } },
+    { "accelerator": "Super+Tab", "label": { "zh-CN": "切换应用（⌘Tab）", "en": "App switcher (⌘Tab)" } },
+    { "accelerator": "Control+Space", "label": { "zh-CN": "切换输入法（⌃Space）", "en": "Switch input source (⌃Space)" } },
+    { "accelerator": "Super+Shift+Digit3", "label": { "zh-CN": "全屏截图（⌘⇧3）", "en": "Screenshot (⌘⇧3)" } },
+    { "accelerator": "Super+Shift+Digit4", "label": { "zh-CN": "区域截图（⌘⇧4）", "en": "Screenshot selection (⌘⇧4)" } },
+    { "accelerator": "Super+Shift+Digit5", "label": { "zh-CN": "截图工具（⌘⇧5）", "en": "Screenshot toolbar (⌘⇧5)" } },
+    { "accelerator": "Super+Alt+Space", "label": { "zh-CN": "访达搜索（⌘⌥Space）", "en": "Finder search (⌘⌥Space)" } },
+    { "accelerator": "Super+Q", "label": { "zh-CN": "退出当前应用（⌘Q）", "en": "Quit app (⌘Q)" } },
+    { "accelerator": "Super+H", "label": { "zh-CN": "隐藏当前应用（⌘H）", "en": "Hide app (⌘H)" } }
+  ]
+}

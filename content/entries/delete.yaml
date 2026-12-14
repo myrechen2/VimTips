@@ -1,0 +1,30 @@
+# 删除与剪切。语言无关部分；文字在 locales/<语言>/delete.yaml。
+- id: delete.line
+  categories: [delete]
+  mode: normal
+  level: basic
+  keys: ["dd"]
+  variants:
+    - id: count
+      keys: "{n}dd"
+      example: "3dd"
+    - id: to-file-end
+      keys: "dG"
+      ref: delete.to-file-end
+  related: [copy.line, delete.to-file-end]
+  grammar: { operator: d, range: line }
+
+- id: delete.to-file-end
+  categories: [delete, jump]
+  mode: normal
+  level: common
+  keys: ["dG"]
+  related: [delete.line, delete.all]
+  grammar: { operator: d, range: G }
+
+- id: delete.all
+  categories: [delete]
+  mode: normal
+  level: common
+  keys: ["ggdG", ":%d"]
+  related: [delete.to-file-end, copy.all]

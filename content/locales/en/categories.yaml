@@ -1,0 +1,17 @@
+modes: { name: Modes, desc: Switching between Normal, Insert, Visual and Command-line mode, and telling which one you are in }
+insert: { name: Inserting text, desc: Ways to enter Insert mode, deleting words and pasting registers while inserting }
+move: { name: Cursor motion, desc: Characters, words, line start and end, screen positions, scrolling, finding a character in the line }
+jump: { name: Jumps and marks, desc: File start and end, go to line n, matching brackets, jumping back, marks }
+delete: { name: Delete and cut, desc: Characters, words, lines, many lines, to end of line or file, clearing the whole file }
+copy: { name: Copy and paste, desc: Yank lines, words, to end of line; put before or after; copy the whole file }
+change: { name: Change and replace, desc: Replace characters, change words and lines, case, joining lines, indenting }
+undo: { name: Undo, redo, repeat, desc: Undo, redo and repeat the last change }
+search: { name: Search and replace, desc: Searching, next match, word under cursor, clearing highlight, substitutions over ranges }
+visual: { name: Visual mode and multi-line editing, desc: Character, line and block selection; block insert, append, delete; commands on a selection }
+textobj: { name: Text objects, desc: iw aw i" i( ip it and friends, used after an operator }
+register: { name: Registers and clipboard, desc: Named registers, the yank register, the black hole register, the system clipboard }
+macro: { name: Macros, desc: Record, run, repeat, and run a macro over many lines }
+file: { name: Files, saving and quitting, desc: Save, quit, force quit, save as, open files, save without permission }
+window: { name: Splits, tabs and buffers, desc: Horizontal and vertical splits, moving between windows, resizing; tabs; buffers }
+settings: { name: Display and options, desc: Line numbers, paste mode, search highlight, ignore case, invisible characters }
+rescue: { name: Rescue and common problems, desc: Frozen terminal, strange modes, swap file warnings, read-only files, messed-up paste indent }
