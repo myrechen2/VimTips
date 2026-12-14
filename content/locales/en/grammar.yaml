@@ -1,75 +1,353 @@
-# Grammar meanings (English). See locales/zh-CN/grammar.yaml for the field descriptions.
+# Grammar meanings (English). Keys and structure live in content/grammar.yaml.
+# See locales/zh-CN/grammar.yaml for the field descriptions.
 operators:
-  d: { name: delete, sentence: "delete {target}" }
-  c: { name: change, sentence: "delete {target} and enter Insert mode" }
-  y: { name: yank (copy), sentence: "yank (copy) {target}", sentenceReg: "yank {target} into register {reg}" }
+  d: { name: delete, sentence: "delete {target}", sentenceReg: "delete {target} into {register}" }
+  c: { name: change, sentence: "delete {target} and enter Insert mode", sentenceReg: "delete {target} into {register} and enter Insert mode" }
+  "y": { name: yank (copy), sentence: "yank (copy) {target}", sentenceReg: "yank {target} into {register}" }
   ">": { name: indent right, sentence: "indent {target} to the right" }
   "<": { name: indent left, sentence: "indent {target} to the left" }
   "=": { name: auto-indent, sentence: "auto-indent {target}" }
   gU: { name: uppercase, sentence: "make {target} uppercase" }
   gu: { name: lowercase, sentence: "make {target} lowercase" }
   "g~": { name: toggle case, sentence: "toggle the case of {target}" }
+  gq: { name: format, sentence: "re-wrap {target} to 'textwidth'" }
+  "g?": { name: ROT13, sentence: "ROT13-encode {target}" }
+  "!": { name: filter, sentence: "filter {target} through an external command (typed next on the command line)" }
 motions:
   h: { name: left, move: "move {n} characters left", move1: move one character left, target: "the {n} characters left of the cursor", target1: the character left of the cursor }
   j: { name: down, move: "move {n} lines down", move1: move one line down, target: "the current line and {n} lines below", target1: the current line and the next one }
   k: { name: up, move: "move {n} lines up", move1: move one line up, target: "the current line and {n} lines above", target1: the current line and the previous one }
   l: { name: right, move: "move {n} characters right", move1: move one character right, target: "{n} characters from the cursor", target1: the character under the cursor }
+  <Space>: { name: right (Space), move: "move {n} characters right (across lines)", move1: move one character right (across lines), target: "{n} characters from the cursor", target1: the character under the cursor }
+  <BS>: { name: left (Backspace), move: "move {n} characters left (across lines)", move1: move one character left (across lines), target: "the {n} characters left of the cursor", target1: the character left of the cursor }
   w: { name: word, move: "move forward {n} words", move1: move to the start of the next word, target: "the next {n} words", target1: from the cursor to the start of the next word }
   b: { name: back a word, move: "move back {n} words", move1: move to the start of this or the previous word, target: "the {n} words before the cursor", target1: from the cursor back to the start of the word }
   e: { name: end of word, move: "move to the end of the {n}th word", move1: move to the end of the word, target: "from the cursor to the end of the {n}th word", target1: from the cursor to the end of the word }
+  ge: { name: end of previous word, move: "move back to the end of the {n}th word", move1: move to the end of the previous word, target: "from the cursor back to the end of the {n}th word", target1: from the cursor back to the end of the previous word }
+  W: { name: WORD, move: "move forward {n} WORDs (blank-separated)", move1: move to the start of the next WORD (blank-separated), target: "the next {n} WORDs", target1: from the cursor to the start of the next WORD }
+  B: { name: back a WORD, move: "move back {n} WORDs (blank-separated)", move1: move to the start of this or the previous WORD, target: "the {n} WORDs before the cursor", target1: from the cursor back to the start of the WORD }
+  E: { name: end of WORD, move: "move to the end of the {n}th WORD", move1: move to the end of the WORD (blank-separated), target: "from the cursor to the end of the {n}th WORD", target1: from the cursor to the end of the WORD }
+  gE: { name: end of previous WORD, move: "move back to the end of the {n}th WORD", move1: move to the end of the previous WORD, target: "from the cursor back to the end of the {n}th WORD", target1: from the cursor back to the end of the previous WORD }
   "0": { name: line start, move1: move to the first column, target1: from the cursor to the start of the line }
   "^": { name: first non-blank, move1: move to the first non-blank character, target1: from the cursor to the first non-blank character }
   "$": { name: end of line, move: "move to the end of the line {n} lines down", move1: move to the end of the line, target: "from the cursor to the end of the line {n} lines down", target1: from the cursor to the end of the line }
-  G: { name: last line, move: "go to line {n}", move1: go to the last line, target: "from the current line to line {n}", target1: from the current line to the end of the file }
-  gg: { name: first line, move: "go to line {n}", move1: go to the first line, target: "from the current line to line {n}", target1: from the current line to the start of the file }
+  g_: { name: last non-blank, move1: move to the last non-blank character of the line, target1: from the cursor to the last non-blank character }
+  "|": { name: column, move: "move to column {n}", move1: move to the first column, target: "from the cursor to column {n}", target1: from the cursor to the first column }
   f: { name: find character, move: "jump to the {n}th {char} to the right", move1: "jump onto the next {char} to the right", target: "from the cursor up to and including the {n}th {char}", target1: "from the cursor up to and including the next {char}" }
   t: { name: till character, move: "jump to just before the {n}th {char}", move1: "jump to just before the next {char}", target: "from the cursor up to the {n}th {char}", target1: "from the cursor up to the next {char}" }
+  F: { name: find character backward, move: "jump to the {n}th {char} to the left", move1: "jump onto the previous {char} to the left", target: "from the cursor back to and including the {n}th {char}", target1: "from the cursor back to and including the previous {char}" }
+  T: { name: till character backward, move: "jump to just after the {n}th {char} to the left", move1: "jump to just after the previous {char}", target: "from the cursor back to just after the {n}th {char}", target1: "from the cursor back to just after the previous {char}" }
+  ";": { name: repeat find, move: "repeat the last f/t/F/T {n} times", move1: repeat the last f/t/F/T in the same direction, target: "from the cursor to the {n}th target of the last f/t", target1: from the cursor to the next target of the last f/t }
+  ",": { name: repeat find backward, move: "repeat the last f/t/F/T {n} times in the opposite direction", move1: repeat the last f/t/F/T in the opposite direction, target: "from the cursor to the {n}th target of the last f/t, backward", target1: from the cursor back to the previous target of the last f/t }
+  G: { name: last line, move: "go to line {n}", move1: go to the last line, target: "from the current line to line {n}", target1: from the current line to the end of the file }
+  gg: { name: first line, move: "go to line {n}", move1: go to the first line, target: "from the current line to line {n}", target1: from the current line to the start of the file }
+  H: { name: top of screen, move: "go to line {n} from the top of the screen", move1: go to the top line of the screen, target: "from the current line to line {n} from the top of the screen", target1: from the current line to the top of the screen }
+  M: { name: middle of screen, move1: go to the middle line of the screen, target1: from the current line to the middle of the screen }
+  L: { name: bottom of screen, move: "go to line {n} from the bottom of the screen", move1: go to the bottom line of the screen, target: "from the current line to line {n} from the bottom of the screen", target1: from the current line to the bottom of the screen }
+  "+": { name: next line start, move: "move {n} lines down, to the first non-blank", move1: move to the first non-blank of the next line, target: "the current line and {n} lines below", target1: the current line and the next one }
+  "-": { name: previous line start, move: "move {n} lines up, to the first non-blank", move1: move to the first non-blank of the previous line, target: "the current line and {n} lines above", target1: the current line and the previous one }
+  _: { name: current line start, move: "move {n}-1 lines down, to the first non-blank", move1: move to the first non-blank of the current line, target: "{n} lines starting at the current line", target1: the current line }
+  <CR>: { name: next line start (Enter), move: "move {n} lines down, to the first non-blank", move1: move to the first non-blank of the next line, target: "the current line and {n} lines below", target1: the current line and the next one }
+  "%": { name: matching bracket, move: "go to {n}% of the file", move1: "jump to the matching bracket (( ) [ ] { })", target: "from the current line to {n}% of the file", target1: from the cursor to the matching bracket (inclusive) }
+  "(": { name: previous sentence, move: "move back {n} sentences", move1: move to the start of this or the previous sentence, target: "the {n} sentences before the cursor", target1: from the cursor back to the start of the sentence }
+  ")": { name: next sentence, move: "move forward {n} sentences", move1: move to the start of the next sentence, target: "the next {n} sentences", target1: from the cursor to the start of the next sentence }
+  "{": { name: previous paragraph, move: "move up {n} paragraphs", move1: move to the previous blank line (start of paragraph), target: "from the cursor up to the {n}th blank line above", target1: from the cursor up to the previous blank line }
+  "}": { name: next paragraph, move: "move down {n} paragraphs", move1: move to the next blank line (end of paragraph), target: "from the cursor down to the {n}th blank line below", target1: from the cursor down to the next blank line }
+  "n": { name: next match, move: "jump to the {n}th search match (same direction)", move1: jump to the next search match (same direction), target: "from the cursor to the {n}th search match", target1: from the cursor to the next search match }
+  "N": { name: previous match, move: "jump to the {n}th search match (opposite direction)", move1: jump to the previous search match (opposite direction), target: "from the cursor to the {n}th match in the opposite direction", target1: from the cursor to the previous search match }
+  "*": { name: search word forward, move: "search forward for the word under the cursor, {n}th match", move1: search forward for the word under the cursor (whole word), target: "from the cursor to the {n}th next occurrence of the word", target1: from the cursor to the next occurrence of the word }
+  "#": { name: search word backward, move: "search backward for the word under the cursor, {n}th match", move1: search backward for the word under the cursor (whole word), target: "from the cursor back to the {n}th previous occurrence of the word", target1: from the cursor back to the previous occurrence of the word }
+  "'": { name: go to mark line, move1: "jump to the first non-blank of the line with mark {mark}", target1: "from the current line to the line with mark {mark}" }
+  "`": { name: go to mark position, move1: "jump to the exact position (line and column) of mark {mark}", target1: "from the cursor to mark {mark}" }
+  /: { name: search forward, move: "search forward for {pattern}, {n}th match", move1: "search forward for {pattern} and jump to it", target: "from the cursor up to the {n}th {pattern} below", target1: "from the cursor up to the next {pattern}" }
+  "?": { name: search backward, move: "search backward for {pattern}, {n}th match", move1: "search backward for {pattern} and jump to it", target: "from the cursor back to the {n}th {pattern} above", target1: "from the cursor back to the previous {pattern}" }
 textobjects:
   iw: { name: the word under the cursor }
   aw: { name: the word under the cursor plus trailing space }
-  'i"': { name: the text inside double quotes }
-  'a"': { name: the text inside double quotes plus the quotes }
+  iW: { name: the WORD under the cursor (blank-separated) }
+  aW: { name: the WORD under the cursor plus trailing space }
+  is: { name: the sentence under the cursor }
+  as: { name: the sentence under the cursor plus trailing space }
   ip: { name: the current paragraph }
   ap: { name: the current paragraph plus the blank line after it }
+  'i"': { name: the text inside double quotes }
+  'a"': { name: the text inside double quotes plus the quotes }
+  "i'": { name: the text inside single quotes }
+  "a'": { name: the text inside single quotes plus the quotes }
+  "i`": { name: the text inside backticks }
+  "a`": { name: the text inside backticks plus the backticks }
+  i(: { name: the text inside parentheses }
+  a(: { name: the text inside parentheses plus the parentheses }
+  i): { name: the text inside parentheses }
+  a): { name: the text inside parentheses plus the parentheses }
+  ib: { name: "the text inside parentheses (ib = i()" }
+  ab: { name: "the text inside parentheses plus the parentheses (ab = a()" }
+  "i{": { name: the text inside braces }
+  "a{": { name: the text inside braces plus the braces }
+  "i}": { name: the text inside braces }
+  "a}": { name: the text inside braces plus the braces }
+  iB: { name: "the text inside braces (iB = i{)" }
+  aB: { name: "the text inside braces plus the braces (aB = a{)" }
+  "i[": { name: the text inside square brackets }
+  "a[": { name: the text inside square brackets plus the brackets }
+  "i]": { name: the text inside square brackets }
+  "a]": { name: the text inside square brackets plus the brackets }
+  i<: { name: the text inside angle brackets }
+  a<: { name: the text inside angle brackets plus the brackets }
+  i>: { name: the text inside angle brackets }
+  a>: { name: the text inside angle brackets plus the brackets }
+  it: { name: the text inside an HTML/XML tag }
+  at: { name: the text inside an HTML/XML tag plus the tags }
 normal:
-  x: { name: delete the character under the cursor, count: "delete {n} characters from the cursor" }
-  p: { name: put (paste) after the cursor, count: "put after the cursor {n} times", sentenceReg: "put register {reg} after the cursor" }
-  P: { name: put (paste) before the cursor, count: "put before the cursor {n} times", sentenceReg: "put register {reg} before the cursor" }
-  u: { name: undo, count: "undo {n} times" }
-  q: { name: "start recording a macro into register {reg}" }
-  "@": { name: "run the macro in register {reg}", count: "run the macro in register {reg} {n} times" }
+  x: { name: delete the character under the cursor, count: "delete {n} characters from the cursor", sentenceReg: "delete the character under the cursor into {register}", visual: delete the selection }
+  X: { name: delete the character before the cursor, count: "delete {n} characters before the cursor", visual: delete the selected lines }
+  D: { name: delete to the end of the line, count: "delete to the end of the line and {n}-1 more lines", sentenceReg: "delete to the end of the line into {register}", visual: delete the selected lines }
+  "Y": { name: yank the current line, count: "yank {n} lines starting at the current line", sentenceReg: "yank the current line into {register}", visual: yank the selected lines }
+  p: { name: put (paste) after the cursor, count: "put after the cursor {n} times", sentenceReg: "put {register} after the cursor", visual: replace the selection with the register contents }
+  P: { name: put (paste) before the cursor, count: "put before the cursor {n} times", sentenceReg: "put {register} before the cursor", visual: replace the selection with the register contents (keeping the register) }
+  gp: { name: put after the cursor and leave the cursor after the pasted text, count: "put {n} times and leave the cursor after the pasted text", sentenceReg: "put {register} after the cursor and leave the cursor after it" }
+  gP: { name: put before the cursor and leave the cursor after the pasted text, count: "put before the cursor {n} times and leave the cursor after the pasted text", sentenceReg: "put {register} before the cursor and leave the cursor after it" }
+  s: { name: delete the character under the cursor and enter Insert mode, count: "delete {n} characters and enter Insert mode", text: "replace the character under the cursor with {text}", visual: delete the selection and enter Insert mode }
+  S: { name: clear the current line and enter Insert mode, count: "clear {n} lines and enter Insert mode", text: "change the current line to {text}", visual: delete the selected lines and enter Insert mode }
+  C: { name: delete to the end of the line and enter Insert mode, count: "delete to the end of the line and {n}-1 more lines, then enter Insert mode", text: "change the rest of the line to {text}", visual: delete the selected lines and enter Insert mode, visualBlock: delete from the block to the end of each line and type the same text on every line }
+  r: { name: "replace the character under the cursor with {char}", count: "replace {n} characters with {char}", visual: "replace every selected character with {char}" }
+  R: { name: enter Replace mode (typed characters overwrite existing ones), text: "overwrite text from the cursor with {text}", visual: delete the selected lines and enter Insert mode }
+  "~": { name: toggle the case of the character under the cursor, count: "toggle the case of {n} characters", visual: toggle the case of the selection }
+  J: { name: join the next line onto this one (with a space), count: "join {n} lines starting at the current line", visual: join the selected lines }
+  gJ: { name: join the next line onto this one (no space), count: "join {n} lines without spaces", visual: join the selected lines without spaces }
+  <C-a>: { name: add 1 to the number at or after the cursor, count: "add {n} to the number at or after the cursor", visual: add 1 to every number in the selection }
+  <C-x>: { name: subtract 1 from the number at or after the cursor, count: "subtract {n} from the number at or after the cursor", visual: subtract 1 from every number in the selection }
+  "&": { name: repeat the last :s on the current line }
+  u: { name: undo, count: "undo {n} times", visual: make the selection lowercase }
+  U: { name: undo all changes on the current line, visual: make the selection uppercase }
+  <C-r>: { name: redo, count: "redo {n} times" }
+  .: { name: repeat the last change, count: "repeat the last change with count {n}" }
+  i: { name: insert before the cursor, count: "insert before the cursor, repeating the typed text {n} times", text: "type {text} before the cursor" }
+  I: { name: insert at the start of the line (before the first non-blank), count: "insert at the start of the line, repeating the typed text {n} times", text: "type {text} at the start of the line", visualBlock: insert the same text before the block on every selected line }
+  a: { name: append after the cursor, count: "append after the cursor, repeating the typed text {n} times", text: "type {text} after the cursor" }
+  A: { name: append at the end of the line, count: "append at the end of the line, repeating the typed text {n} times", text: "append {text} at the end of the line", visualBlock: append the same text after the block on every selected line }
+  o: { name: open a new line below and enter Insert mode, count: "open a line below, repeating the typed text on {n} lines", text: "open a line below and type {text}", visual: move the cursor to the other end of the selection }
+  O: { name: open a new line above and enter Insert mode, count: "open a line above, repeating the typed text on {n} lines", text: "open a line above and type {text}", visual: move to the other end of the selection (other corner on the same line in Visual block mode) }
+  gi: { name: insert where Insert mode was last left, text: "go back to the last insert position and type {text}" }
+  v: { name: start Visual mode (characterwise), visual: leave Visual mode or switch to characterwise }
+  V: { name: start Visual line mode (whole lines), visual: leave Visual mode or switch to linewise }
+  <C-v>: { name: start Visual block mode (rectangular), visual: leave Visual mode or switch to blockwise }
+  gv: { name: reselect the previous selection, visual: swap with the previous selection }
+  "q:": { name: open the command-line history window (close with :q) }
+  q: { name: "start recording a macro into register {reg}", stop: stop recording the macro }
+  "@@": { name: run the last executed macro again, count: "run the last executed macro {n} more times" }
+  "@": { name: "run the macro in register {reg}", count: "run the macro in register {reg} {n} times", colon: repeat the last command-line command }
+  m: { name: "set mark {mark} at the cursor" }
+  zz: { name: scroll the current line to the middle of the screen }
+  zt: { name: scroll the current line to the top of the screen }
+  zb: { name: scroll the current line to the bottom of the screen }
+  <C-f>: { name: scroll forward one page, count: "scroll forward {n} pages" }
+  <C-b>: { name: scroll back one page, count: "scroll back {n} pages" }
+  <C-d>: { name: scroll down half a page, count: "scroll down {n} lines (and remember that amount)" }
+  <C-u>: { name: scroll up half a page, count: "scroll up {n} lines (and remember that amount)" }
+  <C-e>: { name: scroll the screen down one line (cursor stays), count: "scroll the screen down {n} lines" }
+  <C-y>: { name: scroll the screen up one line (cursor stays), count: "scroll the screen up {n} lines" }
+  <C-o>: { name: jump back to the previous position (jump list), count: "go {n} steps back in the jump list" }
+  <C-i>: { name: jump forward to the next position (jump list), count: "go {n} steps forward in the jump list" }
+  <Tab>: { name: jump forward in the jump list (same as <C-i>), count: "go {n} steps forward in the jump list" }
+  gd: { name: go to the local definition of the word under the cursor }
+  <C-g>: { name: "show the file name, line count and position" }
+  <C-w>s: { name: split the window horizontally }
+  <C-w>v: { name: split the window vertically }
+  <C-w>h: { name: go to the window on the left }
+  <C-w>j: { name: go to the window below }
+  <C-w>k: { name: go to the window above }
+  <C-w>l: { name: go to the window on the right }
+  <C-w>w: { name: go to the next window (cycling) }
+  <C-w>q: { name: close the current window }
+  <C-w>c: { name: close the current window (not the last one) }
+  <C-w>o: { name: keep only the current window and close the others }
+  <C-w>=: { name: make all windows the same size }
+  <C-w>+: { name: make the window one line taller, count: "make the window {n} lines taller" }
+  <C-w>-: { name: make the window one line shorter, count: "make the window {n} lines shorter" }
+  <C-w>>: { name: make the window one column wider, count: "make the window {n} columns wider" }
+  <C-w><: { name: make the window one column narrower, count: "make the window {n} columns narrower" }
+  <C-w>_: { name: maximize the window height, count: "set the window height to {n} lines" }
+  <C-w>|: { name: maximize the window width, count: "set the window width to {n} columns" }
+  <C-w>x: { name: swap with the next window }
+  gt: { name: go to the next tab page, count: "go to tab page {n}" }
+  gT: { name: go to the previous tab page, count: "go back {n} tab pages" }
+  ZZ: { name: write and quit (just quit if unchanged) }
+  ZQ: { name: quit without saving (same as :q!) }
+  Q: { name: enter Ex mode (use :vi to return) }
+  <Esc>: { name: cancel the pending command (stay in Normal mode), visual: leave Visual mode and return to Normal mode }
+insert:
+  <C-w>: { name: delete the word before the cursor }
+  <C-u>: { name: delete everything before the cursor on this line }
+  <C-h>: { name: delete the character before the cursor (Backspace) }
+  <BS>: { name: delete the character before the cursor }
+  <C-r>: { name: "insert the contents of {register}" }
+  <C-o>: { name: "run one Normal mode command, then return to Insert mode" }
+  <C-t>: { name: indent the current line one level }
+  <C-d>: { name: unindent the current line one level }
+  <C-n>: { name: complete the word (search forward) }
+  <C-p>: { name: complete the word (search backward) }
+  <C-v>: { name: "insert the next character {char} literally" }
+  <CR>: { name: start a new line }
+  <Tab>: { name: insert a Tab (or spaces with 'expandtab') }
+  <Esc>: { name: back to Normal mode }
+  <C-[>: { name: back to Normal mode (same as Esc) }
+  <C-c>: { name: back to Normal mode (skips abbreviations; a block insert is not applied to other lines) }
 ex:
-  substitute: { name: substitute }
-  write: { name: write (save) }
-  quit: { name: quit }
-  wq: { name: write and quit }
-  delete: { name: delete lines }
-  vsplit: { name: vertical split }
-  set: { name: set an option }
+  substitute: { name: substitute, sentence: "in {range}, replace {pattern} with {replacement}", sentenceEmpty: "in {range}, delete text matching {pattern}", sentenceRepeat: "repeat the last substitute in {range}" }
+  "&": { name: repeat last substitute, sentence: "repeat the last :s in {range}" }
+  global: { name: run a command on matching lines, sentence: "on every line in {range} matching {pattern}, run: {cmd}", sentenceBang: "on every line in {range} not matching {pattern}, run: {cmd}" }
+  vglobal: { name: run a command on non-matching lines, sentence: "on every line in {range} not matching {pattern}, run: {cmd}" }
+  delete: { name: delete lines, sentence: "delete {range}" }
+  yank: { name: yank lines, sentence: "yank {range}" }
+  copy: { name: copy lines, sentence: "copy {range} to below {dest}" }
+  t: { name: copy lines (same as :copy), sentence: "copy {range} to below {dest}" }
+  move: { name: move lines, sentence: "move {range} to below {dest}" }
+  normal: { name: run Normal mode keys, sentence: "on each line of {range}, run the Normal mode keys {arg}", sentenceBang: "on each line of {range}, run the Normal mode keys {arg} (ignoring mappings)" }
+  join: { name: join lines, sentence: "join {range} into one line", sentenceBang: "join {range} into one line (no spaces)" }
+  put: { name: put on a new line, sentence: "put {register} below {range}", sentenceBang: "put {register} above {range}" }
+  ">": { name: indent right, sentence: "indent {range} one level right" }
+  "<": { name: indent left, sentence: "indent {range} one level left" }
+  "!": { name: run an external command, sentence: "run the external command {arg} in the shell", sentenceRange: "filter {range} through the external command {arg} and replace them with its output" }
+  sort: { name: sort lines, sentence: "sort {range} alphabetically", sentenceArg: "sort {range} (options {arg})", sentenceBang: "sort {range} in reverse order" }
+  retab: { name: retab, sentence: "redo the indentation of {range} using the current 'tabstop' and 'expandtab'", sentenceArg: "set 'tabstop' to {arg} and redo the indentation of {range}" }
+  write: { name: write (save), sentence: save the current file, sentenceArg: "write to the file {arg}", sentenceBang: force-write the file (even if read-only), sentenceShell: "send the file contents to the external command {arg} (e.g. :w !sudo tee % to save as root)" }
+  wq: { name: write and quit, sentence: save and quit, sentenceArg: "save to the file {arg} and quit", sentenceBang: force-save and quit }
+  xit: { name: write if changed and quit, sentence: "save if there are changes, then quit", sentenceArg: "save to {arg} if there are changes, then quit" }
+  exit: { name: write if changed and quit, sentence: "save if there are changes, then quit" }
+  update: { name: write if changed, sentence: save only if the file has changed }
+  saveas: { name: save as, sentence: "save as {arg} and continue editing the new file", sentenceBang: "save as {arg} (overwriting an existing file)" }
+  wall: { name: write all, sentence: save all changed files }
+  quit: { name: quit, sentence: close the window (quit Vim if it is the last one), sentenceBang: quit without saving changes }
+  qall: { name: quit all, sentence: quit Vim (warns about unsaved changes), sentenceBang: discard all changes and quit Vim }
+  quitall: { name: quit all, sentence: quit Vim (warns about unsaved changes), sentenceBang: discard all changes and quit Vim }
+  wqall: { name: write all and quit, sentence: save all changed files and quit Vim }
+  xall: { name: write all and quit, sentence: save all changed files and quit Vim }
+  edit: { name: edit a file, sentence: reload the current file, sentenceArg: "open the file {arg}", sentenceBang: discard changes and reload the current file }
+  read: { name: read a file, sentence: insert another copy of the current file below the cursor, sentenceArg: "insert the contents of {arg} below {range}", sentenceShell: "run the external command {arg} and insert its output below {range}" }
+  split: { name: horizontal split, sentence: split the window horizontally (same file in both), sentenceArg: "open {arg} in a horizontal split" }
+  vsplit: { name: vertical split, sentence: split the window vertically (same file in both), sentenceArg: "open {arg} in a vertical split" }
+  new: { name: new horizontal split, sentence: open a new empty file in a horizontal split, sentenceArg: "edit {arg} in a horizontal split" }
+  vnew: { name: new vertical split, sentence: open a new empty file in a vertical split, sentenceArg: "edit {arg} in a vertical split" }
+  close: { name: close window, sentence: close the current window (not the last one) }
+  only: { name: only this window, sentence: close all other windows }
+  tabnew: { name: new tab page, sentence: open an empty tab page, sentenceArg: "open {arg} in a new tab page" }
+  tabedit: { name: edit in a new tab page, sentence: open an empty tab page, sentenceArg: "open {arg} in a new tab page" }
+  tabclose: { name: close tab page, sentence: close the current tab page }
+  tabnext: { name: next tab page, sentence: go to the next tab page, sentenceArg: "go to tab page {arg}" }
+  tabprevious: { name: previous tab page, sentence: go to the previous tab page, sentenceArg: "go back {arg} tab pages" }
+  ls: { name: list buffers, sentence: list all open buffers (files) }
+  buffers: { name: list buffers, sentence: list all open buffers (files) }
+  bnext: { name: next buffer, sentence: go to the next buffer }
+  bprevious: { name: previous buffer, sentence: go to the previous buffer }
+  buffer: { name: switch buffer, sentence: "go to buffer {arg}", sentenceArg: "go to buffer {arg}" }
+  bdelete: { name: delete buffer, sentence: close the current buffer, sentenceArg: "close buffer {arg}", sentenceBang: discard changes and close the current buffer }
+  set: { name: set options, sentence: show all options that differ from their default }
+  setlocal: { name: set local options, sentence: show local options that differ from their default }
+  nohlsearch: { name: clear search highlight, sentence: temporarily clear search highlighting (it returns on the next search) }
+  registers: { name: show registers, sentence: show the contents of all registers, sentenceArg: "show the contents of registers {arg}" }
+  display: { name: show registers, sentence: show the contents of all registers, sentenceArg: "show the contents of registers {arg}" }
+  marks: { name: show marks, sentence: list all marks, sentenceArg: "list marks {arg}" }
+  syntax: { name: syntax highlighting, sentence: show the current syntax settings, sentenceArg: "syntax highlighting: {arg} (on or off)" }
+  undo: { name: undo, sentence: undo the last change }
+  redo: { name: redo, sentence: redo the last undone change }
+  help: { name: help, sentence: open help, sentenceArg: "open help for {arg}" }
+  visual: { name: back to Normal mode, sentence: leave Ex mode and return to Normal mode, sentenceArg: "edit the file {arg}" }
 options:
-  number: { name: show line numbers }
-  paste: { name: paste mode (no auto-indent while pasting) }
-  hlsearch: { name: highlight all search matches }
-  ignorecase: { name: ignore case when searching }
+  number: { name: line numbers, on: show line numbers, off: hide line numbers }
+  relativenumber: { name: relative line numbers, on: show relative line numbers, off: hide relative line numbers }
+  paste: { name: paste mode (no auto-indent while pasting), on: turn on paste mode (no auto-indent while pasting), off: turn off paste mode }
+  hlsearch: { name: highlight all search matches, on: highlight all search matches, off: stop highlighting search matches }
+  incsearch: { name: incremental search, on: show matches while typing the pattern, off: search only after Enter }
+  ignorecase: { name: ignore case when searching, on: ignore case when searching, off: match case when searching }
+  smartcase: { name: smart case (match case only if the pattern has uppercase), on: match case only when the pattern has uppercase letters, off: turn off smart case }
+  list: { name: show invisible characters, on: show Tabs and line endings, off: hide invisible characters }
+  wrap: { name: wrap long lines, on: wrap long lines, off: do not wrap long lines (scroll sideways) }
+  expandtab: { name: use spaces instead of Tabs, on: insert spaces when Tab is pressed, off: insert real Tabs }
+  autoindent: { name: auto-indent, on: new lines keep the previous indent, off: new lines are not indented }
+  cursorline: { name: highlight the cursor line, on: highlight the line with the cursor, off: stop highlighting the cursor line }
+  ruler: { name: show cursor position, on: show the line and column in the corner, off: hide the cursor position }
+  showcmd: { name: show partial commands, on: show the command being typed in the corner, off: hide the command being typed }
+  spell: { name: spell checking, on: turn on spell checking, off: turn off spell checking }
+  readonly: { name: read-only, on: make the buffer read-only, off: make the buffer writable }
+  tabstop: { name: width of a Tab }
+  shiftwidth: { name: width of one indent level }
+  softtabstop: { name: width of Tab / Backspace while editing }
+  textwidth: { name: maximum line width for wrapping }
+  scrolloff: { name: lines kept above and below the cursor }
+  fileformat: { name: line ending format (unix / dos / mac) }
+  fileencoding: { name: encoding used when saving }
+  encoding: { name: encoding Vim uses internally }
+  filetype: { name: file type }
+  backspace: { name: "what Backspace may delete (indent,eol,start allows everything)" }
+  mouse: { name: mouse support (a for all modes) }
+  clipboard: { name: how the system clipboard is used }
+  syntax: { name: syntax highlighting for this buffer }
 flags:
-  g: { name: replace every match in the line (otherwise only the first) }
-  c: { name: confirm each replacement }
-  i: { name: ignore case }
-  I: { name: match case }
-  "n": { name: only count matches, do not replace }
-  e: { name: no error when nothing matches }
+  "&": { name: keep the flags of the previous substitute, short: previous flags }
+  g: { name: replace every match in the line (otherwise only the first), short: every match in each line }
+  c: { name: confirm each replacement, short: confirm each }
+  e: { name: no error when nothing matches, short: no error if no match }
+  i: { name: ignore case, short: ignore case }
+  I: { name: match case, short: match case }
+  "n": { name: "only count matches, do not replace", short: count only }
 regex:
   '\c': { name: ignore case }
+  '\C': { name: match case }
   '\<': { name: start of a word }
   '\>': { name: end of a word }
   '\s': { name: a whitespace character (space or Tab) }
+  '\S': { name: a non-whitespace character }
+  '\d': { name: a digit }
+  '\D': { name: a non-digit }
+  '\w': { name: "a word character (letter, digit, underscore)" }
+  '\W': { name: a non-word character }
+  '\a': { name: a letter }
   '\+': { name: one or more of the previous item }
+  '\=': { name: zero or one of the previous item }
+  '\?': { name: zero or one of the previous item }
+  '\{': { name: "the previous item repeated {count} times" }
+  '\|': { name: or }
+  '\(': { name: start of a group (use \1 in the replacement) }
+  '\)': { name: end of a group }
+  '\zs': { name: the match starts here }
+  '\ze': { name: the match ends here }
+  '\n': { name: a line break }
+  '\t': { name: a Tab }
+  '\v': { name: very magic (all symbols are special after this) }
+  '\V': { name: very nomagic (only \ is special after this) }
+  "^": { name: start of line }
+  "$": { name: end of line }
+  .: { name: any single character }
+  "*": { name: any number of the previous item (including none) }
+  "~": { name: the replacement text of the last substitute }
+  "[]": { name: "any one of the characters {chars}", negated: "any character except {chars}" }
 phrases:
   register: "register {reg}"
-  count: "{n} times"
+  registerAppend: "register {reg} (uppercase appends to it)"
+  reg_": the unnamed register
+  reg_0: register 0 (the last yank)
+  reg_-: the small delete register
+  reg__: the black hole register (discarded)
+  reg_+: the system clipboard +
+  reg_*: the selection clipboard *
+  reg_.: the read-only register . (last inserted text)
+  reg_%: the read-only register % (current file name)
+  "reg_:": the read-only register ":" (last command line)
+  reg_/: register / (last search pattern)
+  reg_=: the expression register
+  reg_#: "register # (alternate file name)"
+  count: "count {n}"
+  repeat: "{text} ({n} times)"
   line: the current line
   lines: "{n} lines starting at the current line"
-  withRegister: "{text} (using register {reg})"
+  selection: the selection
+  extendSelection: "move the cursor to extend the selection: {text}"
+  textobjCount: "{text} ({n} of them)"
+  withRegister: "{text} (using {register})"
+  typedText: typed text
+  insertKeys: Insert mode keys
+  then: "{a}, then {b}"
   unknown: not recognized
   rangeAll: all lines
   rangeCurrent: the current line
@@ -77,5 +355,54 @@ phrases:
   rangeLine: "line {n}"
   rangeFromTo: "{a} to {b}"
   rangeVisual: the lines selected in Visual mode
+  rangeVisualStart: the first selected line
+  rangeVisualEnd: the last selected line
+  rangeMark: "the line with mark {mark}"
+  rangePattern: "the next line matching {pattern}"
+  rangePatternUp: "the previous line matching {pattern}"
+  rangeNext: "{n} lines below"
+  rangePrev: "{n} lines above"
+  rangeOffset: "{n} lines below {base}"
+  rangeOffsetUp: "{n} lines above {base}"
+  rangeCount: "{n} lines starting at {base}"
+  rangeTop: line 0 (the top of the file)
+  exWithRange: "{range}: {text}"
+  jumpToLine: "go to {range}"
+  dest: destination
+  findPattern: "find {pattern}"
+  lastPattern: the last search pattern
+  replaceWith: "replace with {text}"
+  replaceEmpty: replace with nothing (delete the match)
+  delimiter: delimiter
+  flagsJoin: ", "
+  subCount: "{n} lines starting at {range}"
+  globalCmd: "run {text}"
+  globalDefault: print those lines
+  normalKeys: Normal mode keys
+  fileName: "file {file}"
+  currentFile: the current file name
+  shellCmd: "external command {cmd}"
+  fileOpt: "re-read with {opt}={value}"
+  bufferNumber: "number {n}"
+  setOn: "turn on: {name}"
+  setOff: "turn off: {name}"
+  setToggle: "toggle: {name}"
+  setQuery: "show the value of {option} ({name})"
+  setValue: "set {option} ({name}) to {value}"
+  setAdd: "add {value} to {option} ({name})"
+  setRemove: "remove {value} from {option} ({name})"
+  setPrepend: "prepend {value} to {option} ({name})"
+  setDefault: "reset {option} ({name}) to its default"
+  enterCmdline: enter Command-line mode
+  enterSearch: start typing a search pattern
   searchForward: "search down for {pattern}"
   searchBackward: "search up for {pattern}"
+  searchNext: press n for the next match, N to go the other way
+  literal: plain text
+  veryMagicRest: very magic pattern (not broken down)
+  missingArg: missing argument
+  stopRecording: stop recording the macro
+  withFlags: "{text} ({flags})"
+  withHint: "{text} ({hint})"
+  bang: "{text} (forced)"
+  argument: argument

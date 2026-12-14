@@ -33,6 +33,12 @@ export interface ParseUnit {
   sentence: string;
   /** 全部识别为 true；含「未识别」部分为 false */
   ok: boolean;
+  /** 这条命令对应的原始按键（写法统一后），用于逐条精确匹配条目 */
+  source?: string;
+  /** 进入插入模式后输入了文字但没有按 <Esc> 结束（模式判断时不算「一条完整命令」，避免 split 这类英文单词被当成按键） */
+  open?: boolean;
+  /** 「操作符 + 范围」结构，与条目的 grammar 字段同义（范围：动作或文本对象的按键，整行为 line），用于找相关条目 */
+  grammar?: { operator: string; range: string };
 }
 
 export interface KeyParse {
