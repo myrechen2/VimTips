@@ -26,8 +26,13 @@ pub fn restore_foreground(t: FocusToken) {
     }
 }
 
-/// kCGStatusWindowLevel：高于普通置顶（NSFloatingWindowLevel = 3），可盖住全屏终端。
-const STATUS_WINDOW_LEVEL: isize = 25;
+/// NSFloatingWindowLevel：普通「置顶」层级。
+///
+/// 不能再高：系统输入法（如自带拼音）的候选词窗口层级不会高于状态栏层级（25），
+/// 面板若设成 25 或更高，候选词窗口会被面板盖住，打中文时看不到候选词。
+/// 盖住全屏终端靠的是下面的 FullScreenAuxiliary + CanJoinAllSpaces（全屏应用的窗口
+/// 在普通层级 0），不需要提高层级。
+const FLOATING_WINDOW_LEVEL: isize = 3;
 
 pub fn configure_panel<R: tauri::Runtime>(w: &tauri::WebviewWindow<R>) {
     let Ok(ptr) = w.ns_window() else { return };
@@ -40,6 +45,6 @@ pub fn configure_panel<R: tauri::Runtime>(w: &tauri::WebviewWindow<R>) {
                 | NSWindowCollectionBehavior::FullScreenAuxiliary
                 | NSWindowCollectionBehavior::IgnoresCycle,
         );
-        window.setLevel(STATUS_WINDOW_LEVEL);
+        window.setLevel(FLOATING_WINDOW_LEVEL);
     });
 }
