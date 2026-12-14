@@ -1,0 +1,175 @@
+move.hjkl:
+  title: 上下左右移动光标
+  summary: h 左、j 下、k 上、l 右。前面加数字一次走多步，如 5j 向下 5 行。方向键也能用。
+  keywords: [上下左右, 移动光标, 向下移动, 向上移动, 左移, 右移, 方向键]
+  variants:
+    down-n: 向下移动 {n} 行
+    up-n: 向上移动 {n} 行
+    right-n: 向右移动 {n} 个字符
+  origin:
+    - key: hjkl
+      kind: etymology
+      note: Vi 的作者当年用的 ADM-3A 终端没有独立方向键，箭头就印在 H J K L 四个键上，于是沿用下来。
+    - key: j
+      kind: mnemonic
+      note: j 的下端有个向下的钩，记作「向下」。
+
+move.word:
+  title: 跳到下一个单词开头
+  summary: w 跳到下一个单词的开头；大写 W 只按空格分词，会跳过 foo.bar 这类带标点的一整串。
+  keywords: [下一个单词, 按单词移动, 跳过单词, 向后一个词]
+  variants:
+    count: 向后跳 {n} 个单词
+  details: |
+    小写和大写的区别：
+
+    - word（w b e）：字母数字下划线算一个词，标点单独算一个词。`foo.bar` 是 3 个词。
+    - WORD（W B E）：只要不是空白都算一个词。`foo.bar` 是 1 个词。
+
+    路径、URL、带点号的名字用大写版本更快。
+  origin:
+    - key: w
+      kind: etymology
+      word: word
+      note: w 取自 word（单词）。
+
+move.word-back:
+  title: 跳到上一个单词开头
+  summary: b 跳回当前或上一个单词的开头；大写 B 只按空格分词。
+  keywords: [上一个单词, 向前一个词, 往回跳单词, 后退一个词]
+  variants:
+    count: 向前跳 {n} 个单词
+  origin:
+    - key: b
+      kind: etymology
+      word: back
+      note: b 取自 back（往回）。
+
+move.word-end:
+  title: 跳到单词结尾
+  summary: e 跳到当前或下一个单词的最后一个字符；ge 跳到上一个单词的结尾。大写 E 只按空格分词。
+  keywords: [单词结尾, 词尾, 跳到词末]
+  variants:
+    count: 跳到第 {n} 个单词的结尾
+  origin:
+    - key: e
+      kind: etymology
+      word: end
+      note: e 取自 end（结尾）。
+
+move.line-start:
+  title: 跳到行首
+  summary: 0 跳到本行第一列；^ 跳到本行第一个非空字符（跳过缩进）。
+  keywords: [行首, 到开头, 行的开始, 跳到最前面, home 键]
+  pitfalls:
+    - 0 前面不能加数字当次数，10 会被当成数字 10 的一部分。
+
+move.line-end:
+  title: 跳到行尾
+  summary: $ 跳到本行最后一个字符。
+  keywords: [行尾, 到末尾, 行的结尾, 跳到最后面, end 键]
+  variants:
+    count: 跳到从当前行数起第 {n} 行的行尾（2$ 是下一行的行尾）
+  origin:
+    - key: $
+      kind: mnemonic
+      note: 正则表达式里 $ 表示行尾，Vim 沿用了这个习惯。
+
+move.find-char:
+  title: 在本行跳到某个字符上
+  summary: f 加一个字符，向右跳到这个字符上；大写 F 向左找。只在当前行内查找。
+  keywords: [查找字符, 跳到字符, 行内查找, 跳到某个字母, 找逗号]
+  variants:
+    count: 向右跳到第 {n} 个 {char} 上
+  examples:
+    - keys: "f("
+      before: "▌print(name, age)"
+      after: "print▌(name, age)"
+  origin:
+    - key: f
+      kind: etymology
+      word: find
+      note: f 取自 find（找）。
+
+move.till-char:
+  title: 在本行跳到某个字符前面
+  summary: t 加一个字符，向右跳到这个字符的前一格；大写 T 向左找。和 d、c 搭配最好用，如 dt) 删到右括号前。
+  keywords: [跳到字符前, 直到某字符, 行内查找]
+  examples:
+    - keys: "t)"
+      before: "▌print(name, age)"
+      after: "print(name, ag▌e)"
+  origin:
+    - key: t
+      kind: etymology
+      word: till
+      note: t 取自 till（直到），停在目标字符之前。
+
+move.repeat-find:
+  title: 重复上一次行内查找
+  summary: 用 f t F T 找过一次字符后，按分号 ; 朝同一方向找下一个，按逗号 , 朝反方向找。
+  keywords: [下一个字符, 重复查找字符, 继续找]
+  pitfalls:
+    - 这里的 ; 和 , 只对 f t F T 有效；/ 搜索的下一个用 n。
+
+move.screen:
+  title: 跳到屏幕顶部、中间、底部
+  summary: H 跳到屏幕最上面一行，M 跳到中间一行，L 跳到最下面一行。只移动光标，不滚动。
+  keywords: [屏幕顶部, 屏幕中间, 屏幕底部, 当前屏幕, 可见区域]
+  origin:
+    - key: H
+      kind: etymology
+      word: Home
+      note: Vim 帮助里 H 写作「窗口顶部（Home）」；也常记成 High（高处）。
+    - key: M
+      kind: etymology
+      word: Middle
+      note: M 取自 middle（中间）。
+    - key: L
+      kind: mnemonic
+      word: Low / Last
+      note: 可以记成 Low（低处）或 Last（最后一行）。
+
+move.page:
+  title: 向下翻页、向上翻页
+  summary: Ctrl+f 向下翻一整屏，Ctrl+b 向上翻一整屏。PageDown 和 PageUp 一般也能用。
+  keywords: [翻页, 下一页, 上一页, 向下翻页, 向上翻页, pagedown]
+  origin:
+    - key: "<C-f>"
+      kind: etymology
+      word: Forward
+      note: Vim 帮助写作向前（Forwards，即向下）滚动一页。
+    - key: "<C-b>"
+      kind: etymology
+      word: Backward
+      note: Vim 帮助写作向后（Backwards，即向上）滚动一页。
+
+move.half-page:
+  title: 向下、向上滚动半屏
+  summary: Ctrl+d 向下滚半屏，Ctrl+u 向上滚半屏，比整页翻更不容易看丢位置。
+  keywords: [半页, 滚动半屏, 向下滚动, 向上滚动]
+  origin:
+    - key: "<C-d>"
+      kind: etymology
+      word: Down
+      note: Vim 帮助写作向下（Downwards）滚动。
+    - key: "<C-u>"
+      kind: etymology
+      word: Up
+      note: Vim 帮助写作向上（Upwards）滚动。
+
+move.scroll-cursor:
+  title: 把当前行滚到屏幕中间、顶部、底部
+  summary: zz 把光标所在行滚到屏幕中间，zt 滚到顶部，zb 滚到底部。光标位置不变，只滚动画面。
+  keywords: [居中, 当前行放中间, 滚动屏幕, 屏幕居中]
+  origin:
+    - key: z
+      kind: mnemonic
+      note: z 开头的命令多和「视图、折叠」有关；zt 的 t 是 top，zb 的 b 是 bottom。
+  pitfalls:
+    - 不要把 zz 和 ZZ 弄混：大写 ZZ 是保存并退出。
+
+move.paragraph:
+  title: 跳到上一段、下一段
+  summary: 右花括号跳到下一个空行（段落结尾），左花括号跳到上一个空行。代码里常用来按函数块跳。
+  keywords: [下一段, 上一段, 段落跳转, 跳到空行]

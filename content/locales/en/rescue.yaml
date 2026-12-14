@@ -1,0 +1,138 @@
+rescue.frozen:
+  title: Terminal frozen (pressed Ctrl+S)
+  summary: Nothing responds and the screen does not update? Ctrl+S probably paused the terminal's output. Press Ctrl+Q to resume; keys pressed meanwhile take effect all at once.
+  keywords: [terminal frozen, stuck, not responding, screen frozen, ctrl+s]
+  details: |
+    Ctrl+S and Ctrl+Q are terminal flow control: Ctrl+S pauses output and Ctrl+Q resumes it. Vim did not hang; your keys were queued and run when you press Ctrl+Q, so check for unexpected changes and undo with u if needed.
+
+    To disable it for good, add `stty -ixon` to your shell config (~/.bashrc).
+  pitfalls:
+    - Many people press Ctrl+S to save out of habit; in Vim, save with :w.
+
+rescue.suspended:
+  title: Pressed Ctrl+Z and Vim disappeared
+  summary: Ctrl+Z suspends Vim and drops you to the shell; the file is still open. Type fg and press Enter to get back.
+  keywords: [vim disappeared, suspended, stopped, ctrl+z, background job]
+  details: |
+    The shell shows something like `[1]+  Stopped  vim file.txt`.
+
+    - `fg` brings back the most recently suspended program.
+    - `jobs` lists suspended programs; `fg %2` brings back the second.
+
+    If you forget and open the same file again you will see the E325 swap file warning.
+
+rescue.cmd-window:
+  title: Opened the command history window (q:)
+  summary: Meant to type :q but pressed q:? A small window listing past commands appears at the bottom. Type :q and Enter, or press Ctrl+c, to close it.
+  keywords: [strange window, command history window, q colon, history list]
+  details: |
+    The window is actually useful: edit old commands like normal text and press Enter on a line to run it. q/ opens the search history instead.
+
+rescue.ex-mode:
+  title: Stuck in Ex mode (colon prompt keeps returning)
+  summary: '"Entering Ex mode" appears and after each command you are back at a colon prompt. Type vi and press Enter to return to the normal screen.'
+  keywords: [ex mode, entering ex mode, stuck at colon, screen gone]
+  details: |
+    In Ex mode commands need no colon and the screen does not redraw.
+
+    - Type `vi` or `visual` and Enter to return to Normal mode.
+    - With Vim's default config Q is remapped to format text and gQ enters Ex mode; in minimal vi builds Q still enters Ex mode.
+
+rescue.recording:
+  title: "\"recording\" shows at the bottom"
+  summary: Seeing recording @a or similar means you pressed q and a key and started recording a macro. Press q once more to stop; the file is not affected.
+  keywords: [recording, stop recording, pressed q by mistake]
+  pitfalls:
+    - The keys are stored in that register and do nothing unless you run them with @.
+
+rescue.swap-file:
+  title: E325 ATTENTION when opening a file (swap file)
+  summary: Vim found a swap file (.swp) for this file, meaning another Vim is editing it or Vim crashed last time. Read the message and press the matching letter.
+  keywords: [e325, attention, swap file, swp file, found a swap file, recover file]
+  variants:
+    recover: Recover unsaved changes from the swap file
+  details: |
+    The choices at the bottom:
+
+    | Key | Meaning | When |
+    |---|---|---|
+    | `O` | open read-only | just looking, or someone else is editing |
+    | `E` | edit anyway | you are sure no other Vim has it open |
+    | `R` | recover | Vim crashed or the connection dropped and you want unsaved changes back |
+    | `D` | delete the swap file | the swap file is useless (offered only when its process is gone) |
+    | `Q` | quit | deal with the other Vim first |
+    | `A` | abort | same as Q |
+
+    After recovering (R), check the text, save with `:w`, quit, and delete `.filename.swp` by hand or the warning comes back.
+  pitfalls:
+    - If the message says "process ID ... (STILL RUNNING)", another Vim really has the file open, perhaps in another terminal or suspended with Ctrl+Z. Close that one first.
+
+rescue.e37:
+  title: E37 unsaved changes, cannot quit
+  summary: ":q says E37 No write since last change because there are unsaved changes. :wq to save, :q! to throw them away."
+  keywords: [e37, no write since last change, cannot quit, unsaved changes]
+  details: |
+    - `:wq` save and quit
+    - `:q!` quit without saving
+    - With several files open, `:wqa` or `:qa!`
+  origin:
+    - key: "!"
+      kind: mnemonic
+      note: An exclamation mark after a command means "I am sure, force it"; that is what "add ! to override" means.
+
+rescue.e45:
+  title: E45 file is read-only
+  summary: Saving says E45 'readonly' option is set because the file was opened read-only. If you have write permission, force it with :w!; otherwise see E212.
+  keywords: [e45, readonly, read-only file, cannot save]
+  details: |
+    Common causes: opened with `view` or `vim -R`, chose O at the swap file warning, or you lack write permission on the file.
+
+rescue.e212:
+  title: E212 cannot write the file (no permission)
+  summary: Saving says E212 Can't open file for writing, usually because you lack permission, such as editing a file under /etc without sudo. Save with :w !sudo tee %.
+  keywords: [e212, can't open file for writing, permission denied, cannot write]
+  details: |
+    Other causes: the directory does not exist (a typo in a new path), the disk is full, or another program has the file locked.
+
+rescue.backspace:
+  title: Backspace does not delete
+  summary: If Backspace in Insert mode will not delete line breaks or text from before you entered Insert mode, run :set backspace=indent,eol,start.
+  keywords: [backspace not working, cannot delete, backspace broken]
+  details: |
+    This is old Vi behavior. Vim's default config fixes it, but minimal vi builds or setups without the defaults do not. To make it permanent, add to ~/.vimrc:
+
+    ```vim
+    set backspace=indent,eol,start
+    ```
+
+rescue.nocompatible:
+  title: Arrow keys type A B C D, Vim looks old-fashioned
+  summary: If arrow keys in Insert mode insert A B C D, undo only goes back one step and no mode is shown, Vim is in Vi-compatible mode. :set nocp turns it off.
+  keywords: [arrow keys letters, arrow keys abcd, vi compatible, vim.tiny, single undo]
+  details: |
+    On Ubuntu, Debian and similar systems `vi` is often the minimal vim.tiny, which starts Vi-compatible.
+
+    - For now: `:set nocp`
+    - Permanently: create `~/.vimrc` (even an empty one makes Vim leave compatible mode)
+    - Properly: install full Vim with `sudo apt install vim` and run `vim`
+
+rescue.man-page:
+  title: Pressed K and a manual page appeared
+  summary: Capital K in Normal mode looks up the word under the cursor in man, filling the screen. Press q to leave the page, then Enter to return to Vim.
+  keywords: [pressed k, man page, manual page appeared]
+  pitfalls:
+    - If many commands act strangely (j joins lines, k opens man pages), check whether Caps Lock is on.
+
+rescue.help:
+  title: Open Vim's built-in help
+  summary: ":h followed by a command or topic opens the official help, as in :h dd, :h :s or :h i_CTRL-W. Close it with :q."
+  keywords: [help, documentation, manual, vim help]
+  examples:
+    - keys: ":h dd"
+      note: Help for the Normal mode command dd.
+    - keys: ":h i_CTRL-W"
+      note: Help for Ctrl+w in Insert mode (i_ means Insert mode).
+  details: |
+    - In help, Ctrl+] follows the link under the cursor and Ctrl+o goes back.
+    - Prefixes name the mode: `i_` Insert, `v_` Visual, `:` command line.
+    - Type `:h` and part of a word, then Ctrl+d to list every matching topic.

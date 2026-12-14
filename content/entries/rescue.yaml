@@ -1,0 +1,95 @@
+# 救急与常见问题：专为在服务器上用 Vim 的新手准备。
+# 报错类条目的 keys 写错误代码（如 E37），这样直接输入代码也能精确命中。
+- id: rescue.frozen
+  categories: [rescue]
+  mode: normal
+  level: basic
+  keys: ["<C-q>"]
+  related: [rescue.suspended, file.save]
+
+- id: rescue.suspended
+  categories: [rescue]
+  mode: normal
+  level: basic
+  keys: ["<C-z>"]
+  related: [rescue.frozen, file.shell]
+
+- id: rescue.cmd-window
+  categories: [rescue]
+  mode: normal
+  level: common
+  keys: ["q:", "q/"]
+  related: [modes.cmdline, macro.record]
+
+- id: rescue.ex-mode
+  categories: [rescue, modes]
+  mode: normal
+  level: common
+  keys: ["Q", "gQ", ":vi"]
+  related: [modes.normal, rescue.cmd-window]
+
+- id: rescue.recording
+  categories: [rescue, macro]
+  mode: normal
+  level: basic
+  keys: ["q"]
+  related: [macro.record, modes.indicator]
+
+- id: rescue.swap-file
+  categories: [rescue, file]
+  mode: normal
+  level: basic
+  keys: ["E325"]
+  variants:
+    - id: recover
+      keys: ":recover"
+  related: [file.revert, rescue.e37]
+
+- id: rescue.e37
+  categories: [rescue, file]
+  mode: cmdline
+  level: basic
+  keys: ["E37"]
+  related: [file.save-quit, file.force-quit, file.all]
+
+- id: rescue.e45
+  categories: [rescue, file]
+  mode: cmdline
+  level: common
+  keys: ["E45"]
+  related: [file.save, rescue.e212]
+
+- id: rescue.e212
+  categories: [rescue, file]
+  mode: cmdline
+  level: common
+  keys: ["E212"]
+  related: [file.sudo-save, rescue.e45]
+
+- id: rescue.backspace
+  categories: [rescue, settings]
+  mode: cmdline
+  level: common
+  keys: [":set backspace=indent,eol,start", ":set bs=2"]
+  related: [rescue.nocompatible, insert.delete-word]
+
+- id: rescue.nocompatible
+  categories: [rescue, settings]
+  mode: cmdline
+  level: common
+  keys: [":set nocp"]
+  related: [rescue.backspace, settings.vimrc, modes.indicator]
+
+- id: rescue.man-page
+  categories: [rescue]
+  mode: normal
+  level: advanced
+  keys: ["K"]
+  related: [rescue.help]
+
+- id: rescue.help
+  categories: [rescue]
+  mode: cmdline
+  level: common
+  keys: [":h {text}", ":help"]
+  related: [modes.cmdline, rescue.man-page]

@@ -1,16 +1,139 @@
 copy.line:
   title: Yank (copy) the current line
-  summary: Copies the whole line under the cursor into a register; p then puts it below.
-  keywords: [copy line, yank line, copy lines]
+  summary: yy yanks (copies) the whole line under the cursor into a register; p puts it below. A count yanks several lines.
+  keywords: [copy line, yank line, copy lines, copy multiple lines, duplicate]
   variants:
     count: Yank {n} lines starting at the current line
+    down: Yank the current line and {n} lines below
     register: Yank the current line into register {reg}
+  examples:
+    - keys: "3yy"
+      note: Yank 3 lines, move elsewhere and press p.
   origin:
     - key: y
       kind: etymology
       word: yank
-      note: y comes from yank, Vi's word for copy.
+      note: y comes from yank; Vi calls copying "yanking".
+  pitfalls:
+    - Yanks go into Vim's own registers, not the system clipboard. See "System clipboard" and "Copy from a remote server".
+
+copy.word:
+  title: Yank a word
+  summary: yiw yanks the whole word under the cursor; yw yanks from the cursor to the start of the next word.
+  keywords: [copy word, yank word]
+  variants:
+    with-space: Yank the word under the cursor and the following space
+    count: Yank the next {n} words
+
+copy.to-line-end:
+  title: Yank to the end of the line
+  summary: y$ yanks from the cursor to the end of the line.
+  keywords: [copy to end of line, yank rest of line]
+  variants:
+    to-start: Yank from the start of the line up to the cursor
+    to-first-char: Yank from the first non-blank up to the cursor
+  pitfalls:
+    - Capital Y yanks the whole line in default Vim, unlike D and C which work to the end of the line.
+
+copy.to-file-end:
+  title: Yank to the end of the file
+  summary: yG yanks every line from the current one to the last.
+  keywords: [copy to end of file, yank to end]
+  variants:
+    to-start: Yank every line from the current one up to the first
+
 copy.all:
-  title: Copy the whole file
-  summary: Yanks every line. ggyG jumps to the first line and yanks to the last; :%y does it in one command.
-  keywords: [copy all, yank all, copy whole file]
+  title: Yank the whole file
+  summary: Copies every line. ggyG jumps to the first line and yanks to the last; :%y does it in one command without moving the cursor.
+  keywords: [copy all, yank all, copy whole file, select all copy]
+  variants:
+    clipboard: Copy the whole file to the system clipboard (needs clipboard support)
+
+copy.paste-after:
+  title: Put (paste) after
+  summary: p puts the register contents after the cursor; whole lines go below the current line.
+  keywords: [paste, put, paste below, paste after]
+  variants:
+    count: Put {n} times
+  origin:
+    - key: p
+      kind: etymology
+      word: put
+      note: p is for put; Vim's help calls pasting "put".
+  pitfalls:
+    - If you just deleted something with dd or x, p puts that. Use "0p for what you yanked before.
+
+copy.paste-before:
+  title: Put (paste) before
+  summary: Capital P puts before the cursor; whole lines go above the current line.
+  keywords: [paste above, paste before, put before]
+  variants:
+    count: Put {n} times before the cursor
+
+copy.paste-cursor-after:
+  title: Put and leave the cursor after the text
+  summary: gp puts like p but leaves the cursor just after the new text, handy for repeated puts; gP is the same for P.
+  keywords: [paste and move cursor, repeated paste]
+
+copy.range:
+  title: Yank lines a to b
+  summary: A colon, the first and last line numbers and y yanks that range without moving the cursor, as in :10,20y.
+  keywords: [copy range, yank lines by number, copy line range]
+  examples:
+    - keys: ":10,20y"
+      note: Yank lines 10 to 20, then put them with p.
+
+copy.lines-to:
+  title: Copy lines to another place
+  summary: ":a,bt target copies those lines below the target line without using a register. :t. duplicates the current line."
+  keywords: [copy lines to, copy to line, duplicate lines]
+  variants:
+    current: Copy the current line below line {c}
+  examples:
+    - keys: ":1,3t$"
+      note: Copy lines 1 to 3 to the end of the file.
+    - keys: ":5,8t0"
+      note: Copy lines 5 to 8 to the top of the file.
+  origin:
+    - key: t
+      kind: mnemonic
+      word: to / copy To
+      note: :t is an alias for :copy; think "copy to".
+
+copy.move-lines:
+  title: Move lines to another place
+  summary: ":a,bm target moves those lines below the target line. :m0 moves the current line to the top."
+  keywords: [move lines, move line to, reorder lines]
+  variants:
+    current: Move the current line below line {c}
+  examples:
+    - keys: ":10,12m0"
+      note: Move lines 10 to 12 to the top of the file.
+  origin:
+    - key: m
+      kind: etymology
+      word: move
+      note: :m is short for :move.
+
+copy.duplicate-line:
+  title: Duplicate the current line
+  summary: yyp yanks the current line and puts it below, giving two identical lines.
+  keywords: [duplicate line, copy line below, clone line]
+
+copy.swap-lines:
+  title: Swap the current line with the next
+  summary: ddp cuts the current line and puts it below the next one, swapping them; ddkP swaps with the line above.
+  keywords: [swap lines, move line down, move line up]
+  examples:
+    - keys: "ddp"
+      before: "▌second\nfirst"
+      after: "first\n▌second"
+
+copy.swap-chars:
+  title: Swap two characters
+  summary: xp deletes the character under the cursor and puts it after the next one, fixing swapped letters.
+  keywords: [swap characters, transpose letters, fix typo]
+  examples:
+    - keys: "xp"
+      before: "t▌eh"
+      after: "th▌e"

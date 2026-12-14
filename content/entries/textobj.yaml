@@ -1,0 +1,126 @@
+# 文本对象：接在操作符（d c y v gU > 等）后面使用，单独按没有意义。
+# 变体列出最常用的组合，便于按 diw / ci" 等反查。
+- id: textobj.word
+  categories: [textobj]
+  mode: normal
+  level: common
+  keys: ["iw", "aw", "iW", "aW"]
+  variants:
+    - id: delete
+      keys: "diw"
+      ref: delete.inner-word
+    - id: change
+      keys: "ciw"
+      ref: change.inner-word
+    - id: yank
+      keys: "yiw"
+      ref: copy.word
+    - id: select
+      keys: "viw"
+    - id: big-delete
+      keys: "diW"
+  related: [move.word, delete.inner-word, change.inner-word]
+
+- id: textobj.sentence
+  categories: [textobj]
+  mode: normal
+  level: advanced
+  keys: ["is", "as"]
+  variants:
+    - id: delete
+      keys: "das"
+    - id: change
+      keys: "cis"
+  related: [textobj.paragraph]
+
+- id: textobj.paragraph
+  categories: [textobj]
+  mode: normal
+  level: common
+  keys: ["ip", "ap"]
+  variants:
+    - id: delete
+      keys: "dap"
+    - id: yank
+      keys: "yip"
+    - id: indent
+      keys: ">ip"
+    - id: select
+      keys: "vip"
+  related: [move.paragraph, change.indent]
+
+- id: textobj.quotes
+  categories: [textobj]
+  mode: normal
+  level: common
+  keys: ['i"', 'a"', "i'", "a'", "i`", "a`"]
+  variants:
+    - id: change
+      keys: 'ci"'
+      ref: change.inner-quotes
+    - id: delete
+      keys: 'di"'
+    - id: delete-around
+      keys: 'da"'
+    - id: yank
+      keys: 'yi"'
+    - id: select
+      keys: 'vi"'
+  related: [change.inner-quotes, textobj.parens]
+
+- id: textobj.parens
+  categories: [textobj]
+  mode: normal
+  level: common
+  keys: ["i(", "a(", "ib", "ab"]
+  variants:
+    - id: change
+      keys: "ci("
+      ref: change.inner-quotes
+    - id: delete
+      keys: "di("
+    - id: delete-around
+      keys: "da("
+    - id: yank
+      keys: "yi("
+  related: [textobj.braces, textobj.brackets, jump.match-pair]
+
+- id: textobj.braces
+  categories: [textobj]
+  mode: normal
+  level: common
+  keys: ["i{", "a{", "iB", "aB"]
+  variants:
+    - id: delete
+      keys: "di{"
+    - id: yank
+      keys: "ya{"
+    - id: select
+      keys: "vi{"
+    - id: indent
+      keys: ">i{"
+  related: [textobj.parens, jump.match-pair]
+
+- id: textobj.brackets
+  categories: [textobj]
+  mode: normal
+  level: common
+  keys: ["i[", "a[", "i<", "a<"]
+  variants:
+    - id: change
+      keys: "ci["
+    - id: delete
+      keys: "di<"
+  related: [textobj.parens, textobj.tag]
+
+- id: textobj.tag
+  categories: [textobj]
+  mode: normal
+  level: advanced
+  keys: ["it", "at"]
+  variants:
+    - id: change
+      keys: "cit"
+    - id: delete
+      keys: "dat"
+  related: [textobj.brackets]

@@ -1,0 +1,85 @@
+# 插入文本。i a o 等同时属于 modes 分类。
+- id: insert.before
+  categories: [insert, modes]
+  mode: normal
+  level: basic
+  keys: ["i"]
+  variants:
+    - id: count
+      keys: "{n}i{text}<Esc>"
+      example: "3i-<Esc>"
+  related: [insert.after, insert.line-start, modes.normal]
+
+- id: insert.after
+  categories: [insert, modes]
+  mode: normal
+  level: basic
+  keys: ["a"]
+  related: [insert.before, insert.line-end]
+
+- id: insert.line-start
+  categories: [insert]
+  mode: normal
+  level: basic
+  keys: ["I"]
+  related: [insert.line-end, visual.block-insert]
+
+- id: insert.line-end
+  categories: [insert]
+  mode: normal
+  level: basic
+  keys: ["A"]
+  related: [insert.line-start, visual.block-append, visual.normal-cmd]
+
+- id: insert.line-below
+  categories: [insert, modes]
+  mode: normal
+  level: basic
+  keys: ["o"]
+  variants:
+    - id: count
+      keys: "{n}o{text}<Esc>"
+      example: "3o-<Esc>"
+  related: [insert.line-above, insert.line-end]
+
+- id: insert.line-above
+  categories: [insert]
+  mode: normal
+  level: basic
+  keys: ["O"]
+  related: [insert.line-below]
+
+- id: insert.last-position
+  categories: [insert, jump]
+  mode: normal
+  level: common
+  keys: ["gi"]
+  related: [jump.last-change, insert.before]
+
+- id: insert.delete-word
+  categories: [insert, delete]
+  mode: insert
+  level: common
+  keys: ["<C-w>"]
+  related: [insert.delete-to-start]
+
+- id: insert.delete-to-start
+  categories: [insert, delete]
+  mode: insert
+  level: common
+  keys: ["<C-u>"]
+  related: [insert.delete-word]
+
+- id: insert.paste-register
+  categories: [insert, register]
+  mode: insert
+  level: common
+  keys: ["<C-r>{reg}"]
+  related: [register.paste-from, register.yank-zero, register.readonly]
+
+- id: insert.one-command
+  categories: [insert, modes]
+  mode: insert
+  level: advanced
+  keys: ["<C-o>{cmd}"]
+  related: [modes.normal, move.scroll-cursor]

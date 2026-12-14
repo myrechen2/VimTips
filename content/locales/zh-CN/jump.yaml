@@ -1,0 +1,118 @@
+jump.file-start:
+  title: 跳到文件第一行
+  summary: 按 gg 跳到文件的第一行。
+  keywords: [跳到第一行, 文件开头, 回到顶部, 跳到开头, 第一行]
+
+jump.file-end:
+  title: 跳到文件最后一行
+  summary: 按大写 G 跳到文件的最后一行。
+  keywords: [跳到最后一行, 文件末尾, 跳到底部, 跳到结尾, 最后一行, 文件尾]
+  origin:
+    - key: G
+      kind: mnemonic
+      word: Go
+      note: Vim 帮助把 G 写作 Goto line，可以记成 Go（去某一行），不带数字就去最后一行。
+
+jump.line:
+  title: 跳到第 n 行
+  summary: 输入行号再按大写 G，或者输入冒号加行号回车，都能跳到指定行。如 42G 或 :42。
+  keywords: [跳到指定行, 跳到某一行, 跳到行号, 定位到行, 第几行]
+  examples:
+    - keys: "42G"
+      note: 跳到第 42 行。
+    - keys: ":42"
+      note: 同样跳到第 42 行，输入时看得到行号。
+  pitfalls:
+    - 想知道当前在第几行，看右下角的位置提示，或按 Ctrl+g，或用 :set nu 显示行号。
+
+jump.percent-of-file:
+  title: 跳到文件的百分之几处
+  summary: 数字加百分号跳到文件的这个比例位置，如 50% 跳到文件中间。
+  keywords: [跳到中间, 百分比位置, 文件一半]
+  examples:
+    - keys: "50%"
+      note: 跳到文件中间那一行。
+
+jump.match-pair:
+  title: 跳到配对的括号
+  summary: 光标在括号上按 % 跳到与它配对的另一半，支持 () [] {}。光标不在括号上时，先向右找本行第一个括号。
+  keywords: [括号匹配, 配对括号, 跳到对应括号, 跳到另一半括号]
+  origin:
+    - key: "%"
+      kind: mnemonic
+      note: 百分号的两个圆圈像一对括号，记作「在一对之间来回跳」。
+  examples:
+    - keys: "%"
+      before: "if ▌(a && (b || c)) {"
+      after: "if (a && (b || c)▌) {"
+
+jump.back-forward:
+  title: 跳回上一个位置、再跳回来
+  summary: Ctrl+o 回到跳转前的位置（可以连按多次往回退），Ctrl+i 再往前走。G、gg、搜索、% 等「大跳」都会被记录。
+  keywords: [返回上一个位置, 跳回去, 后退, 前进, 回到刚才的位置]
+  variants:
+    count: 往回退 {n} 个跳转位置
+  origin:
+    - key: "<C-o>"
+      kind: mnemonic
+      word: Older / Out
+      note: Vim 帮助说它跳到更旧（Older）的位置，可以记成 out（退出去）。
+    - key: "<C-i>"
+      kind: mnemonic
+      word: In
+      note: 和 Ctrl+o 相对，记成 in（再进去）。
+  pitfalls:
+    - 在终端里 Ctrl+i 和 Tab 是同一个按键。
+    - j k 这类小移动不算跳转，不会被记录。
+
+jump.last-position:
+  title: 在两个位置之间来回跳
+  summary: 连按两次单引号回到上一次跳转前所在的行；两次反引号回到精确的行和列。再按一次又跳回来。
+  keywords: [来回跳, 回到刚才, 上一次跳转的位置, 两个位置切换]
+
+jump.last-change:
+  title: 跳到上次修改的位置
+  summary: g; 跳到最近一次修改的地方，再按一次跳到更早的修改；g, 往回走。反引号加点号也跳到最后一次修改的位置。
+  keywords: [上次修改的地方, 最后编辑的位置, 跳到改动处, 刚才改的地方]
+
+jump.set-mark:
+  title: 设置标记（书签）
+  summary: m 加一个字母，把当前位置记为这个标记，如 ma。之后用 'a 或 `a 跳回来。小写字母只在本文件有效，大写字母跨文件。
+  keywords: [书签, 设置标记, 记住位置, 打标记]
+  examples:
+    - keys: "ma"
+      note: 把当前位置记为标记 a。
+  origin:
+    - key: m
+      kind: etymology
+      word: mark
+      note: m 取自 mark（标记）。
+
+jump.to-mark:
+  title: 跳到标记
+  summary: 单引号加标记名跳到标记所在行的行首，反引号加标记名跳到标记的精确位置。标记也能当范围用，如 d'a 删除到标记 a 所在行。
+  keywords: [跳到书签, 回到标记, 跳到标记位置]
+  variants:
+    delete-to: 删除从当前行到标记 {mark} 所在行的所有行
+  examples:
+    - keys: "'a"
+      note: 跳到标记 a 所在的行。
+    - keys: "`a"
+      note: 跳到标记 a 的那一列。
+
+jump.marks-list:
+  title: 查看所有标记
+  summary: :marks 列出所有标记以及它们所在的行和列。
+  keywords: [标记列表, 查看书签, 所有标记]
+
+jump.definition:
+  title: 跳到变量的定义处
+  summary: 光标在变量名上按 gd，跳到它在当前函数里第一次出现的地方（通常是定义）；gD 在整个文件里找。按 Ctrl+o 跳回来。
+  keywords: [跳到定义, 变量定义, 查找声明, 跳转到声明]
+  origin:
+    - key: gd
+      kind: etymology
+      word: goto declaration
+      note: Vim 帮助写作 Goto local Declaration（跳到局部声明）。
+  pitfalls:
+    - 这是按文字查找，不懂语言语法；找到的不一定是真正的定义。

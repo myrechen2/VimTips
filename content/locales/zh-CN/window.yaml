@@ -1,0 +1,123 @@
+window.split:
+  title: 上下分屏
+  summary: :sp 或 Ctrl+w 再按 s，把当前窗口上下分屏，两个窗口显示同一个文件；:sp 文件名 在新窗口打开另一个文件。
+  keywords: [分屏, 水平分屏, 上下分屏, 拆分窗口, 分割窗口, 同时看两个地方]
+  examples:
+    - keys: ":sp config.yaml"
+      note: 上下分屏，新窗口打开 config.yaml。
+  origin:
+    - key: "<C-w>"
+      kind: mnemonic
+      word: window
+      note: Ctrl+w 开头的命令都和窗口（window）有关；s 是 split（分割）。
+  pitfalls:
+    - 分屏后两个窗口显示的是同一份内容，在一个里改，另一个同时变。
+
+window.vsplit:
+  title: 左右分屏
+  summary: :vs 或 Ctrl+w 再按 v，把当前窗口左右分屏；:vs 文件名 在右边窗口打开另一个文件。
+  keywords: [分屏, 垂直分屏, 左右分屏, 并排显示, 对比文件]
+  examples:
+    - keys: ":vs other.py"
+      note: 左右分屏，新窗口打开 other.py。
+  origin:
+    - key: vs
+      kind: etymology
+      word: vertical split
+      note: :vs 是 :vsplit（垂直分割）的缩写。
+
+window.new:
+  title: 分屏并新建空文件
+  summary: :new 上下分出一个空白窗口，:vnew 左右分出一个空白窗口，适合临时记点东西。
+  keywords: [新建窗口, 空白窗口, 新建分屏]
+
+window.move:
+  title: 在分屏窗口之间切换
+  summary: 先按 Ctrl+w，再按 h j k l 移到左、下、上、右边的窗口；Ctrl+w 再按 w 依次轮流切换。
+  keywords: [切换窗口, 窗口间移动, 跳到另一个分屏, 切换分屏]
+  pitfalls:
+    - 先松开 Ctrl+w 再按方向字母，不需要同时按住。
+
+window.close:
+  title: 关闭当前分屏窗口
+  summary: Ctrl+w 再按 q 关闭当前窗口（只剩一个时就是退出 Vim）；Ctrl+w c 或 :close 也关闭当前窗口，但不会关掉最后一个。
+  keywords: [关闭窗口, 关闭分屏, 退出分屏]
+
+window.only:
+  title: 只保留当前窗口
+  summary: Ctrl+w 再按 o 或 :only，关掉其他所有分屏窗口，只留下当前这个。
+  keywords: [关闭其他窗口, 取消分屏, 只留一个窗口, 最大化]
+
+window.resize:
+  title: 调整分屏窗口大小
+  summary: Ctrl+w 再按 = 让所有窗口一样大；Ctrl+w + 和 Ctrl+w - 调高度，Ctrl+w > 和 Ctrl+w < 调宽度。前面加数字一次调多行。
+  keywords: [调整窗口大小, 窗口变大, 窗口变小, 平分窗口, 调高度, 调宽度]
+  variants:
+    taller: 把当前窗口加高 {n} 行
+    wider: 把当前窗口加宽 {n} 列
+    height: 把当前窗口高度设为 {n} 行
+    width: 把当前窗口宽度设为 {n} 列
+
+window.maximize:
+  title: 把当前窗口放到最大
+  summary: Ctrl+w 再按 _ 把当前窗口高度拉到最大，Ctrl+w 再按 | 把宽度拉到最大。Ctrl+w = 恢复平分。
+  keywords: [窗口最大化, 放大窗口, 临时放大]
+
+window.tab-new:
+  title: 新建标签页
+  summary: :tabnew 新建一个空白标签页；:tabe 文件名 在新标签页里打开文件。每个标签页可以有自己的分屏布局。
+  keywords: [标签页, 新标签, 在新标签打开, tab]
+  examples:
+    - keys: ":tabe app.log"
+      note: 在新标签页打开 app.log。
+
+window.tab-switch:
+  title: 切换标签页
+  summary: gt 切到下一个标签页，gT 切到上一个；数字加 gt 直接跳到第几个，如 2gt。
+  keywords: [切换标签, 下一个标签页, 上一个标签页, 跳到标签页]
+  variants:
+    nth: 跳到第 {n} 个标签页
+  origin:
+    - key: gt
+      kind: mnemonic
+      word: go tab
+      note: 记作 go to tab。
+
+window.tab-close:
+  title: 关闭标签页
+  summary: :tabc 关闭当前标签页，:tabo 关闭其他所有标签页只留当前。
+  keywords: [关闭标签页, 关闭其他标签]
+
+window.buffer-list:
+  title: 查看打开过的文件（缓冲区列表）
+  summary: :ls 列出当前打开过的所有文件，每个前面有编号，% 表示当前窗口的文件，+ 表示有未保存的修改。
+  keywords: [缓冲区, 打开的文件列表, 文件列表, buffer]
+  details: |
+    缓冲区（buffer）就是「已经读进内存的文件」。用 `:e` 打开过的文件即使不显示在窗口里，也还在缓冲区列表中，可以随时切回去。
+
+window.buffer-switch:
+  title: 切换到另一个打开过的文件
+  summary: :bn 切到下一个缓冲区，:bp 切到上一个；:b 加编号（如 :b2）或加文件名的一部分直接切过去。
+  keywords: [切换文件, 下一个文件, 上一个文件, 切换缓冲区]
+  examples:
+    - keys: ":b2"
+      note: 切到编号为 2 的文件。
+    - keys: ":b conf"
+      note: 切到文件名包含 conf 的那个文件，按 Tab 可补全。
+
+window.buffer-delete:
+  title: 关闭某个打开的文件（删除缓冲区）
+  summary: :bd 把当前文件从缓冲区列表里关掉；:bd 3 关掉编号 3 的文件。不会删除磁盘上的文件。
+  keywords: [关闭文件, 关闭缓冲区, 移除缓冲区]
+  variants:
+    nth: 关闭编号为 {n} 的缓冲区
+
+window.open-multiple:
+  title: 启动时分屏打开多个文件
+  summary: 在终端里运行 vim -o 文件1 文件2 上下分屏打开，vim -O 左右分屏打开，vim -p 每个文件一个标签页。
+  keywords: [同时打开多个文件, 分屏打开, 启动分屏, 命令行参数]
+  examples:
+    - keys: "vim -O a.conf b.conf"
+      note: 左右并排打开两个文件，方便对比。
+  pitfalls:
+    - 这是在 shell 里输入的命令，不是在 Vim 里。

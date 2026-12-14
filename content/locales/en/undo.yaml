@@ -1,0 +1,60 @@
+undo.undo:
+  title: Undo
+  summary: Press u in Normal mode to undo the last change; keep pressing to go further back.
+  keywords: [undo, revert, step back]
+  variants:
+    count: Undo {n} times
+  origin:
+    - key: u
+      kind: etymology
+      word: undo
+      note: u is for undo.
+  pitfalls:
+    - In Insert mode u just types a u; press Esc first.
+    - Do not press Ctrl+z; that suspends Vim. See "Pressed Ctrl+Z by mistake".
+    - Everything typed between entering Insert mode and pressing Esc is one change, so one u removes it all.
+
+undo.redo:
+  title: Redo
+  summary: Ctrl+r brings back a change you just undid.
+  keywords: [redo, undo the undo, restore]
+  variants:
+    count: Redo {n} times
+  origin:
+    - key: "<C-r>"
+      kind: etymology
+      word: redo
+      note: r is for redo.
+
+undo.line:
+  title: Undo all changes on the line
+  summary: Capital U undoes all recent changes made on one line at once. Press U again to restore them.
+  keywords: [undo line, restore line]
+  pitfalls:
+    - U itself counts as a change that u can undo; plain u is usually enough.
+
+undo.repeat:
+  title: Repeat the last change
+  summary: The period repeats your last change. After dd, press . to delete another line; after A; to append a semicolon, move to another line and press . to add it there too.
+  keywords: [repeat last change, dot command, do it again]
+  variants:
+    count: Repeat the last change with count {n}
+  examples:
+    - keys: "."
+      note: Change a word with cw, press n to find the next one, then . to change it the same way.
+  origin:
+    - key: "."
+      kind: mnemonic
+      note: A small, easy key; think "do that again, dot".
+  pitfalls:
+    - The dot repeats changes only, not motions or searches.
+
+undo.time:
+  title: Undo or redo by time
+  summary: :earlier 10m takes the file back to how it was 10 minutes ago and :later 10m goes forward. Units are s, m, h, or f for file saves.
+  keywords: [undo by time, go back minutes, earlier later]
+  examples:
+    - keys: ":earlier 10m"
+      note: Go back 10 minutes.
+    - keys: ":earlier 1f"
+      note: Go back to the last saved state.

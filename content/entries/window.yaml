@@ -1,0 +1,126 @@
+# 分屏、标签页与缓冲区。
+- id: window.split
+  categories: [window]
+  mode: cmdline
+  level: basic
+  keys: [":sp", "<C-w>s", ":sp {file}"]
+  related: [window.vsplit, window.move, window.close]
+
+- id: window.vsplit
+  categories: [window]
+  mode: cmdline
+  level: basic
+  keys: [":vs", ":vsp", "<C-w>v", ":vs {file}"]
+  related: [window.split, window.move, window.close]
+
+- id: window.new
+  categories: [window]
+  mode: cmdline
+  level: advanced
+  keys: [":new", ":vnew"]
+  related: [window.split, window.vsplit]
+
+- id: window.move
+  categories: [window]
+  mode: normal
+  level: basic
+  keys: ["<C-w>h", "<C-w>j", "<C-w>k", "<C-w>l", "<C-w>w"]
+  related: [window.split, window.vsplit]
+
+- id: window.close
+  categories: [window]
+  mode: normal
+  level: basic
+  keys: ["<C-w>q", "<C-w>c", ":close"]
+  related: [window.only, file.quit, file.all]
+
+- id: window.only
+  categories: [window]
+  mode: normal
+  level: common
+  keys: ["<C-w>o", ":only"]
+  related: [window.close]
+
+- id: window.resize
+  categories: [window]
+  mode: normal
+  level: common
+  keys: ["<C-w>=", "<C-w>+", "<C-w>-", "<C-w>>", "<C-w><"]
+  variants:
+    - id: taller
+      keys: "{n}<C-w>+"
+      example: "5<C-w>+"
+    - id: wider
+      keys: "{n}<C-w>>"
+      example: "10<C-w>>"
+    - id: height
+      keys: ":resize {n}"
+      example: ":resize 20"
+    - id: width
+      keys: ":vertical resize {n}"
+      example: ":vertical resize 80"
+  related: [window.maximize]
+
+- id: window.maximize
+  categories: [window]
+  mode: normal
+  level: advanced
+  keys: ["<C-w>_", "<C-w>|"]
+  related: [window.resize, window.only]
+
+- id: window.tab-new
+  categories: [window]
+  mode: cmdline
+  level: common
+  keys: [":tabnew", ":tabe {file}"]
+  related: [window.tab-switch, window.tab-close]
+
+- id: window.tab-switch
+  categories: [window]
+  mode: normal
+  level: common
+  keys: ["gt", "gT"]
+  variants:
+    - id: nth
+      keys: "{n}gt"
+      example: "2gt"
+  related: [window.tab-new, window.tab-close]
+
+- id: window.tab-close
+  categories: [window]
+  mode: cmdline
+  level: common
+  keys: [":tabclose", ":tabc", ":tabo"]
+  related: [window.tab-new, window.close]
+
+- id: window.buffer-list
+  categories: [window, file]
+  mode: cmdline
+  level: common
+  keys: [":ls"]
+  related: [window.buffer-switch, window.buffer-delete]
+
+- id: window.buffer-switch
+  categories: [window, file]
+  mode: cmdline
+  level: common
+  keys: [":bn", ":bp", ":b{n}", ":b {file}"]
+  related: [window.buffer-list, window.buffer-delete]
+
+- id: window.buffer-delete
+  categories: [window, file]
+  mode: cmdline
+  level: advanced
+  keys: [":bd"]
+  variants:
+    - id: nth
+      keys: ":bd {n}"
+      example: ":bd 3"
+  related: [window.buffer-list]
+
+- id: window.open-multiple
+  categories: [window, file]
+  mode: cmdline
+  level: common
+  keys: ["vim -o {file}", "vim -O {file}", "vim -p {file}"]
+  related: [window.split, window.vsplit, window.tab-new]

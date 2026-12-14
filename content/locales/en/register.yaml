@@ -1,0 +1,117 @@
+register.yank-to:
+  title: Yank or delete into a named register
+  summary: A double quote and a register name (a to z) before y or d stores the text in that register without touching the others, so you can keep several clips at once.
+  keywords: [register, named register, yank to register, multiple clipboards]
+  examples:
+    - keys: '"ayy'
+      note: Yank the current line into register a.
+    - keys: '"byiw'
+      note: Yank the word into register b.
+    - keys: '"cd3j'
+      note: Delete this line and 3 below into register c.
+  origin:
+    - key: '"'
+      kind: mnemonic
+      note: The quote "names" the register that follows; think "use this register".
+  details: |
+    Registers are Vim's many clipboards:
+
+    | Register | Holds |
+    |---|---|
+    | `""` | unnamed; the last yank or delete, used by plain p |
+    | `"0` | the last yank (deletes do not overwrite it) |
+    | `"1` to `"9` | recently deleted lines, newest first |
+    | `"a` to `"z` | your named registers; uppercase appends |
+    | `"_` | black hole; discards |
+    | `"+` `"*` | system clipboard |
+    | `".` `"%` `":` `"/` | last inserted text, file name, last command, last search |
+
+register.paste-from:
+  title: Put from a register
+  summary: A double quote, the register name and p (or P) puts that register's contents, as in "ap.
+  keywords: [paste from register, put register]
+  examples:
+    - keys: '"ap'
+      note: Put register a after the cursor.
+
+register.append:
+  title: Append to a register (uppercase name)
+  summary: Using an uppercase register name appends instead of overwriting; "Ayy adds the current line to register a. Useful for collecting lines from around the file.
+  keywords: [append to register, collect lines, accumulate yank]
+  examples:
+    - keys: '"Ayy'
+      note: Append this line to register a, then "ap puts them all.
+
+register.yank-zero:
+  title: Put the last yank (unaffected by deletes)
+  summary: '"0p puts the text you last yanked with y. If you yank, then delete something else, p puts the deleted text; "0p gets your yank back.'
+  keywords: [paste previous yank, yank overwritten, wrong paste after delete]
+  examples:
+    - keys: '"0p'
+      note: yiw a word, diw an old word elsewhere; "0p still puts the yanked word.
+
+register.blackhole:
+  title: Delete without overwriting your yank (black hole)
+  summary: '"_ is the black hole register; text deleted into it is discarded and your yanked text stays intact, as in "_dd.'
+  keywords: [delete without yank, black hole register, discard delete]
+  variants:
+    replace-selection: In Visual mode, replace the selection with the yanked text without losing it
+  examples:
+    - keys: '"_dd'
+      note: Delete the line; p still puts what you yanked earlier.
+
+register.clipboard:
+  title: Yank to and put from the system clipboard
+  summary: '"+y yanks into the system clipboard and "+p puts from it. Vim must be built with clipboard support.'
+  keywords: [system clipboard, copy to clipboard, paste from clipboard]
+  variants:
+    all: Copy the whole file to the system clipboard
+  examples:
+    - keys: '"+yy'
+      note: Yank the current line into the system clipboard.
+  details: |
+    Check support with `vim --version | grep clipboard` in a shell: `+clipboard` means supported, `-clipboard` means not.
+
+    On Linux `"*` is the mouse selection (middle-click paste) and `"+` is the Ctrl+C / Ctrl+V clipboard; on macOS and Windows they are the same.
+  pitfalls:
+    - Over SSH, "+ is the server's clipboard (usually none), not your computer's. See "Copy from a remote server".
+
+register.ssh-copy:
+  title: Copy from a remote server to your computer
+  summary: Remote Vim usually cannot reach your local clipboard, so use the terminal's own selection. Turn off Vim's mouse with :set mouse=, select with the mouse and use the terminal's copy key.
+  keywords: [remote copy, ssh copy, copy to local, mouse selects visual mode, server clipboard]
+  details: |
+    **Copy (server to your computer)**
+
+    1. `:set mouse=` turns off Vim's mouse handling (the default config turns it on, so dragging starts Visual mode).
+       Or keep it and hold a modifier while dragging: Shift in most terminals, Option in iTerm2, Fn in macOS Terminal.
+    2. `:set nonu` first so line numbers are not copied.
+    3. Select with the mouse and copy with the terminal's key (Ctrl+Shift+C or copy-on-select in Windows Terminal, ⌘C on macOS).
+
+    For more than a screenful it is easier to `cat` the file in another terminal window and copy from there, or `scp` it to your computer.
+
+    **Paste (your computer to the server)**
+
+    1. Enter Insert mode and paste with the terminal's key (Ctrl+Shift+V or ⌘V).
+    2. If the indentation turns into a staircase, `:set paste` before pasting and `:set nopaste` afterwards.
+  pitfalls:
+    - With the mouse off, the scroll wheel may scroll the terminal instead of Vim.
+    - Restore it later with :set mouse=a.
+
+register.list:
+  title: Show register contents
+  summary: :reg lists what every register holds; :reg a shows only register a. :di does the same.
+  keywords: [show registers, list registers, clipboard history]
+  examples:
+    - keys: ":reg a"
+      note: Only register a.
+    - keys: ":reg 0"
+      note: The last yank.
+
+register.readonly:
+  title: "Special registers: file name, last command, last search"
+  summary: '"%p puts the current file name, ".p the last inserted text, ":p the last command line and "/p the last search.'
+  keywords: [paste file name, read-only registers, last command]
+  examples:
+    - keys: '"%p'
+      note: Put the current file name after the cursor.

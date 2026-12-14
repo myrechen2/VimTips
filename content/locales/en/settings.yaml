@@ -1,0 +1,158 @@
+settings.number:
+  title: Show or hide line numbers
+  summary: :set nu shows line numbers on the left, :set nonu hides them and :set nu! toggles.
+  keywords: [line numbers, show line numbers, hide line numbers]
+  origin:
+    - key: nu
+      kind: etymology
+      word: number
+      note: nu is short for the number option. A no prefix turns an option off and a trailing ! toggles it; this works for every on/off option.
+
+settings.relative-number:
+  title: Relative line numbers
+  summary: :set rnu shows each line's distance from the cursor, so you can read off counts for 5j or 3dd. Combined with :set nu the current line shows its real number.
+  keywords: [relative numbers, relative line numbers, distance]
+
+settings.paste:
+  title: Paste mode (stop pasted text from re-indenting)
+  summary: If pasted code turns into a staircase of indentation, run :set paste, paste in Insert mode, then :set nopaste.
+  keywords: [paste mode, paste indentation broken, staircase indent, pasted code messed up]
+  examples:
+    - keys: ":set paste"
+      note: Turn paste mode on; the bottom shows -- INSERT (paste) --.
+  details: |
+    Why: the terminal sends pasted text as if you typed it, and auto-indent adds indentation to every line again.
+
+    `paste` temporarily turns off auto-indent, text wrapping and similar features, so turn it off when you are done or they stay disabled.
+
+    Recent Vim versions detect pastes automatically in most terminals (bracketed paste), but older or minimal builds on servers may still need it.
+  pitfalls:
+    - Remember :set nopaste afterwards, or auto-indent and mappings stay off.
+
+settings.hlsearch:
+  title: Toggle search highlighting
+  summary: :set hls highlights every match, :set nohls turns it off. :set is jumps to matches while you type the pattern.
+  keywords: [highlight search, hlsearch, incremental search]
+  variants:
+    incsearch: Search as you type, showing the first match live
+
+settings.ignorecase:
+  title: Ignore case when searching
+  summary: :set ic makes searches case-insensitive, :set noic restores it. Add :set scs (smartcase) to ignore case only when the pattern is all lowercase.
+  keywords: [ignore case, case insensitive, smartcase]
+  pitfalls:
+    - smartcase only works when ignorecase is on.
+
+settings.list:
+  title: Show tabs and trailing spaces
+  summary: :set list shows tabs as ^I and line ends as $, so you can tell tabs from spaces and spot trailing spaces; :set nolist turns it off.
+  keywords: [show invisible characters, show tabs, show whitespace, list mode]
+  details: |
+    For clearer symbols:
+
+    ```
+    :set listchars=tab:>-,trail:~,eol:$
+    ```
+
+    Tabs show as `>---` and trailing spaces as `~`.
+
+settings.syntax:
+  title: Turn syntax highlighting on or off
+  summary: :syntax on colors code according to its file type; :syntax off turns it off.
+  keywords: [syntax highlighting, colors, turn off colors]
+
+settings.indent:
+  title: Set indent width and tabs to spaces
+  summary: :set ts=4 sw=4 et shows tabs as 4 columns, indents by 4 and inserts spaces instead of tabs; :retab converts existing tabs to match.
+  keywords: [indent width, tabs to spaces, expandtab, tab width, 4 spaces]
+  variants:
+    noexpand: Indent with real tab characters (needed for Makefiles)
+  examples:
+    - keys: ":set ts=4 sw=4 et"
+      note: 4-space indentation.
+    - keys: ":set ts=2 sw=2 et"
+      note: 2-space indentation (common for YAML).
+  details: |
+    - `ts` (tabstop): how many columns a tab character shows as.
+    - `sw` (shiftwidth): how far `>>` and auto-indent move.
+    - `et` (expandtab): the Tab key inserts spaces instead of a tab character.
+
+settings.wrap:
+  title: Toggle line wrapping
+  summary: :set wrap shows long lines wrapped onto the next screen line; :set nowrap keeps them on one line and you scroll sideways. Only the display changes, not the file.
+  keywords: [wrap lines, line wrap, long lines, nowrap]
+  pitfalls:
+    - With wrapping, j and k move by real lines and can skip several screen lines; gj and gk move by screen lines.
+
+settings.query:
+  title: Check an option's current value
+  summary: ":set option? shows its current value, as in :set ts? giving tabstop=8. :verbose set ts? also shows which config file set it."
+  keywords: [show setting, current value, check option]
+  variants:
+    verbose: Show the value of {option} and where it was set
+  examples:
+    - keys: ":set ts?"
+      note: Show the tab width.
+    - keys: ":set ff?"
+      note: Show the line ending format.
+
+settings.fileformat:
+  title: Line endings (^M at line ends)
+  summary: Files from Windows may show ^M at line ends. :set ff? shows the format; :set ff=unix and then :w converts to Linux line endings.
+  keywords: [^m, line endings, windows line endings, dos format, crlf]
+  details: |
+    - `unix`: lines end in LF, used by Linux and macOS.
+    - `dos`: lines end in CRLF, used by Windows.
+
+    If only some lines show ^M (mixed endings), remove them with `:%s/\r$//`.
+  pitfalls:
+    - Scripts with Windows line endings fail with "bad interpreter"; set ff=unix and save.
+
+settings.encoding:
+  title: Garbled text, reopen with another encoding
+  summary: If Chinese or other non-ASCII text looks garbled, :e ++enc=gbk rereads it as GBK. To save it as UTF-8, :set fenc=utf-8 and then :w.
+  keywords: [garbled text, encoding, mojibake, gbk, utf-8, file encoding]
+  examples:
+    - keys: ":e ++enc=gbk"
+      note: Reread the current file as GBK.
+    - keys: ":set fenc=utf-8"
+      note: Save as UTF-8 from now on, then :w.
+  details: |
+    - `:set fenc?` shows which encoding the file will be saved in.
+    - Chinese files from Windows are often GBK (cp936); on Linux they are usually UTF-8.
+  pitfalls:
+    - If the terminal itself is not UTF-8, text stays garbled; check the terminal and SSH client encoding first.
+
+settings.mouse:
+  title: Enable the mouse
+  summary: :set mouse=a lets you click to place the cursor, drag to select, scroll and resize splits; :set mouse= turns it off.
+  keywords: [mouse, enable mouse, mouse support, scroll]
+  pitfalls:
+    - With the mouse on, dragging starts Visual mode and does not copy to your local clipboard. See "Copy from a remote server".
+
+settings.showcmd:
+  title: Show the command being typed
+  summary: :set showcmd shows keys you have typed but not finished in the bottom-right corner, such as d2 before the motion, so you can check what you pressed.
+  keywords: [show command, show keys, partial command]
+
+settings.vimrc:
+  title: Make settings permanent (.vimrc)
+  summary: Settings changed with :set only last for this session. Put them in ~/.vimrc without the colon and they apply every time Vim starts.
+  keywords: [vimrc, config file, permanent settings, save settings]
+  examples:
+    - keys: ":e ~/.vimrc"
+      note: Open your config file, creating it if needed.
+  details: |
+    A starter config:
+
+    ```vim
+    source $VIMRUNTIME/defaults.vim
+    set number
+    set hlsearch ignorecase smartcase
+    set tabstop=4 shiftwidth=4 expandtab
+    ```
+
+    After saving, `:source ~/.vimrc` applies it right away, or restart Vim.
+  pitfalls:
+    - Once ~/.vimrc exists Vim stops loading defaults.vim (syntax highlighting, the ruler and more disappear), so make the first line source $VIMRUNTIME/defaults.vim.
+    - On a shared server this only changes your own user's config.

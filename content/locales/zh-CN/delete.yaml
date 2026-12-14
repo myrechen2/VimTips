@@ -1,10 +1,32 @@
+delete.char:
+  title: 删除光标处的字符
+  summary: 按 x 删除光标所在的一个字符，相当于 Delete 键。删掉的字符可以用 p 粘贴。
+  keywords: [删除字符, 删一个字, 删掉一个字母, delete 键]
+  variants:
+    count: 从光标处起删除 {n} 个字符
+  examples:
+    - keys: "3x"
+      before: "hel▌lllo"
+      after: "hel▌o"
+  origin:
+    - key: x
+      kind: mnemonic
+      note: 像用 X 把字划掉。
+
+delete.char-before:
+  title: 删除光标前的字符
+  summary: 按大写 X 删除光标左边的一个字符，相当于退格键。
+  keywords: [退格, 删除前一个字符, 删左边的字]
+  variants:
+    count: 删除光标左边的 {n} 个字符
+
 delete.line:
   title: 删除（剪切）当前行
-  summary: 删除光标所在的整行。删掉的内容存进寄存器，可以用 p 粘贴，所以它就是剪切。
-  keywords: [删除行, 删一行, 剪切行, 删除多行, 删掉整行]
+  summary: 删除光标所在的整行。删掉的内容存进寄存器，可以用 p 粘贴，所以它就是剪切。前面加数字删除多行。
+  keywords: [删除行, 删一行, 剪切行, 删除多行, 删掉整行, 剪切多行]
   variants:
     count: 从当前行开始删除 {n} 行
-    to-file-end: 从当前行删除到文件末尾
+    down: 删除当前行和下面 {n} 行
   examples:
     - keys: 3dd
       before: "第1行\n▌第2行\n第3行\n第4行\n第5行"
@@ -14,13 +36,133 @@ delete.line:
       kind: etymology
       word: delete
       note: d 是 delete 的首字母。
+  details: |
+    操作符连按两次表示「整行」：dd 删一行、yy 复制一行、cc 改一行、>> 缩进一行。
+    前面加数字就是多行：3dd 删 3 行。也可以 d 加移动：d2j 删当前行和下面 2 行（共 3 行）。
   pitfalls:
     - 删除的内容会覆盖无名寄存器，之前复制的内容要用 "0p 才能粘贴回来。
+    - 只想删除、不想覆盖剪贴的内容，用 "_dd。
+
+delete.word:
+  title: 删除单词
+  summary: dw 从光标删到下一个单词开头（连同后面的空格）；de 删到单词结尾，不带空格。
+  keywords: [删除单词, 删一个词, 删除后面的单词, 删词]
+  variants:
+    count: 删除光标后的 {n} 个单词
+    count-before: 删除光标后的 {n} 个单词（另一种写法）
+    back: 删除光标前到单词开头的部分
+  examples:
+    - keys: "d3w"
+      before: "one ▌two three four five"
+      after: "one ▌five"
+  pitfalls:
+    - 光标在单词中间时 dw 只删光标后半截；想删整个单词用 diw 或 daw。
+
+delete.inner-word:
+  title: 删除光标所在的整个单词
+  summary: diw 删除光标所在的整个单词，光标在单词中间也行；daw 连同后面的一个空格一起删。
+  keywords: [删除整个单词, 删掉这个词, 删除当前单词]
+  examples:
+    - keys: "daw"
+      before: "one tw▌o three"
+      after: "one ▌three"
+  origin:
+    - key: iw
+      kind: mnemonic
+      word: inner word / a word
+      note: i 是 inner（里面，不含空格），a 是 a word（一个完整的词，含空格）。
+
+delete.to-line-end:
+  title: 删除到行尾
+  summary: 大写 D 删除从光标到行尾的内容，等同于 d$。
+  keywords: [删除到行尾, 删掉后面的内容, 删除光标后面, 删除行尾]
+  examples:
+    - keys: "D"
+      before: "name = ▌\"old value\""
+      after: "name =▌ "
+
+delete.to-line-start:
+  title: 删除到行首
+  summary: d0 删除从行首到光标前的内容；d^ 删到第一个非空字符，保留缩进。
+  keywords: [删除到行首, 删掉前面的内容, 删除光标前面]
+
 delete.to-file-end:
   title: 删除到文件末尾
-  summary: 删除从当前行到最后一行的全部内容（整行删除）。
-  keywords: [删除到末尾, 删到文件尾, 删除后面所有行]
+  summary: dG 删除从当前行到最后一行的全部内容（整行删除）。
+  keywords: [删除到末尾, 删到文件尾, 删除后面所有行, 删除下面所有]
+
+delete.to-file-start:
+  title: 删除到文件开头
+  summary: dgg 删除从当前行到第一行的全部内容（整行删除）。
+  keywords: [删除到开头, 删除上面所有行, 删到文件头]
+
+delete.to-char:
+  title: 删除到某个字符
+  summary: dt 加字符删到这个字符之前，df 加字符连这个字符一起删。只在当前行有效。
+  keywords: [删除到字符, 删到括号, 删到逗号, 删除到某处]
+  variants:
+    back-till: 向左删除到字符 {char} 之后
+    back-find: 向左删除到字符 {char}（含）
+  examples:
+    - keys: "dt)"
+      before: "print(▌name, age)"
+      after: "print(▌)"
+    - keys: "df,"
+      before: "print(▌name, age)"
+      after: "print(▌ age)"
+
 delete.all:
   title: 清空全文
   summary: 删除文件里的所有行。ggdG 先跳到第一行再删到最后一行；:%d 用命令行一步完成。
   keywords: [删除全部, 清空文件, 删除所有内容, 全部删除]
+  pitfalls:
+    - 删错了按 u 撤销；还没保存的话也可以用 :e! 放弃所有修改。
+
+delete.range:
+  title: 删除第几行到第几行
+  summary: 冒号加起止行号加 d，删除这个范围内的所有行，如 :10,20d。
+  keywords: [删除指定行, 删除范围, 删除行号范围, 按行号删除]
+  examples:
+    - keys: ":10,20d"
+      note: 删除第 10 到 20 行。
+    - keys: ":.,$d"
+      note: 点号是当前行，$ 是最后一行，即删到文件末尾。
+  details: |
+    命令行范围的写法：
+
+    | 写法 | 含义 |
+    |---|---|
+    | `10,20` | 第 10 到 20 行 |
+    | `.` | 当前行 |
+    | `$` | 最后一行 |
+    | `%` | 全文 |
+    | `.,+3` | 当前行和下面 3 行 |
+    | `'<,'>` | 可视模式选中的行 |
+
+delete.matching-lines:
+  title: 删除所有包含某内容的行
+  summary: ":g/模式/d 删除所有匹配的行，例如 :g/DEBUG/d 删除所有含 DEBUG 的行，:g/^$/d 删除所有空行。"
+  keywords: [删除匹配的行, 删除包含某字的行, 删除空行, 批量删除行, 过滤行]
+  examples:
+    - keys: ":g/DEBUG/d"
+      note: 删除所有包含 DEBUG 的行。
+    - keys: ":g/^$/d"
+      note: 删除所有空行（^$ 表示空行）。
+  origin:
+    - key: g
+      kind: etymology
+      word: global
+      note: :g 是 :global，对全文每个匹配的行执行后面的命令。
+
+delete.non-matching-lines:
+  title: 删除所有不包含某内容的行
+  summary: ":v/模式/d 只保留匹配的行，其余全部删除。:g!/模式/d 效果相同。"
+  keywords: [保留匹配的行, 删除不匹配的行, 只保留, 反向过滤]
+  examples:
+    - keys: ":v/ERROR/d"
+      note: 只留下含 ERROR 的行。
+  origin:
+    - key: v
+      kind: mnemonic
+      word: inVert
+      note: :v 是 :vglobal，可以记成 inVert（反过来）。

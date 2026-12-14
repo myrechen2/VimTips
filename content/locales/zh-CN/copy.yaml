@@ -1,16 +1,139 @@
 copy.line:
   title: 复制当前行
-  summary: 把光标所在的整行复制到寄存器，之后用 p 粘贴到下一行。
-  keywords: [复制行, 复制一行, 复制多行, 拷贝行]
+  summary: yy 把光标所在的整行复制到寄存器，之后用 p 粘贴到下一行。前面加数字复制多行。
+  keywords: [复制行, 复制一行, 复制多行, 拷贝行, 复制整行]
   variants:
     count: 从当前行开始复制 {n} 行
+    down: 复制当前行和下面 {n} 行
     register: 把当前行复制到寄存器 {reg}
+  examples:
+    - keys: "3yy"
+      note: 复制 3 行，移到别处按 p 粘贴。
   origin:
     - key: y
       kind: etymology
       word: yank
       note: y 来自 yank（拽出来），Vi 里「复制」叫 yank。
+  pitfalls:
+    - Vim 默认的复制只进 Vim 自己的寄存器，不进系统剪贴板。要复制到电脑剪贴板见「系统剪贴板」和「远程服务器上复制到本机」。
+
+copy.word:
+  title: 复制单词
+  summary: yiw 复制光标所在的整个单词；yw 从光标复制到下一个单词开头。
+  keywords: [复制单词, 复制一个词, 拷贝单词]
+  variants:
+    with-space: 复制光标所在的单词和后面的空格
+    count: 复制光标后的 {n} 个单词
+
+copy.to-line-end:
+  title: 复制到行尾
+  summary: y$ 复制从光标到行尾的内容。
+  keywords: [复制到行尾, 复制后半行, 复制光标后面]
+  variants:
+    to-start: 复制从行首到光标前的内容
+    to-first-char: 复制从第一个非空字符到光标前的内容
+  pitfalls:
+    - 大写 Y 在 Vim 默认配置下复制整行，不是到行尾（和 D、C 不一样）。
+
+copy.to-file-end:
+  title: 复制到文件末尾
+  summary: yG 复制从当前行到最后一行的所有行。
+  keywords: [复制到末尾, 复制下面所有行, 复制到文件尾]
+  variants:
+    to-start: 复制从当前行到第一行的所有行
+
 copy.all:
   title: 复制全文
-  summary: 复制文件里的所有行。ggyG 先跳到第一行再复制到最后一行；:%y 用命令行一步完成。
-  keywords: [复制全部, 全选复制, 复制整个文件]
+  summary: 复制文件里的所有行。ggyG 先跳到第一行再复制到最后一行；:%y 用命令行一步完成，光标不动。
+  keywords: [复制全部, 全选复制, 复制整个文件, 复制所有内容]
+  variants:
+    clipboard: 复制全文到系统剪贴板（需要 Vim 支持剪贴板）
+
+copy.paste-after:
+  title: 粘贴到后面
+  summary: p 把寄存器里的内容粘贴到光标后面；如果复制的是整行，就粘贴到下一行。
+  keywords: [粘贴, 贴上, 粘贴到下一行, 粘贴到后面]
+  variants:
+    count: 粘贴 {n} 次
+  origin:
+    - key: p
+      kind: etymology
+      word: put
+      note: p 取自 put（放），Vim 帮助里粘贴叫 put。
+  pitfalls:
+    - 刚用 dd 或 x 删过东西，p 粘贴的是删掉的内容。想粘贴之前复制的，用 "0p。
+
+copy.paste-before:
+  title: 粘贴到前面
+  summary: 大写 P 把内容粘贴到光标前面；如果复制的是整行，就粘贴到上一行。
+  keywords: [粘贴到上一行, 粘贴到前面, 在上方粘贴]
+  variants:
+    count: 在前面粘贴 {n} 次
+
+copy.paste-cursor-after:
+  title: 粘贴后光标移到粘贴内容后面
+  summary: gp 和 p 一样粘贴，但光标停在粘贴内容的后面，方便连续粘贴；gP 对应 P。
+  keywords: [连续粘贴, 粘贴后光标位置]
+
+copy.range:
+  title: 复制第几行到第几行
+  summary: 冒号加起止行号加 y，复制这个范围内的行，光标不动，如 :10,20y。
+  keywords: [复制指定行, 复制范围, 按行号复制, 复制几行到几行]
+  examples:
+    - keys: ":10,20y"
+      note: 复制第 10 到 20 行，之后按 p 粘贴。
+
+copy.lines-to:
+  title: 把某几行复制到指定位置
+  summary: ":起,止t目标行 把这些行复制一份放到目标行下面，不经过寄存器。:t. 把当前行复制到下一行。"
+  keywords: [复制行到某处, 复制到第几行后, 拷贝行到指定位置]
+  variants:
+    current: 把当前行复制到第 {c} 行下面
+  examples:
+    - keys: ":1,3t$"
+      note: 把第 1 到 3 行复制到文件末尾。
+    - keys: ":5,8t0"
+      note: 把第 5 到 8 行复制到文件开头。
+  origin:
+    - key: t
+      kind: mnemonic
+      word: to / copy To
+      note: :t 是 :copy 的别名，记成「复制 to 某处」。
+
+copy.move-lines:
+  title: 把某几行移动到指定位置
+  summary: ":起,止m目标行 把这些行剪下来放到目标行下面。:m0 把当前行移到文件开头。"
+  keywords: [移动行, 把行挪到, 行移动到, 调整行顺序]
+  variants:
+    current: 把当前行移到第 {c} 行下面
+  examples:
+    - keys: ":10,12m0"
+      note: 把第 10 到 12 行移到文件开头。
+  origin:
+    - key: m
+      kind: etymology
+      word: move
+      note: :m 是 :move 的缩写。
+
+copy.duplicate-line:
+  title: 复制一行到下面（重复当前行）
+  summary: yyp 复制当前行并粘贴到下一行，得到一模一样的两行。
+  keywords: [重复当前行, 复制一行到下面, 再来一行, 复制本行]
+
+copy.swap-lines:
+  title: 交换当前行和下一行
+  summary: ddp 剪下当前行再粘贴到下一行后面，相当于两行互换；ddkP 把当前行和上一行互换。
+  keywords: [交换两行, 上下行互换, 行下移, 行上移]
+  examples:
+    - keys: "ddp"
+      before: "▌第二行\n第一行"
+      after: "第一行\n▌第二行"
+
+copy.swap-chars:
+  title: 交换两个字符
+  summary: xp 删掉光标处的字符再粘贴到后面，相当于交换相邻两个字符，常用来改打反的字母。
+  keywords: [交换字符, 字母打反, 调换两个字母]
+  examples:
+    - keys: "xp"
+      before: "t▌eh"
+      after: "th▌e"

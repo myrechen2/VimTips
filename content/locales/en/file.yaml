@@ -1,4 +1,140 @@
+file.save:
+  title: Save
+  summary: :w writes your changes to the file and keeps editing.
+  keywords: [save, write, save file]
+  variants:
+    force: Force the write (file is read-only but you have permission)
+  origin:
+    - key: w
+      kind: etymology
+      word: write
+      note: :w is short for :write.
+  pitfalls:
+    - Do not press Ctrl+S in a terminal to save; it freezes the terminal. See "Terminal frozen".
+
+file.quit:
+  title: Quit
+  summary: :q quits Vim. With unsaved changes it refuses with E37.
+  keywords: [quit, exit, close, how to exit vim, leave vim]
+  origin:
+    - key: q
+      kind: etymology
+      word: quit
+      note: :q is short for :quit.
+
 file.save-quit:
   title: Save and quit
-  summary: Writes the file and quits Vim. :x and ZZ only write when there are changes.
-  keywords: [save and quit, write quit, save exit]
+  summary: :wq saves and quits. :x and ZZ also save and quit but only write when something changed, so the file's modification time is untouched otherwise.
+  keywords: [save and quit, write and quit, save and exit]
+  origin:
+    - key: ZZ
+      kind: mnemonic
+      note: Two capital Zs, like a final full stop. ZZ saves and quits; ZQ quits without saving (Q for quit).
+
+file.force-quit:
+  title: Quit without saving
+  summary: :q! throws away all changes and quits; ZQ does the same. Use it when you have made a mess.
+  keywords: [quit without saving, force quit, discard changes, cannot exit vim]
+  pitfalls:
+    - Unsaved changes are lost for good.
+
+file.all:
+  title: Save or quit all files
+  summary: "With several files or windows open: :wa saves all, :qa quits all, :wqa saves all and quits, :qa! quits all without saving."
+  keywords: [save all, quit all, close all windows]
+
+file.save-as:
+  title: Save as
+  summary: ":w filename writes the text to another file but keeps editing the original; :saveas filename writes it and switches to editing the new file."
+  keywords: [save as, save copy, write to new file]
+  examples:
+    - keys: ":w backup.conf"
+      note: Write a copy to backup.conf; you are still editing the original.
+    - keys: ":saveas new.conf"
+      note: Write new.conf and keep editing it from now on.
+
+file.write-range:
+  title: Save some lines to another file
+  summary: ":a,bw filename writes only those lines to another file, as in :10,20w part.txt."
+  keywords: [save some lines, export lines, write range]
+  variants:
+    append: Append those lines to the end of {file}
+  examples:
+    - keys: ":10,20w part.txt"
+      note: Save lines 10 to 20 as part.txt.
+
+file.open:
+  title: Open another file
+  summary: ":e filename opens another file in the current window; Tab completes the name."
+  keywords: [open file, edit file, switch file, new file]
+  examples:
+    - keys: ":e /etc/hosts"
+      note: Open /etc/hosts.
+  origin:
+    - key: e
+      kind: etymology
+      word: edit
+      note: :e is short for :edit.
+  pitfalls:
+    - With unsaved changes you get E37; save with :w first.
+
+file.revert:
+  title: Discard changes and reload
+  summary: :e! throws away all unsaved changes and reloads the file as last saved, without leaving Vim.
+  keywords: [discard changes, revert file, reload file, undo all]
+  pitfalls:
+    - The discarded changes can still be undone with u, but do not rely on it.
+
+file.sudo-save:
+  title: Save without permission (sudo save)
+  summary: Forgot sudo when opening a system file and now saving fails? :w !sudo tee % writes it through sudo; after entering the password press L to reload.
+  keywords: [save with sudo, permission denied, cannot write, forgot sudo, can't open file for writing]
+  variants:
+    quiet: The same sudo save without echoing the file to the screen
+  details: |
+    1. Type `:w !sudo tee %` and press Enter.
+    2. Enter your sudo password.
+    3. Vim warns that the file changed outside (W12); press `L` to reload or `O` to keep the buffer.
+    4. Then quit with `:q!`.
+
+    How it works: the buffer is piped to `sudo tee`, which writes the current file (`%` is its name) as root.
+  pitfalls:
+    - You need sudo rights.
+    - If no password prompt appears (for example in the GUI gVim), save a copy with :w /tmp/x, quit, and sudo cp it back.
+
+file.read:
+  title: Insert a file or command output
+  summary: ":r filename inserts a file below the current line; :r !command inserts a shell command's output, as in :r !date."
+  keywords: [insert file, read file, insert command output]
+  examples:
+    - keys: ":r !date"
+      note: Insert the current date and time below.
+    - keys: ":r ~/.ssh/id_ed25519.pub"
+      note: Insert your public key.
+  origin:
+    - key: r
+      kind: etymology
+      word: read
+      note: :r is short for :read.
+
+file.shell:
+  title: Run a shell command without leaving Vim
+  summary: ":!command runs one shell command; press Enter to come back. :sh opens a shell; type exit to return."
+  keywords: [run command, shell command, terminal command]
+  examples:
+    - keys: ":!ls"
+      note: See the files in the current directory.
+    - keys: ":!python3 %"
+      note: Run the current file with python3.
+
+file.info:
+  title: Show the file name and position
+  summary: Ctrl+g shows the file name, whether it is modified, the line count and how far through the file you are.
+  keywords: [file name, current line number, file info, line count]
+
+file.explorer:
+  title: Browse directories and pick a file
+  summary: :Ex opens Vim's built-in file browser; j and k move, Enter opens, - goes up a directory.
+  keywords: [file browser, directory listing, explore files]
+  pitfalls:
+    - Minimal vi builds (vim.tiny) do not have it.

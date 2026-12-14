@@ -1,0 +1,181 @@
+change.replace-char:
+  title: Replace one character
+  summary: r followed by a character replaces the one under the cursor. You stay in Normal mode; no Esc needed.
+  keywords: [replace character, change one letter, fix a letter]
+  variants:
+    count: Replace {n} characters from the cursor with {char}
+  examples:
+    - keys: "rx"
+      before: "c▌at"
+      after: "c▌xt"
+    - keys: "3rx"
+      before: "▌abcde"
+      after: "xx▌xde"
+  origin:
+    - key: r
+      kind: etymology
+      word: replace
+      note: r is for replace.
+
+change.char:
+  title: Delete a character and start typing
+  summary: s deletes the character under the cursor and enters Insert mode, to turn one character into several.
+  keywords: [substitute character, delete char and insert]
+  variants:
+    count: Delete {n} characters and enter Insert mode
+  origin:
+    - key: s
+      kind: etymology
+      word: substitute
+      note: s is for substitute.
+
+change.word:
+  title: Change a word
+  summary: cw deletes from the cursor to the end of the word and enters Insert mode; type the new text and press Esc.
+  keywords: [change word, replace word, rewrite word]
+  variants:
+    count: Change the next {n} words
+  examples:
+    - keys: "cw"
+      before: "let ▌count = 0"
+      after: "let tota▌l = 0"
+      note: Type total, then Esc.
+  origin:
+    - key: c
+      kind: etymology
+      word: change
+      note: c is for change.
+  pitfalls:
+    - cw is a special case. Like ce it stops at the end of the word and keeps the following space (dw does not).
+
+change.inner-word:
+  title: Change the whole word under the cursor
+  summary: ciw deletes the entire word under the cursor and enters Insert mode, even from the middle of the word. The most common way to change a word.
+  keywords: [change whole word, change inner word, replace this word]
+  examples:
+    - keys: "ciw"
+      before: "let cou▌nt = 0"
+      after: "let tota▌l = 0"
+      note: Type total, then Esc.
+
+change.line:
+  title: Rewrite the whole line
+  summary: cc clears the current line (keeping the indent) and enters Insert mode; capital S does the same.
+  keywords: [change line, rewrite line, replace line]
+  variants:
+    count: Replace {n} lines starting here with new text
+
+change.to-line-end:
+  title: Change to the end of the line
+  summary: Capital C deletes from the cursor to the end of the line and enters Insert mode, same as c$.
+  keywords: [change to end of line, rewrite rest of line]
+
+change.to-char:
+  title: Change up to a character
+  summary: ct and a character deletes up to just before it and enters Insert mode; cf includes the character.
+  keywords: [change to character, change until, change till]
+  examples:
+    - keys: "ct)"
+      before: "print(▌name)"
+      after: "print(use▌r)"
+      note: Type user, then Esc.
+
+change.inner-quotes:
+  title: Change inside quotes or brackets
+  summary: ci" deletes the text inside double quotes and enters Insert mode; ci' ci( and ci{ do the same for single quotes, parentheses and braces. Works even if the cursor is before the quotes on the same line.
+  keywords: [change inside quotes, change in parentheses, replace string]
+  examples:
+    - keys: 'ci"'
+      before: "name = ▌\"old\""
+      after: "name = \"ne▌w\""
+      note: Type new, then Esc.
+
+change.toggle-case:
+  title: Toggle case
+  summary: "~ toggles the case of the character under the cursor and moves right; keep pressing to go along the line."
+  keywords: [toggle case, swap case, uppercase lowercase]
+  variants:
+    count: Toggle the case of {n} characters
+    word: Toggle the case of the word under the cursor
+  origin:
+    - key: "~"
+      kind: mnemonic
+      note: The tilde goes up and down like a flip; think "flip the case".
+
+change.case-line:
+  title: Uppercase or lowercase a line
+  summary: gUU makes the current line uppercase; guu makes it lowercase.
+  keywords: [uppercase line, lowercase line]
+  variants:
+    toggle: Toggle the case of the whole line
+  origin:
+    - key: gU
+      kind: mnemonic
+      word: Upper / lower
+      note: Capital U for upper, lowercase u for lower.
+
+change.case-motion:
+  title: Uppercase or lowercase some text
+  summary: gU or gu followed by any motion or text object, as in gUiw to uppercase the word or gu$ to lowercase to the end of the line.
+  keywords: [uppercase word, lowercase word, change case]
+  examples:
+    - keys: "gUiw"
+      before: "max_▌size"
+      after: "▌MAX_SIZE"
+
+change.join:
+  title: Join lines
+  summary: J joins the next line onto this one with a space between; gJ joins without adding a space. A count joins several lines.
+  keywords: [join lines, merge lines, remove line break]
+  variants:
+    count: Join {n} lines starting here into one
+  examples:
+    - keys: "J"
+      before: "▌hello\n    world"
+      after: "hello▌ world"
+  origin:
+    - key: J
+      kind: etymology
+      word: Join
+      note: J is for join.
+
+change.indent:
+  title: Indent the current line
+  summary: ">> indents the current line one level to the right and << one level to the left. A count indents several lines."
+  keywords: [indent, unindent, shift right, shift left, indent lines]
+  variants:
+    count: Indent {n} lines starting here to the right
+    count-left: Indent {n} lines starting here to the left
+    paragraph: Indent the current paragraph to the right
+  pitfalls:
+    - The width comes from shiftwidth and tabs versus spaces from expandtab; see "Set indent width".
+
+change.auto-indent:
+  title: Re-indent automatically
+  summary: gg=G re-indents the whole file according to its file type; == re-indents just the current line.
+  keywords: [auto indent, reindent, format indentation, fix indent]
+  variants:
+    paragraph: Re-indent the current paragraph
+  pitfalls:
+    - Results depend on Vim knowing the file type. If it does not, indentation may be stripped; press u to undo.
+
+change.increment:
+  title: Increment or decrement a number
+  summary: Ctrl+a adds one to the number under or after the cursor; Ctrl+x subtracts one. A count adds or subtracts that much.
+  keywords: [increment number, decrement number, add one, subtract one]
+  variants:
+    add-n: Add {n} to the number
+    sub-n: Subtract {n} from the number
+  examples:
+    - keys: "5<C-a>"
+      before: "▌port = 8080"
+      after: "port = 808▌5"
+  pitfalls:
+    - In minimal vi builds or without the default config, numbers with a leading 0 (like 007) are treated as octal.
+
+change.sort:
+  title: Sort lines
+  summary: :sort sorts all lines alphabetically; :sort u also removes duplicates; :sort n sorts by number. Run it on a Visual selection to sort just those lines.
+  keywords: [sort lines, unique, remove duplicate lines, numeric sort]
+  variants:
+    selection: Sort only the selected lines

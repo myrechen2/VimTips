@@ -1,0 +1,103 @@
+textobj.word:
+  title: 文本对象：单词（iw aw）
+  summary: 接在操作符后面表示「光标所在的整个单词」。iw 只含单词本身，aw 还带上旁边的一个空格。大写 iW aW 按空格分词。
+  keywords: [文本对象, 单词对象, 整个单词, inner word]
+  variants:
+    select: 选中光标所在的单词
+    big-delete: 删除光标所在的一串非空白字符（如整个路径）
+  details: |
+    文本对象不能单独使用，要接在操作符或 v 后面：
+
+    | 组合 | 含义 |
+    |---|---|
+    | `diw` | 删除单词 |
+    | `ciw` | 改单词 |
+    | `yiw` | 复制单词 |
+    | `viw` | 选中单词 |
+    | `gUiw` | 单词转大写 |
+
+    i 和 a 的区别对所有文本对象都一样：i 是 inner（里面），a 是 a / around（连同外壳或空格）。
+  origin:
+    - key: i
+      kind: mnemonic
+      word: inner
+      note: i 记作 inner（里面），只取内容。
+    - key: a
+      kind: mnemonic
+      word: a / around
+      note: a 记作 a（一个完整的）或 around（连同外围）。
+
+textobj.sentence:
+  title: 文本对象：句子（is as）
+  summary: 接在操作符后面表示光标所在的句子（以句号、问号、感叹号加空格结尾）。主要用于英文文本。
+  keywords: [句子, 删除句子]
+  variants:
+    delete: 删除整个句子和后面的空格
+    change: 修改整个句子
+
+textobj.paragraph:
+  title: 文本对象：段落（ip ap）
+  summary: 接在操作符后面表示光标所在的段落（被空行隔开的一块）。ip 只含段落，ap 还带上后面的空行。
+  keywords: [段落, 整段, 代码块, 删除段落]
+  variants:
+    delete: 删除整个段落和后面的空行
+    yank: 复制整个段落
+    indent: 把整个段落向右缩进
+    select: 选中整个段落
+
+textobj.quotes:
+  title: 文本对象：引号里的内容（i" a"）
+  summary: i" 表示双引号里面的内容，a" 连引号一起；单引号和反引号同理。光标在本行引号前面也能用。
+  keywords: [引号里面, 字符串内容, 双引号, 单引号]
+  variants:
+    delete: 删除双引号里的内容
+    delete-around: 删除双引号里的内容连同引号
+    yank: 复制双引号里的内容
+    select: 选中双引号里的内容
+  examples:
+    - keys: 'i"'
+      before: "msg = \"hel▌lo world\""
+      note: di" 得到 msg = ""，da" 得到 msg = 。
+
+textobj.parens:
+  title: 文本对象：圆括号里的内容（i( a(）
+  summary: i( 表示圆括号里面的内容，a( 连括号一起。ib ab 是同样的意思（b 即 bracket）。光标要在括号里面。
+  keywords: [括号里面, 圆括号, 函数参数, 小括号]
+  variants:
+    delete: 删除括号里的内容
+    delete-around: 删除括号里的内容连同括号
+    yank: 复制括号里的内容
+  examples:
+    - keys: "i("
+      before: "print(na▌me, age)"
+      note: ci( 后输入新参数；di( 得到 print()。
+
+textobj.braces:
+  title: 文本对象：花括号里的内容（i{ a{）
+  summary: i{ 表示花括号里面的内容，a{ 连花括号一起，iB aB 同义。常用来处理整个代码块。
+  keywords: [花括号, 大括号, 代码块, 函数体]
+  variants:
+    delete: 删除花括号里的内容
+    yank: 复制整个花括号块（含括号）
+    select: 选中花括号里的内容
+    indent: 把花括号里的内容向右缩进
+
+textobj.brackets:
+  title: 文本对象：方括号、尖括号里的内容（i[ i<）
+  summary: i[ 表示方括号里面的内容，i< 表示尖括号里面的内容；a[ a< 连括号一起。
+  keywords: [方括号, 中括号, 尖括号, 数组下标]
+  variants:
+    change: 修改方括号里的内容
+    delete: 删除尖括号里的内容
+
+textobj.tag:
+  title: 文本对象：HTML/XML 标签里的内容（it at）
+  summary: it 表示一对标签之间的内容，at 连标签一起，适合编辑 HTML、XML 文件。
+  keywords: [标签内容, html 标签, xml 标签]
+  variants:
+    change: 修改标签之间的内容
+    delete: 删除整个标签（含开始和结束标签）
+  examples:
+    - keys: "it"
+      before: "<title>Old ▌Title</title>"
+      note: cit 后输入新标题。

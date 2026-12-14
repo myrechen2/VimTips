@@ -1,10 +1,32 @@
+delete.char:
+  title: Delete the character under the cursor
+  summary: x deletes the character under the cursor, like the Delete key. The character can be put back with p.
+  keywords: [delete character, delete char, delete key]
+  variants:
+    count: Delete {n} characters from the cursor
+  examples:
+    - keys: "3x"
+      before: "hel▌lllo"
+      after: "hel▌o"
+  origin:
+    - key: x
+      kind: mnemonic
+      note: Like crossing a letter out with an X.
+
+delete.char-before:
+  title: Delete the character before the cursor
+  summary: Capital X deletes the character left of the cursor, like Backspace.
+  keywords: [backspace, delete previous character]
+  variants:
+    count: Delete {n} characters left of the cursor
+
 delete.line:
   title: Delete (cut) the current line
-  summary: Deletes the whole line under the cursor. The text goes into a register so p can put it back, which makes it a cut.
-  keywords: [delete line, cut line, remove line, delete lines]
+  summary: Deletes the whole line under the cursor. The text goes into a register so p can put it back, which makes it a cut. A count deletes several lines.
+  keywords: [delete line, cut line, remove line, delete lines, delete multiple lines]
   variants:
     count: Delete {n} lines starting at the current line
-    to-file-end: Delete from the current line to the end of the file
+    down: Delete the current line and {n} lines below
   examples:
     - keys: 3dd
       before: "line 1\n▌line 2\nline 3\nline 4\nline 5"
@@ -14,13 +36,133 @@ delete.line:
       kind: etymology
       word: delete
       note: d stands for delete.
+  details: |
+    Doubling an operator means the whole line: dd deletes, yy yanks, cc changes, >> indents.
+    A count makes it several lines: 3dd deletes 3. Or combine d with a motion: d2j deletes this line and the 2 below (3 lines).
   pitfalls:
     - Deleting overwrites the unnamed register; use "0p to put what you yanked before.
+    - To delete without touching your yanked text, use "_dd.
+
+delete.word:
+  title: Delete a word
+  summary: dw deletes from the cursor to the start of the next word (including the space); de deletes to the end of the word without the space.
+  keywords: [delete word, remove word]
+  variants:
+    count: Delete the next {n} words
+    count-before: Delete the next {n} words (other spelling)
+    back: Delete back to the start of the word
+  examples:
+    - keys: "d3w"
+      before: "one ▌two three four five"
+      after: "one ▌five"
+  pitfalls:
+    - In the middle of a word dw only deletes the rest of it; use diw or daw for the whole word.
+
+delete.inner-word:
+  title: Delete the whole word under the cursor
+  summary: diw deletes the entire word under the cursor, even from its middle; daw also deletes one adjacent space.
+  keywords: [delete whole word, delete this word, delete inner word]
+  examples:
+    - keys: "daw"
+      before: "one tw▌o three"
+      after: "one ▌three"
+  origin:
+    - key: iw
+      kind: mnemonic
+      word: inner word / a word
+      note: i is inner (no surrounding space), a is "a word" (with space).
+
+delete.to-line-end:
+  title: Delete to the end of the line
+  summary: Capital D deletes from the cursor to the end of the line, same as d$.
+  keywords: [delete to end of line, delete rest of line]
+  examples:
+    - keys: "D"
+      before: "name = ▌\"old value\""
+      after: "name =▌ "
+
+delete.to-line-start:
+  title: Delete to the start of the line
+  summary: d0 deletes from the start of the line up to the cursor; d^ stops at the first non-blank and keeps the indent.
+  keywords: [delete to start of line, delete before cursor]
+
 delete.to-file-end:
   title: Delete to the end of the file
-  summary: Deletes every line from the current one to the last one.
-  keywords: [delete to end, delete rest of file]
+  summary: dG deletes every line from the current one to the last one.
+  keywords: [delete to end, delete rest of file, delete below]
+
+delete.to-file-start:
+  title: Delete to the start of the file
+  summary: dgg deletes every line from the current one up to the first.
+  keywords: [delete to top, delete above, delete to beginning of file]
+
+delete.to-char:
+  title: Delete up to a character
+  summary: dt and a character deletes up to just before it; df deletes the character too. Works within the current line.
+  keywords: [delete to character, delete until, delete till]
+  variants:
+    back-till: Delete back to just after {char}
+    back-find: Delete back to and including {char}
+  examples:
+    - keys: "dt)"
+      before: "print(▌name, age)"
+      after: "print(▌)"
+    - keys: "df,"
+      before: "print(▌name, age)"
+      after: "print(▌ age)"
+
 delete.all:
   title: Clear the whole file
   summary: Deletes every line. ggdG jumps to the first line and deletes to the last; :%d does it in one command.
-  keywords: [delete all, clear file, delete everything]
+  keywords: [delete all, clear file, delete everything, empty file]
+  pitfalls:
+    - Undo with u if that was a mistake, or discard all unsaved changes with :e!.
+
+delete.range:
+  title: Delete lines a to b
+  summary: A colon, the first and last line numbers and d deletes that range of lines, as in :10,20d.
+  keywords: [delete range, delete lines by number, delete line range]
+  examples:
+    - keys: ":10,20d"
+      note: Delete lines 10 to 20.
+    - keys: ":.,$d"
+      note: The period is the current line and $ the last line, so this deletes to the end.
+  details: |
+    Range syntax on the command line:
+
+    | Range | Meaning |
+    |---|---|
+    | `10,20` | lines 10 to 20 |
+    | `.` | current line |
+    | `$` | last line |
+    | `%` | whole file |
+    | `.,+3` | this line and 3 below |
+    | `'<,'>` | Visual selection |
+
+delete.matching-lines:
+  title: Delete every line that matches
+  summary: ":g/pattern/d deletes every matching line. :g/DEBUG/d removes all lines containing DEBUG; :g/^$/d removes blank lines."
+  keywords: [delete matching lines, delete lines containing, delete blank lines, global delete]
+  examples:
+    - keys: ":g/DEBUG/d"
+      note: Delete every line containing DEBUG.
+    - keys: ":g/^$/d"
+      note: Delete every empty line (^$ is an empty line).
+  origin:
+    - key: g
+      kind: etymology
+      word: global
+      note: :g is :global; it runs the command on every matching line.
+
+delete.non-matching-lines:
+  title: Delete every line that does not match
+  summary: ":v/pattern/d keeps only the matching lines and deletes the rest. :g!/pattern/d does the same."
+  keywords: [keep matching lines, delete non matching, inverse global]
+  examples:
+    - keys: ":v/ERROR/d"
+      note: Keep only the lines with ERROR.
+  origin:
+    - key: v
+      kind: mnemonic
+      word: inVert
+      note: :v is :vglobal; think inVert.

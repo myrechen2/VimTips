@@ -1,0 +1,118 @@
+jump.file-start:
+  title: Go to the first line
+  summary: gg jumps to the first line of the file.
+  keywords: [first line, top of file, beginning of file, go to top]
+
+jump.file-end:
+  title: Go to the last line
+  summary: Capital G jumps to the last line of the file.
+  keywords: [last line, end of file, bottom of file, go to bottom]
+  origin:
+    - key: G
+      kind: mnemonic
+      word: Go
+      note: Vim's help calls G "Goto line"; think Go. Without a count it goes to the last line.
+
+jump.line:
+  title: Go to line n
+  summary: Type a line number and capital G, or a colon, the number and Enter. For example 42G or :42.
+  keywords: [go to line, jump to line, line number, goto line]
+  examples:
+    - keys: "42G"
+      note: Jump to line 42.
+    - keys: ":42"
+      note: Also line 42, and you can see the number as you type it.
+  pitfalls:
+    - To see the current line number, check the bottom-right corner, press Ctrl+g, or show numbers with :set nu.
+
+jump.percent-of-file:
+  title: Go to a percentage of the file
+  summary: A number followed by a percent sign jumps that far into the file; 50% goes to the middle.
+  keywords: [middle of file, percent of file]
+  examples:
+    - keys: "50%"
+      note: Jump to the line halfway through the file.
+
+jump.match-pair:
+  title: Jump to the matching bracket
+  summary: On a bracket, % jumps to its partner; works for () [] and {}. If the cursor is not on one, Vim uses the first bracket to the right on the line.
+  keywords: [matching bracket, matching parenthesis, jump to pair, brace match]
+  origin:
+    - key: "%"
+      kind: mnemonic
+      note: The two circles in % look like a pair; think of bouncing between the two halves.
+  examples:
+    - keys: "%"
+      before: "if ▌(a && (b || c)) {"
+      after: "if (a && (b || c)▌) {"
+
+jump.back-forward:
+  title: Jump back and forward
+  summary: Ctrl+o returns to where you were before a jump (repeat to go further back); Ctrl+i goes forward again. Big moves like G, gg, searches and % are recorded.
+  keywords: [jump back, go back, previous position, jump list, forward]
+  variants:
+    count: Go back {n} positions in the jump list
+  origin:
+    - key: "<C-o>"
+      kind: mnemonic
+      word: Older / Out
+      note: Vim's help says it goes to an Older position; think out.
+    - key: "<C-i>"
+      kind: mnemonic
+      word: In
+      note: The opposite of Ctrl+o; think in.
+  pitfalls:
+    - In a terminal Ctrl+i and Tab are the same key.
+    - Small moves such as j and k are not jumps and are not recorded.
+
+jump.last-position:
+  title: Toggle between two positions
+  summary: Two single quotes return to the line you were on before the last jump; two backticks return to the exact line and column. Press again to come back.
+  keywords: [toggle position, previous position, jump back and forth]
+
+jump.last-change:
+  title: Go to the last change
+  summary: g; jumps to where you last changed text; press again for older changes and g, to go the other way. A backtick then a period also jumps to the last change.
+  keywords: [last change, last edit, where i edited, changelist]
+
+jump.set-mark:
+  title: Set a mark (bookmark)
+  summary: m followed by a letter remembers the cursor position under that name, as in ma. Jump back later with 'a or `a. Lowercase marks are per file; uppercase marks work across files.
+  keywords: [bookmark, set mark, remember position]
+  examples:
+    - keys: "ma"
+      note: Remember the current position as mark a.
+  origin:
+    - key: m
+      kind: etymology
+      word: mark
+      note: m is for mark.
+
+jump.to-mark:
+  title: Jump to a mark
+  summary: A single quote and the mark name jump to the start of the marked line; a backtick jumps to the exact position. Marks also work as ranges, as in d'a.
+  keywords: [go to mark, jump to bookmark]
+  variants:
+    delete-to: Delete every line from here to the line of mark {mark}
+  examples:
+    - keys: "'a"
+      note: Jump to the line of mark a.
+    - keys: "`a"
+      note: Jump to the exact column of mark a.
+
+jump.marks-list:
+  title: List marks
+  summary: :marks lists every mark with its line and column.
+  keywords: [list marks, show bookmarks]
+
+jump.definition:
+  title: Go to a variable's definition
+  summary: On a name, gd jumps to its first occurrence in the current function (usually the definition); gD searches the whole file. Ctrl+o comes back.
+  keywords: [go to definition, declaration, find definition]
+  origin:
+    - key: gd
+      kind: etymology
+      word: goto declaration
+      note: Vim's help calls it "Goto local Declaration".
+  pitfalls:
+    - It matches text, not language syntax, so the result may not be the real definition.

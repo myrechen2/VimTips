@@ -1,4 +1,94 @@
+modes.normal:
+  title: 回到普通模式
+  summary: 按 Esc 从插入、可视、替换等模式回到普通模式。不确定自己在哪个模式时，多按两次 Esc 总是安全的。
+  keywords: [退出插入模式, 回到命令模式, 普通模式, 不知道在哪个模式, 返回正常模式, esc]
+  details: |
+    普通模式是 Vim 的「大本营」：在这里按的字母都是命令（如 dd 删除一行），而不是输入文字。
+
+    - 插入模式（底部显示 `-- INSERT --`）按 Esc 回来。
+    - 可视模式（底部显示 `-- VISUAL --`）按 Esc 取消选择并回来。
+    - 命令行（底部有 `:`）按 Esc 放弃这条命令。
+    - Ctrl+[ 和 Esc 完全等价，手不用离开主键区。
+  origin:
+    - key: "<C-[>"
+      kind: etymology
+      note: 终端里 Ctrl+[ 发出的字符就是 Esc（ASCII 27），所以两者等价。
+  pitfalls:
+    - 在普通模式下多按 Esc 没有副作用，最多响一声或闪一下屏幕。
+
+modes.visual:
+  title: 进入可视模式（按字符选择）
+  summary: 按 v 开始按字符选择文本，移动光标扩大选区，再按 d、y、c 等对选中的内容操作。
+  keywords: [选择文本, 选中, 可视模式, 框选, 选取文字]
+  examples:
+    - keys: v
+      note: 按 v 后用 w、e、$ 等移动光标扩大选区，按 y 复制、d 删除。
+  origin:
+    - key: v
+      kind: etymology
+      word: visual
+      note: v 取自 visual（可视），选中的范围直接显示出来。
+
+modes.visual-line:
+  title: 进入可视行模式（按整行选择）
+  summary: 按大写 V 按整行选择，用 j k 扩大到多行，适合选中多行后删除、复制、缩进。
+  keywords: [选择多行, 选中整行, 行选择, 选中几行, 可视行]
+  examples:
+    - keys: V
+      note: V 后按 3j 选中 4 行，再按 d 删除或 > 缩进。
+
 modes.visual-block:
-  title: 进入可视块模式
-  summary: 按 Ctrl+v 按矩形（列）选择文本，底部显示 -- VISUAL BLOCK --。
-  keywords: [可视块, 块选择, 列选择, 矩形选择]
+  title: 进入可视块模式（按列选择）
+  summary: 按 Ctrl+v 按矩形（列）选择文本，底部显示 -- VISUAL BLOCK --。常用来在多行同一列插入或删除。
+  keywords: [可视块, 块选择, 列选择, 矩形选择, 列模式]
+  pitfalls:
+    - Windows 的终端里 Ctrl+v 可能被当成粘贴。这时用 Ctrl+q 代替，或在终端设置里取消 Ctrl+v 粘贴。
+
+modes.cmdline:
+  title: 进入命令行模式
+  summary: 在普通模式按冒号，光标跳到底部，可以输入 :w、:q、:%s 等命令，按 Enter 执行，按 Esc 放弃。
+  keywords: [命令行, 输入命令, 冒号命令, 底部命令, ex 命令]
+  details: |
+    命令行里也能编辑：
+
+    - ↑ ↓ 翻历史命令（先输入开头几个字符再按 ↑，只翻以它开头的命令）。
+    - Tab 补全命令名、文件名、选项名。
+    - Ctrl+r 再按 Ctrl+w 把光标下的单词贴到命令行里。
+  pitfalls:
+    - 从可视模式按冒号，会自动填好 :'<,'>，表示「对选中的行」执行，不要删掉它。
+
+modes.replace:
+  title: 进入替换模式（覆盖输入）
+  summary: 按大写 R 后输入的字符会逐个覆盖原来的字符，像键盘的 Insert 覆盖模式，按 Esc 结束。
+  keywords: [替换模式, 覆盖输入, 改写模式, 覆盖模式, 逐个替换]
+  examples:
+    - keys: R
+      before: "port = ▌8080"
+      after: "port = 90▌90"
+      note: 按 R 输入 909 再按 Esc，覆盖了前三个字符。
+  origin:
+    - key: R
+      kind: etymology
+      word: Replace
+      note: R 取自 replace。小写 r 只替换一个字符，大写 R 一直替换下去。
+  pitfalls:
+    - 替换模式里按退格会恢复原来的字符，而不是删除。
+
+modes.indicator:
+  title: 看清自己在哪个模式
+  summary: 看屏幕左下角：-- INSERT -- 是插入模式，-- VISUAL -- 是可视模式，什么都没有通常是普通模式。看不到提示时用 :set showmode 打开。
+  keywords: [当前模式, 在哪个模式, 模式提示, 判断模式, 底部提示, insert 字样]
+  details: |
+    左下角的提示和含义：
+
+    | 显示 | 模式 |
+    |---|---|
+    | （空白） | 普通模式 |
+    | `-- INSERT --` | 插入模式 |
+    | `-- REPLACE --` | 替换模式 |
+    | `-- VISUAL --` / `-- VISUAL LINE --` / `-- VISUAL BLOCK --` | 三种可视模式 |
+    | `-- (insert) --` | 在插入模式里按了 Ctrl+o，临时执行一条普通命令 |
+    | `recording @a` | 正在录制宏，按 q 停止 |
+    | 底部有 `:` 等你输入 | 命令行模式 |
+  pitfalls:
+    - 服务器上的 vi 有时是精简版、处于兼容模式，默认不显示模式。见「方向键打出 ABCD」。

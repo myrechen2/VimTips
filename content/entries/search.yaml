@@ -1,0 +1,101 @@
+# 搜索与替换。
+- id: search.forward
+  categories: [search]
+  mode: normal
+  level: basic
+  keys: ["/{pattern}"]
+  related: [search.next, search.backward, search.no-highlight, search.ignore-case]
+
+- id: search.backward
+  categories: [search]
+  mode: normal
+  level: common
+  keys: ["?{pattern}"]
+  related: [search.forward, search.next]
+
+- id: search.next
+  categories: [search]
+  mode: normal
+  level: basic
+  keys: ["n", "N"]
+  related: [search.forward, search.word-under-cursor]
+
+- id: search.word-under-cursor
+  categories: [search]
+  mode: normal
+  level: common
+  keys: ["*", "#"]
+  variants:
+    - id: partial
+      keys: "g*"
+  related: [search.next, search.whole-word, jump.definition]
+
+- id: search.no-highlight
+  categories: [search, settings]
+  mode: cmdline
+  level: basic
+  keys: [":noh"]
+  related: [settings.hlsearch, search.forward]
+
+- id: search.ignore-case
+  categories: [search]
+  mode: normal
+  level: common
+  keys: ['/\c{pattern}']
+  related: [settings.ignorecase, search.forward]
+
+- id: search.whole-word
+  categories: [search]
+  mode: normal
+  level: common
+  keys: ['/\<{pattern}\>']
+  related: [search.word-under-cursor, search.forward]
+
+- id: search.replace-line
+  categories: [search, change]
+  mode: cmdline
+  level: common
+  keys: [":s/{pattern}/{text}/", ":s/{pattern}/{text}/g"]
+  related: [search.replace-all, search.replace-range, search.repeat-substitute]
+
+- id: search.replace-all
+  categories: [search, change]
+  mode: cmdline
+  level: basic
+  keys: [":%s/{pattern}/{text}/g"]
+  variants:
+    - id: confirm
+      keys: ":%s/{pattern}/{text}/gc"
+      example: ":%s/foo/bar/gc"
+    - id: ignore-case
+      keys: ":%s/{pattern}/{text}/gi"
+      example: ":%s/foo/bar/gi"
+  related: [search.replace-line, search.replace-range, search.count-matches]
+
+- id: search.replace-range
+  categories: [search, change, visual]
+  mode: cmdline
+  level: common
+  keys: [":{a},{b}s/{pattern}/{text}/g"]
+  related: [search.replace-all, visual.ex-range]
+
+- id: search.repeat-substitute
+  categories: [search]
+  mode: normal
+  level: advanced
+  keys: ["&", "g&"]
+  related: [search.replace-line, undo.repeat]
+
+- id: search.trailing-space
+  categories: [search, delete]
+  mode: cmdline
+  level: common
+  keys: [':%s/\s\+$//e']
+  related: [settings.list, search.replace-all]
+
+- id: search.count-matches
+  categories: [search]
+  mode: cmdline
+  level: advanced
+  keys: [":%s/{pattern}//gn"]
+  related: [search.replace-all, search.forward]

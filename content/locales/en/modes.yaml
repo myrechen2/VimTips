@@ -1,4 +1,92 @@
+modes.normal:
+  title: Back to Normal mode
+  summary: Press Esc to leave Insert, Visual or Replace mode and return to Normal mode. When unsure which mode you are in, pressing Esc twice is always safe.
+  keywords: [exit insert mode, normal mode, command mode, escape, which mode am i in]
+  details: |
+    Normal mode is home base: letters you type here are commands (dd deletes a line), not text.
+
+    - Insert mode (`-- INSERT --` at the bottom): press Esc.
+    - Visual mode (`-- VISUAL --`): Esc cancels the selection.
+    - Command line (a `:` at the bottom): Esc abandons the command.
+    - Ctrl+[ is exactly the same as Esc and keeps your hands on the home row.
+  origin:
+    - key: "<C-[>"
+      kind: etymology
+      note: In a terminal Ctrl+[ sends the Escape character (ASCII 27), so the two are identical.
+  pitfalls:
+    - Extra Esc presses in Normal mode are harmless; at most Vim beeps or flashes.
+
+modes.visual:
+  title: Visual mode (select characters)
+  summary: Press v to start selecting text by character, move the cursor to grow the selection, then press d, y, c and so on to act on it.
+  keywords: [select text, selection, visual mode, highlight text]
+  examples:
+    - keys: v
+      note: After v, grow the selection with w, e or $, then y to yank or d to delete.
+  origin:
+    - key: v
+      kind: etymology
+      word: visual
+      note: v is for visual; the selection is shown on screen.
+
+modes.visual-line:
+  title: Visual Line mode (select whole lines)
+  summary: Capital V selects whole lines; extend with j and k, then delete, yank or indent them.
+  keywords: [select lines, select multiple lines, line selection, visual line]
+  examples:
+    - keys: V
+      note: V then 3j selects 4 lines; press d to delete or > to indent.
+
 modes.visual-block:
-  title: Enter Visual Block mode
-  summary: Ctrl+v selects a rectangle (columns); the bottom line shows -- VISUAL BLOCK --.
-  keywords: [visual block, block select, column select]
+  title: Visual Block mode (select a column)
+  summary: Ctrl+v selects a rectangle (columns) of text; the bottom shows -- VISUAL BLOCK --. Handy for inserting or deleting the same column on many lines.
+  keywords: [visual block, block selection, column selection, rectangle selection]
+  pitfalls:
+    - Some Windows terminals treat Ctrl+v as paste. Use Ctrl+q instead, or turn off Ctrl+v paste in the terminal settings.
+
+modes.cmdline:
+  title: Command-line mode
+  summary: Press a colon in Normal mode; the cursor moves to the bottom where you type commands like :w, :q or :%s. Enter runs it, Esc abandons it.
+  keywords: [command line, ex command, colon command, run command]
+  details: |
+    The command line has its own editing keys:
+
+    - Up and Down browse the history (type a prefix first to only see matching commands).
+    - Tab completes command names, file names and option names.
+    - Ctrl+r then Ctrl+w inserts the word under the cursor.
+  pitfalls:
+    - "Pressing a colon in Visual mode fills in :'<,'> which means the selected lines; keep it."
+
+modes.replace:
+  title: Replace mode (overtype)
+  summary: After capital R every character you type overwrites the one under the cursor, like the Insert key on a keyboard. Esc ends it.
+  keywords: [replace mode, overtype, overwrite mode]
+  examples:
+    - keys: R
+      before: "port = ▌8080"
+      after: "port = 90▌90"
+      note: R, type 909, Esc; the first three characters are overwritten.
+  origin:
+    - key: R
+      kind: etymology
+      word: Replace
+      note: R is for replace. Lowercase r replaces one character; capital R keeps replacing.
+  pitfalls:
+    - Backspace in Replace mode restores the original characters instead of deleting.
+
+modes.indicator:
+  title: See which mode you are in
+  summary: Look at the bottom-left corner; -- INSERT -- means Insert mode, -- VISUAL -- means Visual mode, and nothing usually means Normal mode. Turn the indicator on with :set showmode.
+  keywords: [current mode, which mode, mode indicator, showmode]
+  details: |
+    | Bottom line | Mode |
+    |---|---|
+    | (empty) | Normal |
+    | `-- INSERT --` | Insert |
+    | `-- REPLACE --` | Replace |
+    | `-- VISUAL --` / `-- VISUAL LINE --` / `-- VISUAL BLOCK --` | the three Visual modes |
+    | `-- (insert) --` | Ctrl+o in Insert mode, running one Normal command |
+    | `recording @a` | recording a macro; press q to stop |
+    | a `:` waiting for input | Command-line mode |
+  pitfalls:
+    - On some servers vi is a minimal build in Vi-compatible mode and hides the mode. See "Arrow keys type A B C D".

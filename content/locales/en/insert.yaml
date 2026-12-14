@@ -1,0 +1,97 @@
+insert.before:
+  title: Insert before the cursor
+  summary: Press i to enter Insert mode; what you type goes before the character under the cursor.
+  keywords: [insert, insert mode, start typing, edit mode]
+  variants:
+    count: Repeat the typed text {n} times (when you press Esc)
+  examples:
+    - keys: "3i-<Esc>"
+      before: "▌Title"
+      after: "--▌-Title"
+      note: Type one dash; after Esc there are three.
+  origin:
+    - key: i
+      kind: etymology
+      word: insert
+      note: i is for insert.
+
+insert.after:
+  title: Insert after the cursor (append)
+  summary: Press a to enter Insert mode; what you type goes after the character under the cursor.
+  keywords: [append, insert after cursor]
+  origin:
+    - key: a
+      kind: etymology
+      word: append
+      note: a is for append.
+
+insert.line-start:
+  title: Insert at the start of the line
+  summary: Capital I jumps before the first non-blank character of the line and enters Insert mode; handy for adding a comment marker.
+  keywords: [insert at beginning of line, prepend, line start insert]
+  pitfalls:
+    - I inserts before the first non-blank character, not column 1. Use gI for column 1.
+
+insert.line-end:
+  title: Append at the end of the line
+  summary: Capital A jumps to the end of the line and enters Insert mode; handy for adding a semicolon or comma.
+  keywords: [append to end of line, insert at end of line, line end]
+  examples:
+    - keys: A
+      before: "let ▌x = 1"
+      after: "let x = 1▌;"
+      note: A, then type the semicolon.
+
+insert.line-below:
+  title: Open a new line below
+  summary: Press o to add an empty line below the current one and start typing on it.
+  keywords: [new line below, open line, add line below, insert line]
+  variants:
+    count: Open {n} lines below, each with the typed text
+  origin:
+    - key: o
+      kind: etymology
+      word: open
+      note: Vi calls starting a new line "opening" a line; o opens below, O above.
+
+insert.line-above:
+  title: Open a new line above
+  summary: Capital O adds an empty line above the current one and starts typing on it.
+  keywords: [new line above, open line above, add line above]
+
+insert.last-position:
+  title: Resume typing where you last inserted
+  summary: gi jumps to where you last left Insert mode and enters Insert mode again; useful after looking elsewhere in the file.
+  keywords: [resume insert, continue typing, last insert position]
+
+insert.delete-word:
+  title: Delete the previous word in Insert mode
+  summary: In Insert mode Ctrl+w deletes the word before the cursor without leaving Insert mode.
+  keywords: [delete previous word, delete word insert mode, backspace word]
+  pitfalls:
+    - If it stops at the start of the line or does nothing, see "Backspace does not delete"; the backspace option needs setting.
+
+insert.delete-to-start:
+  title: Delete to the start of the line in Insert mode
+  summary: In Insert mode Ctrl+u deletes everything before the cursor on the current line; good for retyping a line.
+  keywords: [delete to line start, clear typed line, insert mode delete line]
+
+insert.paste-register:
+  title: Put a register in Insert mode
+  summary: In Insert mode press Ctrl+r and a register name to insert its contents. Ctrl+r " puts the last yank or delete; Ctrl+r 0 puts the last yank.
+  keywords: [paste in insert mode, insert register, paste without leaving insert]
+  examples:
+    - keys: '<C-r>"'
+      note: Insert what you last yanked or deleted.
+    - keys: "<C-r>%"
+      note: Insert the current file name.
+
+insert.one-command:
+  title: Run one Normal command from Insert mode
+  summary: In Insert mode Ctrl+o runs a single Normal mode command and then returns to Insert mode. The bottom shows -- (insert) --.
+  keywords: [one normal command, temporary normal mode, insert mode command]
+  examples:
+    - keys: "<C-o>zz"
+      note: Center the current line, then keep typing.
+    - keys: "<C-o>$"
+      note: Jump to the end of the line and keep typing.
