@@ -12,6 +12,47 @@
 
 Tauri 2（Rust 系统层）+ Svelte 5 + TypeScript + Vite。内容数据用 YAML 编写，构建时校验并转成 JSON。
 
+## 从 GitHub 下载安装
+
+到仓库的 [Releases](https://github.com/myrechen2/VimTips/releases) 页面，在最新版本的 Assets 里下载：
+
+| 系统 | 文件 |
+|---|---|
+| Windows 10/11 | `VimTips_<版本>_x64-setup.exe` |
+| macOS，Apple 芯片（M1 及以后） | `VimTips_<版本>_aarch64.dmg` |
+| macOS，Intel 芯片 | `VimTips_<版本>_x64.dmg` |
+
+不确定 Mac 是哪种芯片：点左上角苹果菜单 →「关于本机」，「芯片」一栏写 Apple M… 的就是 Apple 芯片，写 Intel 的就是 Intel。
+
+安装包是在 GitHub Actions 上自动构建的，**没有签名**，第一次打开会被系统拦一下：
+
+**macOS**
+
+1. 打开 dmg，把 VimTips 拖进「应用程序」。
+2. 双击打开，系统提示「无法验证开发者」或「已损坏」时，先点「完成」/「取消」。
+3. 打开「系统设置 → 隐私与安全性」，拉到下面，在「已阻止使用 VimTips」旁边点「仍要打开」，输入密码确认。之后就能正常打开。
+4. 如果提示「已损坏，无法打开」且第 3 步里没有「仍要打开」按钮，在「终端」执行下面这行去掉下载隔离标记，再双击打开：
+
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/VimTips.app
+   ```
+
+**Windows**
+
+双击安装包出现蓝色的「Windows 已保护你的电脑」（SmartScreen）时，点「更多信息」→「仍要运行」。
+
+安装后程序只在托盘（macOS 菜单栏）显示图标。首次启动会弹出一次面板，提示快捷键并询问是否开机自启。
+
+## 发布新版本（维护者）
+
+`.github/workflows/release.yml` 在推送版本标签时自动构建 Windows 和 macOS（Apple 芯片、Intel 各一份）安装包并发布到 Releases：
+
+1. 把 `package.json`、`src-tauri/Cargo.toml`、`src-tauri/tauri.conf.json` 里的 `version` 改成同一个新版本号，提交并推送到 `main`。
+2. 打标签并推送：`git tag v0.1.0 && git push origin v0.1.0`。
+3. 在仓库的 Actions 页面等待 Release 工作流完成（约 15 到 25 分钟），Releases 页面就会出现安装包。
+
+也可以在 Actions 页面手动运行 Release 工作流，这时生成的是草稿 Release，确认后再手动发布。
+
 ## 准备环境
 
 两个平台都需要：
@@ -61,7 +102,7 @@ npm run tauri build
 
 ### 关于未签名提示
 
-本项目只给自己用，不做代码签名：
+本项目只给自己用，不做代码签名（从 Releases 下载的安装包怎么打开，见上面「从 GitHub 下载安装」）：
 
 - **macOS**：在自己的 Mac 上构建并运行，不会有安全提示（本机编译的 App 没有隔离属性）。打包时已自动做临时（ad-hoc）签名，Apple 芯片可以正常运行。只有从浏览器、AirDrop、聊天软件拿到的包才会被拦：macOS 15 起要到「系统设置 → 隐私与安全性」点「仍要打开」。
 - **Windows**：本机构建运行无提示；从网上下载的安装包会出现 SmartScreen「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」。
