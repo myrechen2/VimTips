@@ -217,14 +217,15 @@
   "ui": {
     "langShort": "EN",
     "langSwitch": "Switch language ({{mod}}+L)",
-    "pinTip": "Pinned ({{mod}}+T to unpin)",
+    "pinTip": "Pin the panel: stays visible when you switch windows ({{mod}}+T)",
     "back": "Back",
     "backTip": "Back to the previous page (Esc)",
     "collapse": "Collapse",
     "expand": "Expand",
     "collapseTip": "Collapse categories and list, keep only the search box ({{mod}}+E)",
     "expandTip": "Expand categories and list ({{mod}}+E)",
-    "dragTip": "Drag here to move the window"
+    "dragTip": "Drag here to move the window",
+    "pinnedTip": "Pinned, click to unpin ({{mod}}+T)"
   },
   "tag": {
     "custom": "Custom",

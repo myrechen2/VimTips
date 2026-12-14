@@ -217,14 +217,15 @@
   "ui": {
     "langShort": "中",
     "langSwitch": "切换语言（{{mod}}+L）",
-    "pinTip": "已钉住（{{mod}}+T 取消）",
+    "pinTip": "钉住面板：切到别的窗口也不隐藏（{{mod}}+T）",
     "back": "返回",
     "backTip": "返回上一页（Esc）",
     "collapse": "收起",
     "expand": "展开",
     "collapseTip": "收起分类和列表，只留搜索框（{{mod}}+E）",
     "expandTip": "展开分类和列表（{{mod}}+E）",
-    "dragTip": "按住这里拖动窗口"
+    "dragTip": "按住这里拖动窗口",
+    "pinnedTip": "已钉住，点击取消（{{mod}}+T）"
   },
   "tag": {
     "custom": "自定义",
