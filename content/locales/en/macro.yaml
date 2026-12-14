@@ -1,6 +1,6 @@
 macro.record:
   title: Record a macro
-  summary: Press q and a register name (such as qa) to start recording; the bottom shows recording @a. Do the edit once, then press q to stop. Replay with @a.
+  summary: Press q and a register name (such as qa) to start recording a macro; the bottom shows recording @a. Do the edit once, then press q to stop. Replay with @a.
   keywords: [macro, record macro, recording, repeat steps, automate]
   examples:
     - keys: "qa"
