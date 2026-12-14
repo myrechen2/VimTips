@@ -119,9 +119,9 @@ delete.all:
     - Undo with u if that was a mistake, or discard all unsaved changes with :e!.
 
 delete.range:
-  title: Delete lines a to b
-  summary: A colon, the first and last line numbers and d deletes that range of lines, as in :10,20d.
-  keywords: [delete range, delete lines by number, delete line range]
+  title: Delete a range of lines by number
+  summary: A colon, the first and last line numbers and d removes every line in that range, as in :10,20d.
+  keywords: [range delete, remove lines by number, line range]
   examples:
     - keys: ":10,20d"
       note: Delete lines 10 to 20.
