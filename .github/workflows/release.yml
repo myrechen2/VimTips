@@ -16,22 +16,21 @@ permissions:
   contents: write
 
 jobs:
+  # 两个 macOS 包放在同一个任务里依次构建：GitHub 的 Apple 芯片构建机经常排队，
+  # 分成两个任务时其中一个可能因「排队超时」被取消，导致 Release 少一个包。
+  # macos-latest 是 Apple 芯片机器，x86_64 是在上面交叉编译的。
   build:
     strategy:
       fail-fast: false
       matrix:
         include:
           - platform: macos-latest
-            args: --target aarch64-apple-darwin
-            label: macOS Apple 芯片
-          - platform: macos-latest
-            args: --target x86_64-apple-darwin
-            label: macOS Intel
+            label: macOS（Apple 芯片 + Intel）
           - platform: windows-latest
-            args: ''
             label: Windows x64
     name: ${{ matrix.label }}
     runs-on: ${{ matrix.platform }}
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
 
@@ -50,7 +49,9 @@ jobs:
 
       - run: npm ci
 
-      - uses: tauri-apps/tauri-action@v1
+      - name: 构建 macOS Apple 芯片包
+        if: runner.os == 'macOS'
+        uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -66,4 +67,44 @@ jobs:
             Windows 出现 SmartScreen 时点「更多信息 → 仍要运行」。详见 README「从 GitHub 下载安装」。
           releaseDraft: ${{ github.event_name == 'workflow_dispatch' }}
           prerelease: false
-          args: ${{ matrix.args }}
+          args: --target aarch64-apple-darwin
+
+      - name: 构建 macOS Intel 包
+        if: runner.os == 'macOS'
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: VimTips v__VERSION__
+          releaseBody: |
+            下载对应系统的安装包：
+            - Windows：`VimTips_*_x64-setup.exe`
+            - macOS Apple 芯片（M1 及以后）：`VimTips_*_aarch64.dmg`
+            - macOS Intel：`VimTips_*_x64.dmg`
+
+            安装包没有签名。macOS 首次打开被拦时，到「系统设置 → 隐私与安全性」点「仍要打开」；
+            Windows 出现 SmartScreen 时点「更多信息 → 仍要运行」。详见 README「从 GitHub 下载安装」。
+          releaseDraft: ${{ github.event_name == 'workflow_dispatch' }}
+          prerelease: false
+          args: --target x86_64-apple-darwin
+
+      - name: 构建 Windows 包
+        if: runner.os == 'Windows'
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: VimTips v__VERSION__
+          releaseBody: |
+            下载对应系统的安装包：
+            - Windows：`VimTips_*_x64-setup.exe`
+            - macOS Apple 芯片（M1 及以后）：`VimTips_*_aarch64.dmg`
+            - macOS Intel：`VimTips_*_x64.dmg`
+
+            安装包没有签名。macOS 首次打开被拦时，到「系统设置 → 隐私与安全性」点「仍要打开」；
+            Windows 出现 SmartScreen 时点「更多信息 → 仍要运行」。详见 README「从 GitHub 下载安装」。
+          releaseDraft: ${{ github.event_name == 'workflow_dispatch' }}
+          prerelease: false
+          args: ''
