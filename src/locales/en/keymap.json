@@ -1,0 +1,774 @@
+{
+  "Esc": {
+    "label": "normal",
+    "desc": "Back to Normal mode: stops typing, cancels a selection or a half-typed command. When in doubt, press Esc.",
+    "ex": {
+      "<Esc>": "Back to Normal mode",
+      "<C-[>": "Same as Esc, without leaving the home row"
+    }
+  },
+  "`": {
+    "label": "to mark",
+    "desc": "Jump to the exact position (line and column) of a mark. Unlike ', which goes to the start of that line.",
+    "ex": {
+      "`a": "Jump to the exact spot of mark a",
+      "``": "Jump back to where you were before the last jump",
+      "`.": "Jump to the last change"
+    }
+  },
+  "~": {
+    "label": "toggle case",
+    "desc": "Toggles the case of the character under the cursor and moves right. Add a count to toggle several.",
+    "ex": {
+      "~": "Toggle one character",
+      "5~": "Toggle 5 characters",
+      "g~iw": "Toggle the whole word"
+    }
+  },
+  "count": {
+    "label": "count",
+    "desc": "Typed before a command to repeat it. 0 alone means \"line start\", so counts begin with 1–9.",
+    "ex": {
+      "3j": "Move down 3 lines",
+      "5dd": "Delete 5 lines",
+      "2w": "Forward 2 words"
+    }
+  },
+  "!": {
+    "label": "filter",
+    "desc": "Takes a range and pipes those lines through an external command (like sort), replacing them with its output.",
+    "ex": {
+      "!ip": "Filter the paragraph (then type sort, Enter)",
+      "!!": "Filter the current line",
+      ":%!sort": "Sort the whole file"
+    }
+  },
+  "@": {
+    "label": "run macro",
+    "desc": "Takes a register name and runs the macro recorded in it (recorded with q).",
+    "mn": "Think \"at\": run it here",
+    "ex": {
+      "@a": "Run the macro in register a",
+      "@@": "Run the last macro again",
+      "10@a": "Run it 10 times"
+    }
+  },
+  "#": {
+    "label": "word ↑",
+    "desc": "Searches backward for the whole word under the cursor. Then n keeps going backward.",
+    "ex": {
+      "#": "Previous occurrence of this word",
+      "#n": "One more further up"
+    }
+  },
+  "$": {
+    "label": "line end",
+    "desc": "Jumps to the end of the line. Common with operators: d$ deletes to the end.",
+    "mn": "$ means end-of-line in regex",
+    "ex": {
+      "$": "Go to end of line",
+      "d$": "Delete to end of line (same as D)",
+      "y$": "Yank to end of line"
+    }
+  },
+  "%": {
+    "label": "match pair",
+    "desc": "Jumps to the matching bracket of ( ) [ ] { }. With a count N, goes to N% of the file.",
+    "ex": {
+      "%": "Jump between ( and )",
+      "d%": "Delete the bracket pair and its contents",
+      "50%": "Go to the middle of the file"
+    }
+  },
+  "^": {
+    "label": "first char",
+    "desc": "Jumps to the first non-blank character of the line (skips indentation). 0 goes to column 1.",
+    "mn": "^ means start-of-line in regex",
+    "ex": {
+      "^": "Go to first non-blank",
+      "d^": "Delete back to first non-blank"
+    }
+  },
+  "&": {
+    "label": "repeat :s",
+    "desc": "Repeats the last :s substitution on the current line. g& repeats it on every line.",
+    "ex": {
+      "&": "Repeat last :s on this line",
+      "g&": "Repeat it on all lines"
+    }
+  },
+  "*": {
+    "label": "word ↓",
+    "desc": "Searches forward for the whole word under the cursor. Fastest way to find other uses of a variable.",
+    "ex": {
+      "*": "Next occurrence of this word",
+      "*N": "Highlight all matches, stay put"
+    }
+  },
+  "(": {
+    "label": "prev sent.",
+    "desc": "Jumps to the start of the current or previous sentence (ending with . ! ? and a space).",
+    "ex": {
+      "(": "Go to sentence start",
+      "d(": "Delete to sentence start"
+    }
+  },
+  "0": {
+    "label": "line start",
+    "desc": "Jumps to column 1 of the line (before indentation). After a count it is part of the number.",
+    "ex": {
+      "0": "Go to column 1",
+      "d0": "Delete to line start"
+    }
+  },
+  ")": {
+    "label": "next sent.",
+    "desc": "Jumps to the start of the next sentence.",
+    "ex": {
+      ")": "Next sentence",
+      "d)": "Delete to next sentence"
+    }
+  },
+  "-": {
+    "label": "line ↑ start",
+    "desc": "Jumps to the first non-blank character of the previous line.",
+    "ex": {
+      "-": "Previous line, first char",
+      "3-": "3 lines up, first char"
+    }
+  },
+  "_": {
+    "label": "line start",
+    "desc": "First non-blank of the current line (like ^, but a count goes down lines). d_ equals dd.",
+    "ex": {
+      "_": "Go to first non-blank",
+      "d_": "Delete the line (same as dd)"
+    }
+  },
+  "=": {
+    "label": "auto indent",
+    "desc": "Takes a range and re-indents it by file type. Double it (==) for the current line.",
+    "ex": {
+      "==": "Re-indent this line",
+      "gg=G": "Re-indent the whole file",
+      "=ip": "Re-indent the paragraph"
+    }
+  },
+  "+": {
+    "label": "line ↓ start",
+    "desc": "Jumps to the first non-blank character of the next line (same as Enter).",
+    "ex": {
+      "+": "Next line, first char",
+      "3+": "3 lines down, first char"
+    }
+  },
+  "q": {
+    "label": "record",
+    "desc": "Takes a register name and records every key you press until you press q again. \"recording\" at the bottom means it is on.",
+    "ex": {
+      "qa": "Start recording into register a",
+      "q": "While recording: stop",
+      "qA": "Append to macro a"
+    }
+  },
+  "Q": {
+    "label": "Ex mode",
+    "desc": "Enters Ex mode (a colon prompt that stays). Usually an accident: type :vi and Enter to get back.",
+    "ex": {
+      "Q": "Enter Ex mode",
+      ":vi": "Leave Ex mode"
+    }
+  },
+  "w": {
+    "label": "word →",
+    "desc": "Jumps to the start of the next word. Punctuation counts as a word.",
+    "mn": "w = word",
+    "ex": {
+      "w": "Next word start",
+      "3w": "3 words forward",
+      "dw": "Delete to next word",
+      "cw": "Change this word"
+    }
+  },
+  "W": {
+    "label": "WORD →",
+    "desc": "Jumps to the next WORD. WORDs are split only by spaces, so foo.bar(x) is one.",
+    "ex": {
+      "W": "Skip a whole punctuated chunk",
+      "dW": "Delete up to the next space-separated WORD"
+    }
+  },
+  "e": {
+    "label": "word end",
+    "desc": "Jumps to the end of the word. ge goes back to the previous word end.",
+    "mn": "e = end",
+    "ex": {
+      "e": "Go to word end",
+      "de": "Delete to word end",
+      "ge": "Previous word end"
+    }
+  },
+  "E": {
+    "label": "WORD end",
+    "desc": "Jumps to the end of the space-separated WORD.",
+    "ex": {
+      "E": "Go to WORD end",
+      "dE": "Delete to WORD end"
+    }
+  },
+  "r": {
+    "label": "replace char",
+    "desc": "Takes a character and replaces the one under the cursor, staying in Normal mode.",
+    "mn": "r = replace",
+    "ex": {
+      "rx": "Replace with x",
+      "5rx": "Replace 5 chars with x",
+      "r<CR>": "Replace with a line break"
+    }
+  },
+  "R": {
+    "label": "type over",
+    "desc": "Enters Replace mode: typed text overwrites existing characters. Esc to stop.",
+    "mn": "R = Replace",
+    "ex": {
+      "R": "Enter Replace mode",
+      "Rabc<Esc>": "Overwrite 3 chars with abc"
+    }
+  },
+  "t": {
+    "label": "till char",
+    "desc": "Takes a character and moves right to just before it on this line. Great with operators: dt) deletes up to ).",
+    "mn": "t = till",
+    "ex": {
+      "t)": "Move to just before )",
+      "dt)": "Delete up to ) (keeps it)",
+      "ct\"": "Change up to the quote"
+    }
+  },
+  "T": {
+    "label": "till char ←",
+    "desc": "Takes a character and moves left to just after it on this line.",
+    "ex": {
+      "T(": "Move left to just after (",
+      "dT(": "Delete back to just after ("
+    }
+  },
+  "y": {
+    "label": "yank",
+    "desc": "Operator: takes a range and copies (\"yanks\") it. Double it (yy) for the whole line.",
+    "mn": "y = yank",
+    "ex": {
+      "yy": "Yank the line",
+      "yw": "Yank a word",
+      "yiw": "Yank the word under cursor",
+      "y$": "Yank to end of line"
+    }
+  },
+  "Y": {
+    "label": "yank line",
+    "desc": "Yanks the whole line, same as yy.",
+    "ex": {
+      "Y": "Yank the line",
+      "3Y": "Yank 3 lines"
+    }
+  },
+  "u": {
+    "label": "undo",
+    "desc": "Undoes the last change; keep pressing to go further. Ctrl+R redoes.",
+    "mn": "u = undo",
+    "ex": {
+      "u": "Undo once",
+      "3u": "Undo 3 changes",
+      "<C-r>": "Redo"
+    }
+  },
+  "U": {
+    "label": "undo line",
+    "desc": "Restores the current line to how it was before you started editing it. In Visual mode, U uppercases.",
+    "ex": {
+      "U": "Undo all changes on this line"
+    }
+  },
+  "i": {
+    "label": "insert",
+    "desc": "Start typing before the cursor (Insert mode). After an operator it means \"inner\": ciw, di\".",
+    "mn": "i = insert / inner",
+    "ex": {
+      "i": "Insert before cursor",
+      "ciw": "Change the inner word",
+      "di\"": "Delete inside quotes"
+    }
+  },
+  "I": {
+    "label": "insert BOL",
+    "desc": "Start typing at the first non-blank of the line. In Visual Block, I inserts on every line.",
+    "ex": {
+      "I": "Insert at line start",
+      "<C-v>jjI": "Insert at the start of 3 lines at once"
+    }
+  },
+  "o": {
+    "label": "open below",
+    "desc": "Opens a new line below and starts typing. In Visual mode, o jumps to the other end.",
+    "mn": "o = open",
+    "ex": {
+      "o": "Open a line below",
+      "3o": "The text you type is repeated 3 times"
+    }
+  },
+  "O": {
+    "label": "open above",
+    "desc": "Opens a new line above and starts typing.",
+    "ex": {
+      "O": "Open a line above"
+    }
+  },
+  "p": {
+    "label": "paste after",
+    "desc": "Puts the last yanked or deleted text after the cursor (whole lines go below).",
+    "mn": "p = put / paste",
+    "ex": {
+      "p": "Paste after",
+      "\"ap": "Paste register a",
+      "\"+p": "Paste the system clipboard",
+      "xp": "Swap two characters"
+    }
+  },
+  "P": {
+    "label": "paste before",
+    "desc": "Puts text before the cursor (whole lines go above).",
+    "ex": {
+      "P": "Paste before",
+      "\"0P": "Paste the last yank, not the last delete"
+    }
+  },
+  "[": {
+    "label": "[ prefix",
+    "desc": "Prefix: combines with the next key for backward jumps.",
+    "ex": {
+      "[(": "Back to the enclosing (",
+      "[{": "Back to the enclosing {",
+      "[[": "Previous section / function"
+    }
+  },
+  "{": {
+    "label": "para ↑",
+    "desc": "Jumps to the previous blank line (paragraph). Handy for jumping by code block.",
+    "ex": {
+      "{": "Previous paragraph",
+      "d{": "Delete to paragraph start"
+    }
+  },
+  "]": {
+    "label": "] prefix",
+    "desc": "Prefix: combines with the next key for forward jumps.",
+    "ex": {
+      "])": "Forward to the enclosing )",
+      "]}": "Forward to the enclosing }",
+      "]]": "Next section / function"
+    }
+  },
+  "}": {
+    "label": "para ↓",
+    "desc": "Jumps to the next blank line (paragraph).",
+    "ex": {
+      "}": "Next paragraph",
+      "d}": "Delete to paragraph end",
+      "y}": "Yank to paragraph end"
+    }
+  },
+  "\\": {
+    "label": "unused",
+    "desc": "Does nothing by default; commonly used as <Leader>, a prefix for your own mappings.",
+    "ex": {}
+  },
+  "|": {
+    "label": "column",
+    "desc": "Jumps to column n of the line (column 1 without a count).",
+    "ex": {
+      "|": "Go to column 1",
+      "20|": "Go to column 20"
+    }
+  },
+  "a": {
+    "label": "append",
+    "desc": "Start typing after the cursor. After an operator it means \"around\": daw, ca\".",
+    "mn": "a = append / around",
+    "ex": {
+      "a": "Append after cursor",
+      "daw": "Delete a word with its space",
+      "ca\"": "Change including the quotes"
+    }
+  },
+  "A": {
+    "label": "append EOL",
+    "desc": "Start typing at the end of the line.",
+    "ex": {
+      "A": "Append at line end",
+      "A;<Esc>": "Add a semicolon at line end"
+    }
+  },
+  "s": {
+    "label": "subst char",
+    "desc": "Deletes the character under the cursor and starts typing (same as cl).",
+    "mn": "s = substitute",
+    "ex": {
+      "s": "Replace one char with any text",
+      "3s": "Delete 3 chars and type"
+    }
+  },
+  "S": {
+    "label": "subst line",
+    "desc": "Clears the line (keeps indent) and starts typing, same as cc.",
+    "ex": {
+      "S": "Rewrite the line"
+    }
+  },
+  "d": {
+    "label": "delete",
+    "desc": "Operator: takes a range and deletes it (it goes into a register, so p pastes it — like cut). Double it (dd) for a line.",
+    "mn": "d = delete",
+    "ex": {
+      "dd": "Delete the line",
+      "dw": "Delete a word",
+      "diw": "Delete the inner word",
+      "dG": "Delete to end of file"
+    }
+  },
+  "D": {
+    "label": "delete EOL",
+    "desc": "Deletes from the cursor to the end of the line, same as d$.",
+    "ex": {
+      "D": "Delete to end of line"
+    }
+  },
+  "f": {
+    "label": "find char",
+    "desc": "Takes a character and jumps right onto it in this line. ; repeats, , reverses.",
+    "mn": "f = find",
+    "ex": {
+      "fx": "Jump to the next x",
+      "df,": "Delete through the comma",
+      ";": "Jump to the next x again"
+    }
+  },
+  "F": {
+    "label": "find char ←",
+    "desc": "Takes a character and jumps left onto it in this line.",
+    "ex": {
+      "Fx": "Jump to the previous x",
+      "dF(": "Delete back through ("
+    }
+  },
+  "g": {
+    "label": "g prefix",
+    "desc": "Prefix for many commands: gg top, gu/gU case, gv reselect, gi resume insert, and more.",
+    "mn": "g = go (mostly jumps)",
+    "ex": {
+      "gg": "Go to first line",
+      "gv": "Reselect last selection",
+      "gi": "Resume insert where you left off",
+      "gd": "Go to definition",
+      "gUiw": "Uppercase the word",
+      "gt": "Next tab"
+    }
+  },
+  "G": {
+    "label": "last line",
+    "desc": "Jumps to the last line. With a count, to that line: 50G.",
+    "mn": "G = Go (to the end)",
+    "ex": {
+      "G": "Go to last line",
+      "50G": "Go to line 50",
+      "dG": "Delete to end of file",
+      "ggVG": "Select all"
+    }
+  },
+  "h": {
+    "label": "left",
+    "desc": "Moves left. h j k l sit on the home row, no reaching for arrows.",
+    "mn": "h is leftmost",
+    "ex": {
+      "h": "Move left",
+      "5h": "Move left 5"
+    }
+  },
+  "H": {
+    "label": "screen top",
+    "desc": "Jumps to the top line visible on screen (no scrolling).",
+    "mn": "H = High",
+    "ex": {
+      "H": "Go to screen top",
+      "dH": "Delete to screen top"
+    }
+  },
+  "j": {
+    "label": "down",
+    "desc": "Moves down one line.",
+    "mn": "j hooks downward",
+    "ex": {
+      "j": "Move down",
+      "5j": "Down 5 lines",
+      "dj": "Delete this and the next line"
+    }
+  },
+  "J": {
+    "label": "join",
+    "desc": "Joins the next line onto this one (adds a space). gJ joins without the space.",
+    "mn": "J = Join",
+    "ex": {
+      "J": "Join next line",
+      "3J": "Join 3 lines",
+      "gJ": "Join without a space"
+    }
+  },
+  "k": {
+    "label": "up",
+    "desc": "Moves up one line.",
+    "ex": {
+      "k": "Move up",
+      "5k": "Up 5 lines",
+      "dk": "Delete this and the line above"
+    }
+  },
+  "K": {
+    "label": "man page",
+    "desc": "Looks up the word under the cursor (runs man by default). Usually an accident: press q or Enter.",
+    "mn": "K = Keyword",
+    "ex": {
+      "K": "Open the man page"
+    }
+  },
+  "l": {
+    "label": "right",
+    "desc": "Moves right.",
+    "ex": {
+      "l": "Move right",
+      "5l": "Move right 5"
+    }
+  },
+  "L": {
+    "label": "screen bottom",
+    "desc": "Jumps to the bottom line visible on screen (no scrolling).",
+    "mn": "L = Low",
+    "ex": {
+      "L": "Go to screen bottom",
+      "dL": "Delete to screen bottom"
+    }
+  },
+  ";": {
+    "label": "repeat f/t",
+    "desc": "Repeats the last f F t T in the same direction.",
+    "ex": {
+      ";": "Repeat find",
+      "fx;;": "Jump to the third x"
+    }
+  },
+  ":": {
+    "label": "command",
+    "desc": "Opens the command line at the bottom: save, quit, substitute, go to line, and more.",
+    "ex": {
+      ":w": "Save",
+      ":q": "Quit",
+      ":%s/foo/bar/g": "Replace foo with bar everywhere",
+      ":10": "Go to line 10"
+    }
+  },
+  "'": {
+    "label": "to mark line",
+    "desc": "Takes a mark name and jumps to the start of that line. '' toggles between two spots.",
+    "ex": {
+      "'a": "Jump to the line of mark a",
+      "''": "Back to the line before the jump",
+      "d'a": "Delete lines from here to mark a"
+    }
+  },
+  "\"": {
+    "label": "use reg.",
+    "desc": "Takes a register name to use for the next yank / delete / put. + is the system clipboard, _ is the black hole.",
+    "ex": {
+      "\"ayy": "Yank the line into register a",
+      "\"ap": "Paste register a",
+      "\"+y": "Yank to the system clipboard (then a range)",
+      "\"_d": "Delete without touching your yank"
+    }
+  },
+  "z": {
+    "label": "z prefix",
+    "desc": "Prefix for view and fold commands; zz centers the current line.",
+    "ex": {
+      "zz": "Center the current line",
+      "zt": "Scroll line to top",
+      "zb": "Scroll line to bottom",
+      "za": "Toggle a fold"
+    }
+  },
+  "Z": {
+    "label": "ZZ / ZQ",
+    "desc": "Prefix: ZZ saves and quits, ZQ quits without saving.",
+    "ex": {
+      "ZZ": "Save and quit (like :x)",
+      "ZQ": "Quit without saving (like :q!)"
+    }
+  },
+  "x": {
+    "label": "delete char",
+    "desc": "Deletes the character under the cursor, like the Delete key.",
+    "mn": "x crosses it out",
+    "ex": {
+      "x": "Delete one char",
+      "5x": "Delete 5 chars",
+      "xp": "Swap two characters"
+    }
+  },
+  "X": {
+    "label": "del before",
+    "desc": "Deletes the character before the cursor, like Backspace.",
+    "ex": {
+      "X": "Delete char before",
+      "3X": "Delete 3 chars before"
+    }
+  },
+  "c": {
+    "label": "change",
+    "desc": "Operator: takes a range, deletes it and starts typing. Double it (cc) for the whole line.",
+    "mn": "c = change",
+    "ex": {
+      "cw": "Change to word end",
+      "ciw": "Change the whole word",
+      "ci\"": "Change inside quotes",
+      "cc": "Rewrite the line"
+    }
+  },
+  "C": {
+    "label": "change EOL",
+    "desc": "Deletes to the end of the line and starts typing, same as c$.",
+    "ex": {
+      "C": "Change to end of line"
+    }
+  },
+  "v": {
+    "label": "visual",
+    "desc": "Starts Visual mode to select characters, then act with d y c and others.",
+    "mn": "v = visual",
+    "ex": {
+      "v": "Start selecting characters",
+      "viw": "Select the word",
+      "vip": "Select the paragraph"
+    }
+  },
+  "V": {
+    "label": "visual line",
+    "desc": "Starts Visual Line mode, selecting whole lines.",
+    "ex": {
+      "V": "Select the line",
+      "Vjd": "Select 2 lines and delete",
+      "ggVG": "Select all"
+    }
+  },
+  "b": {
+    "label": "word ←",
+    "desc": "Jumps back to the start of the word. Opposite of w.",
+    "mn": "b = back",
+    "ex": {
+      "b": "Previous word start",
+      "3b": "3 words back",
+      "db": "Delete the word before"
+    }
+  },
+  "B": {
+    "label": "WORD ←",
+    "desc": "Jumps back to the start of the space-separated WORD.",
+    "ex": {
+      "B": "Back one WORD",
+      "dB": "Delete the WORD before"
+    }
+  },
+  "n": {
+    "label": "next match",
+    "desc": "Jumps to the next match of the last search (same direction).",
+    "mn": "n = next",
+    "ex": {
+      "n": "Next match",
+      "dn": "Delete up to the next match"
+    }
+  },
+  "N": {
+    "label": "prev match",
+    "desc": "Jumps to the previous match of the last search.",
+    "ex": {
+      "N": "Previous match"
+    }
+  },
+  "m": {
+    "label": "set mark",
+    "desc": "Takes a letter and sets a mark (bookmark) here; jump back with ' or `.",
+    "mn": "m = mark",
+    "ex": {
+      "ma": "Set mark a here",
+      "'a": "Jump back to mark a",
+      "d'a": "Delete lines up to mark a"
+    }
+  },
+  "M": {
+    "label": "screen mid",
+    "desc": "Jumps to the middle line of the screen (no scrolling).",
+    "mn": "M = Middle",
+    "ex": {
+      "M": "Go to screen middle"
+    }
+  },
+  ",": {
+    "label": "repeat ←",
+    "desc": "Repeats the last f F t T in the opposite direction.",
+    "ex": {
+      ",": "Repeat find backward",
+      "fx,": "Overshot? go back one"
+    }
+  },
+  "<": {
+    "label": "outdent",
+    "desc": "Operator: takes a range and shifts it left. Double it (<<) for the current line.",
+    "ex": {
+      "<<": "Unindent the line",
+      "3<<": "Unindent 3 lines",
+      "<ip": "Unindent the paragraph"
+    }
+  },
+  ".": {
+    "label": "repeat",
+    "desc": "Repeats the last change (insert, delete, replace…). With n it replaces match by match.",
+    "mn": ". = \"again\"",
+    "ex": {
+      ".": "Repeat last change",
+      "3.": "Repeat 3 times",
+      "n.": "Next match, repeat change"
+    }
+  },
+  ">": {
+    "label": "indent",
+    "desc": "Operator: takes a range and shifts it right. Double it (>>) for the current line.",
+    "ex": {
+      ">>": "Indent the line",
+      "3>>": "Indent 3 lines",
+      ">ip": "Indent the paragraph"
+    }
+  },
+  "/": {
+    "label": "search",
+    "desc": "Type a pattern and Enter to search forward. Then n / N for next / previous.",
+    "ex": {
+      "/foo": "Search forward for foo",
+      "/\\cfoo": "Case-insensitive search",
+      "d/foo": "Delete up to foo"
+    }
+  },
+  "?": {
+    "label": "search ↑",
+    "desc": "Type a pattern and Enter to search backward. n keeps going up.",
+    "ex": {
+      "?foo": "Search backward for foo",
+      "d?foo": "Delete back to foo"
+    }
+  }
+}

@@ -13,6 +13,7 @@
   import OriginView from './views/OriginView.svelte';
   import OriginsIndexView from './views/OriginsIndexView.svelte';
   import GrammarView from './views/GrammarView.svelte';
+  import KeymapView from './views/KeymapView.svelte';
   import SettingsView from './views/SettingsView.svelte';
   import HelpView from './views/HelpView.svelte';
   import WelcomeView from './views/WelcomeView.svelte';
@@ -36,6 +37,8 @@
         return t('origins.title');
       case 'formula':
         return app.bundle?.formula.title ?? t('category.formula');
+      case 'keymap':
+        return t('keymap.title');
       case 'settings':
         return t('settings.title');
       case 'help':
@@ -60,6 +63,8 @@
         return [t('status.back'), t('status.select'), t('status.open')];
       case 'formula':
         return [t('status.back'), t('status.gridMove'), t('status.gridOpen'), t('status.search')];
+      case 'keymap':
+        return [t('status.back'), t('status.keymapMove'), t('status.keymapOpen'), t('status.keymapType')];
       case 'settings':
         return [t('status.back'), t('status.settingsMove'), t('status.settingsAdjust'), t('status.settingsToggle')];
       case 'help':
@@ -211,6 +216,7 @@
         {:else if app.view === 'origin'}<OriginView />
         {:else if app.view === 'origins'}<OriginsIndexView />
         {:else if app.view === 'formula'}<GrammarView />
+        {:else if app.view === 'keymap'}<KeymapView />
         {:else if app.view === 'settings'}<SettingsView />
         {:else if app.view === 'help'}<HelpView />
         {:else if app.view === 'welcome'}<WelcomeView />

@@ -47,11 +47,21 @@
       ],
     },
     {
+      title: t('help.keymap'),
+      rows: [
+        ['← → ↑ ↓  Tab', 'keymapMove'],
+        ['Enter  Space', 'keymapOpen'],
+        ['a  D  $  :  …', 'keymapType'],
+        ['Esc', 'keymapClose'],
+      ],
+    },
+    {
       title: t('help.global'),
       rows: [
         [`${mod}+D`, 'favorite'],
         [`${mod}+G`, 'formula'],
         [`${mod}+O`, 'origins'],
+        [`${mod}+B`, 'keymap'],
         [`${mod}+T`, 'pin'],
         [`${mod}+L`, 'lang'],
         [`${mod}+,`, 'settings'],

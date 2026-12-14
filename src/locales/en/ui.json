@@ -42,7 +42,8 @@
     "favorites": "Favorites",
     "recent": "Recent",
     "formula": "The formula",
-    "custom": "Custom"
+    "custom": "Custom",
+    "keymap": "Keyboard"
   },
   "modeTag": {
     "normal": "Normal",
@@ -105,7 +106,10 @@
     "favorite": "{{mod}}+D favorite",
     "select": "j/k select",
     "clear": "Esc clear",
-    "typeToSearch": "Type keywords or keys to search"
+    "typeToSearch": "Type keywords or keys to search",
+    "keymapMove": "←→↑↓ move",
+    "keymapOpen": "Enter details",
+    "keymapType": "Press a key to look it up"
   },
   "settings": {
     "title": "Settings",
@@ -203,8 +207,14 @@
       "help": "Keyboard help",
       "escape": "Step back: sub-page → list → clear search → hide panel",
       "allOrigins": "All letter origins",
-      "collapse": "Collapse / expand categories and list (remembered)"
-    }
+      "collapse": "Collapse / expand categories and list (remembered)",
+      "keymap": "Vim keyboard map",
+      "keymapMove": "Move across keys (↑↓ go through top and bottom halves)",
+      "keymapOpen": "Open / close the bubble",
+      "keymapType": "Jump to that key and show it",
+      "keymapClose": "Close the bubble; again to go back"
+    },
+    "keymap": "Keyboard"
   },
   "welcome": {
     "title": "VimTips is running in the background",
@@ -246,5 +256,39 @@
     "matrixTitle": "Operator × range",
     "hint": "Arrow keys or hjkl move between cells, Enter opens the command; combinations without an entry go to key parsing.",
     "noEntry": "Enter to parse"
+  },
+  "keymap": {
+    "title": "Vim keyboard",
+    "intro": "The top half of each key is Shift + key, the bottom half is the key alone. Colors show the kind of command. Click, or just press the key, for details.",
+    "close": "Close (Esc)",
+    "examples": "Common uses",
+    "related": "Related entries",
+    "mnemonic": "Remember: ",
+    "entersInsert": "Enters Insert mode",
+    "shift": "Shift + {{key}}",
+    "noExamples": "No common uses.",
+    "openEntry": "Open details",
+    "cat": {
+      "motion": "Move",
+      "find": "Find",
+      "insert": "Insert",
+      "change": "Change",
+      "delete": "Delete",
+      "yank": "Copy & paste",
+      "undo": "Undo / repeat",
+      "mode": "Modes",
+      "register": "Macro / mark / register",
+      "prefix": "Prefix keys",
+      "other": "Other"
+    },
+    "arg": {
+      "motion": "Then a range (w, $, iw…)",
+      "char": "Then one character",
+      "reg": "Then a register name (a–z)",
+      "mark": "Then a mark name (a–z)",
+      "next": "Then another key",
+      "pattern": "Then a pattern and Enter",
+      "cmd": "Then a command and Enter"
+    }
   }
 }

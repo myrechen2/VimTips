@@ -7,6 +7,7 @@ import { t } from '../lib/i18n.svelte';
 import { isComposing } from './ime';
 import { gridMoveFromKey, moveInGrid, moveInList } from './grid';
 import { originIndex } from '../stores/origins';
+import { findKey, moveKeymap } from '../stores/keymap';
 
 export function modKey(e: KeyboardEvent): boolean {
   return app.isMac ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey;
@@ -50,6 +51,9 @@ function handleGlobal(e: KeyboardEvent): boolean {
         return true;
       case 'o':
         app.toggleView('origins');
+        return true;
+      case 'b':
+        app.toggleView('keymap');
         return true;
       case '0': case '1': case '2': case '3': case '4':
       case '5': case '6': case '7': case '8': case '9': {
@@ -250,6 +254,31 @@ function handleFormula(e: KeyboardEvent, cols: number, rows: number): boolean {
   return false;
 }
 
+/**
+ * 键盘图：方向键移动（↑↓ 依次经过上半格、下半格），Enter / 空格 打开或关闭气泡，
+ * 直接按某个键（含 Shift）跳到那个键并打开气泡。hjkl 也是要查的键，所以这里不用作移动。
+ */
+function handleKeymap(e: KeyboardEvent): boolean {
+  if (e.ctrlKey || e.metaKey || e.altKey) return false;
+  const dirs: Record<string, 'left' | 'right' | 'up' | 'down'> = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+  const dir = dirs[e.key] ?? (e.key === 'Tab' ? (e.shiftKey ? 'left' : 'right') : undefined);
+  if (dir) {
+    app.selectKey(moveKeymap(app.keymapPos, dir), app.keymapOpen);
+    return true;
+  }
+  if (e.key === 'Enter' || e.key === ' ') {
+    app.keymapOpen = !app.keymapOpen;
+    return true;
+  }
+  if (e.key === 'Backspace') return app.back(), true;
+  if (e.key.length === 1) {
+    const pos = findKey(e.key);
+    if (pos) app.selectKey(pos, true);
+    return true;
+  }
+  return false;
+}
+
 /** 设置页：↑↓ / j k 在设置项之间移动；←→、Enter、空格由每一行自己处理 */
 function handleSettings(e: KeyboardEvent): boolean {
   if (!plain(e)) return false;
@@ -318,6 +347,9 @@ export function onKeydown(e: KeyboardEvent) {
         handled = m ? handleFormula(e, m.ranges.length, m.operators.length) : false;
         break;
       }
+      case 'keymap':
+        handled = handleKeymap(e);
+        break;
       case 'settings':
         handled = handleSettings(e);
         break;
