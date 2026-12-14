@@ -1,5 +1,7 @@
 {
-  "language": { "name": "中文" },
+  "language": {
+    "name": "中文"
+  },
   "tray": {
     "showWithHotkey": "显示面板（{{hotkey}}）",
     "showNoHotkey": "显示面板",
@@ -25,16 +27,21 @@
     "modeKeyword": "关键词",
     "modeKeys": "按键",
     "modeBoth": "关键词 + 按键",
-    "forced": "（已锁定，Mod+M 切换）",
+    "forced": "已锁定，{{mod}}+M 切换",
     "noResults": "没有找到相关命令",
     "parseTitle": "按键解析",
-    "unknown": "未识别"
+    "unknown": "未识别",
+    "lockedTo": "已锁定为「{{mode}}」模式，{{mod}}+M 再切换",
+    "favoritesEmpty": "还没有收藏。选中一条命令后按 {{mod}}+D 收藏。",
+    "recentEmpty": "打开过详情或复制过按键的命令会出现在这里。",
+    "categoryEmpty": "这个分类还没有条目。"
   },
   "category": {
     "all": "全部",
     "favorites": "收藏",
     "recent": "最近使用",
-    "formula": "组合公式"
+    "formula": "组合公式",
+    "custom": "自定义"
   },
   "modeTag": {
     "normal": "普通",
@@ -44,11 +51,16 @@
     "visual-block": "可视块",
     "cmdline": "命令行"
   },
-  "level": { "basic": "基础", "common": "常用", "advanced": "进阶" },
+  "level": {
+    "basic": "基础",
+    "common": "常用",
+    "advanced": "进阶"
+  },
   "preview": {
     "variants": "变体",
     "examples": "例子",
-    "empty": "选择一条命令查看说明"
+    "empty": "选择一条命令查看说明",
+    "more": "Enter 查看完整说明"
   },
   "detail": {
     "variants": "所有写法",
@@ -60,7 +72,11 @@
     "mnemonic": "记忆法",
     "pitfalls": "常见误区",
     "related": "相关条目",
-    "details": "说明"
+    "details": "说明",
+    "originHint": "字母由来与记忆法：{{keys}}",
+    "originOpen": "按 o 查看",
+    "relatedHint": "Tab 选择，Enter 打开",
+    "favorited": "已收藏"
   },
   "status": {
     "move": "↑↓ 选择",
@@ -75,7 +91,18 @@
     "pinned": "已钉住",
     "copied": "已复制 {{keys}}",
     "favorited": "已收藏",
-    "unfavorited": "已取消收藏"
+    "unfavorited": "已取消收藏",
+    "origin": "o 字母由来",
+    "related": "Tab 相关条目",
+    "search": "/ 搜索",
+    "gridMove": "hjkl 选择",
+    "gridOpen": "Enter 打开",
+    "settingsMove": "↑↓ 选择",
+    "settingsAdjust": "←→ 调整",
+    "settingsToggle": "Enter / 空格 切换",
+    "originsAll": "a 全部字母",
+    "favorite": "{{mod}}+D 收藏",
+    "select": "j/k 选择"
   },
   "settings": {
     "title": "设置",
@@ -115,13 +142,65 @@
     "openUserEntries": "打开自定义文件",
     "reloadUserEntries": "重新加载",
     "userEntriesLoaded": "已加载 {{count}} 条自定义条目",
-    "userEntriesError": "第 {{line}} 行：{{message}}"
+    "userEntriesError": "第 {{line}} 行：{{message}}",
+    "section": {
+      "general": "常规",
+      "appearance": "外观",
+      "data": "数据"
+    },
+    "width": "面板宽度",
+    "height": "面板高度",
+    "sizeHint": "下次弹出时生效",
+    "on": "开",
+    "off": "关",
+    "userEntriesHint": "在这个文件里按同一格式添加条目（id 以 user. 开头），保存后按「重新加载」。",
+    "userEntriesNone": "还没有自定义条目",
+    "userEntriesErrors": "{{count}} 处错误（出错的条目已跳过，内置内容照常可用）：",
+    "userEntriesPath": "文件：{{path}}",
+    "reloaded": "已重新加载",
+    "cleared": "已清空最近使用",
+    "run": "执行",
+    "hotkeyHint": "Windows 上不少程序用 Alt+V 打开「视图」菜单，注册后这些程序里的 Alt+V 会被本工具占用；终端里的 Vim 不受影响。",
+    "userEntriesFailed": "自定义条目有 {{count}} 处错误，详见设置页"
   },
   "help": {
     "title": "快捷键帮助",
     "about": "关于",
     "version": "版本 {{version}}",
-    "dataDir": "数据目录：{{dir}}"
+    "dataDir": "数据目录：{{dir}}",
+    "list": "列表",
+    "detail": "详情",
+    "origin": "字母由来",
+    "formula": "组合公式",
+    "global": "任何时候",
+    "action": {
+      "search": "输入关键词或按键直接搜索",
+      "move": "上下选择",
+      "page": "翻页",
+      "open": "打开详情",
+      "copy": "复制选中条目的按键",
+      "category": "切换分类",
+      "jumpCategory": "跳到第 n 个分类（0 为全部）",
+      "modeLock": "锁定搜索模式（关键词 / 按键）",
+      "scroll": "滚动",
+      "back": "返回上一层",
+      "nextPrev": "下一条 / 上一条结果",
+      "related": "在相关条目间切换，Enter 打开",
+      "yank": "复制按键",
+      "origin": "查看字母由来与记忆法",
+      "toSearch": "回到搜索框",
+      "gridMove": "在矩阵里移动",
+      "gridOpen": "打开对应命令（没有条目时交给按键解析）",
+      "formula": "组合公式",
+      "origins": "字母由来索引",
+      "favorite": "收藏 / 取消收藏",
+      "pin": "钉住 / 取消钉住（钉住后切走不隐藏）",
+      "lang": "中英文切换",
+      "settings": "设置",
+      "help": "快捷键帮助",
+      "escape": "分层退出：子页面 → 列表 → 清空搜索框 → 隐藏面板",
+      "allOrigins": "所有字母的由来"
+    }
   },
   "welcome": {
     "title": "VimTips 已在后台运行",
@@ -130,5 +209,30 @@
     "autostartQuestion": "要开机自动启动吗？",
     "yes": "开启（Y）",
     "no": "暂不（N）"
+  },
+  "ui": {
+    "langShort": "中",
+    "langSwitch": "切换语言（{{mod}}+L）",
+    "pinTip": "已钉住（{{mod}}+T 取消）"
+  },
+  "tag": {
+    "custom": "自定义",
+    "recent": "最近"
+  },
+  "origin": {
+    "title": "字母由来与记忆法",
+    "legend": "「词源」是有据可查的来历；「记忆法」只是帮助记忆的联想，不代表真实来历。",
+    "none": "这条命令暂时没有字母由来说明。",
+    "indexHint": "按 a 查看所有字母的由来"
+  },
+  "origins": {
+    "title": "字母由来索引",
+    "empty": "还没有任何字母由来说明。",
+    "from": "出自"
+  },
+  "formula": {
+    "matrixTitle": "操作符 × 范围",
+    "hint": "方向键或 hjkl 选择格子，Enter 打开对应命令；没有现成条目的组合会交给按键解析。",
+    "noEntry": "按 Enter 解析"
   }
 }

@@ -1,39 +1,91 @@
 <script lang="ts">
+  // 快捷键帮助（F1）：按视图分组列出所有快捷键，文字全部来自翻译文件。
   import { app } from '../stores/app.svelte';
   import { t } from '../lib/i18n.svelte';
+
   const mod = $derived(app.isMac ? '⌘' : 'Ctrl');
-  const rows = $derived([
-    ['↑ ↓ / Ctrl+P Ctrl+N / Ctrl+K Ctrl+J', 'status.move'],
-    ['Enter', 'status.open'],
-    [`${mod}+Enter`, 'status.copy'],
-    ['Tab / Shift+Tab', 'status.category'],
-    [`${mod}+0 … ${mod}+9`, 'category.all'],
-    [`${mod}+G`, 'category.formula'],
-    [`${mod}+M`, 'search.modeKeys'],
-    [`${mod}+D`, 'category.favorites'],
-    [`${mod}+T`, 'tray.pin'],
-    [`${mod}+L`, 'tray.language'],
-    [`${mod}+,`, 'settings.title'],
-    ['Esc', 'status.back'],
+  const groups = $derived<{ title: string; rows: [string, string][] }[]>([
+    {
+      title: t('help.list'),
+      rows: [
+        ['abc  dG  :%s', 'search'],
+        ['↑ ↓  Ctrl+P / Ctrl+N  Ctrl+K / Ctrl+J', 'move'],
+        ['PageUp / PageDown', 'page'],
+        ['Enter', 'open'],
+        [`${mod}+Enter`, 'copy'],
+        ['Tab / Shift+Tab', 'category'],
+        [`${mod}+0 … ${mod}+9`, 'jumpCategory'],
+        [`${mod}+M`, 'modeLock'],
+      ],
+    },
+    {
+      title: t('help.detail'),
+      rows: [
+        ['j / k  ↑ ↓  Space  g / G', 'scroll'],
+        ['Esc  h  Backspace', 'back'],
+        ['n / p', 'nextPrev'],
+        ['Tab / Shift+Tab, Enter', 'related'],
+        [`y  ${mod}+C`, 'yank'],
+        ['o', 'origin'],
+        ['/', 'toSearch'],
+      ],
+    },
+    {
+      title: t('help.origin'),
+      rows: [
+        ['a', 'allOrigins'],
+        ['Esc  h  Backspace', 'back'],
+      ],
+    },
+    {
+      title: t('help.formula'),
+      rows: [
+        ['h j k l  ← ↓ ↑ →  0 / $  g / G', 'gridMove'],
+        ['Enter', 'gridOpen'],
+        ['/', 'toSearch'],
+      ],
+    },
+    {
+      title: t('help.global'),
+      rows: [
+        [`${mod}+D`, 'favorite'],
+        [`${mod}+G`, 'formula'],
+        [`${mod}+O`, 'origins'],
+        [`${mod}+T`, 'pin'],
+        [`${mod}+L`, 'lang'],
+        [`${mod}+,`, 'settings'],
+        ['F1', 'help'],
+        ['Esc', 'escape'],
+      ],
+    },
   ]);
 </script>
 
-<article class="help">
-  <h1>{t('help.title')}</h1>
-  <table>
-    <tbody>
-      {#each rows as [keys, label] (keys)}<tr><td><code>{keys}</code></td><td>{t(label, { mod })}</td></tr>{/each}
-    </tbody>
-  </table>
+<article class="help" data-scroll>
+  <div class="groups">
+    {#each groups as g (g.title)}
+      <section>
+        <h3>{g.title}</h3>
+        <table>
+          <tbody>
+            {#each g.rows as [keys, action] (keys + action)}<tr><td><code>{keys}</code></td><td>{t(`help.action.${action}`)}</td></tr>{/each}
+          </tbody>
+        </table>
+      </section>
+    {/each}
+  </div>
   <h3>{t('help.about')}</h3>
   <p>VimTips · {t('help.version', { version: app.boot?.version ?? '' })}</p>
   <p class="muted">{t('help.dataDir', { dir: app.boot?.dataDir ?? '' })}</p>
 </article>
 
 <style>
-  .help { overflow-y: auto; padding: 10px 18px; flex: 1; }
-  h1 { font-size: 1.15em; }
-  td { padding: 3px 12px 3px 0; }
-  code { font-family: var(--mono); }
+  .help { overflow-y: auto; padding: 6px 18px 18px; flex: 1; }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 0 28px; }
+  h3 { font-size: 0.85em; color: var(--muted); font-weight: 600; margin: 12px 0 4px; }
+  table { border-collapse: collapse; width: 100%; }
+  td { padding: 2px 12px 2px 0; vertical-align: top; }
+  td:first-child { width: 46%; }
+  code { font-family: var(--mono); font-size: 0.9em; }
   .muted { color: var(--muted); }
 </style>
