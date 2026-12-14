@@ -177,7 +177,26 @@
         <span class="crumb">{crumb}</span>
       {/if}
       <span class="right">
-        {#if app.pinned}<span class="pin" title={t('ui.pinTip', { mod })}>📌</span>{/if}
+        <button
+          class="pin"
+          class:on={app.pinned}
+          tabindex="-1"
+          aria-pressed={app.pinned}
+          title={t(app.pinned ? 'ui.pinnedTip' : 'ui.pinTip', { mod })}
+          onmousedown={(e) => e.preventDefault()}
+          onclick={() => app.togglePinned()}
+        >
+          <!-- 图钉图标：钉住时实心 + 强调色，未钉住时空心 + 斜放 -->
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+            <path
+              d="M9 3h6l-1 6 3 3v2h-4v6l-1 1-1-1v-6H7v-2l3-3z"
+              fill={app.pinned ? 'currentColor' : 'none'}
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
         <button class="lang" tabindex="-1" title={t('ui.langSwitch', { mod })} onclick={() => app.toggleLocale()}>{t('ui.langShort')}</button>
       </span>
     </header>
@@ -231,7 +250,12 @@
   header input { flex: 1; min-width: 0; font-size: 1.1em; padding: 6px 8px; border: none; outline: none; background: transparent; color: inherit; cursor: text; user-select: text; -webkit-user-select: text; }
   header button { cursor: pointer; }
   .back { display: inline-flex; align-items: center; gap: 4px; font-size: 0.85em; border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
-  .back:hover, .collapse:hover, .lang:hover { background: var(--selected); }
+  .back:hover, .collapse:hover, .lang:hover, .pin:hover { background: var(--selected); }
+  .pin { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 22px; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); }
+  .pin svg { transform: rotate(35deg); transition: transform 0.12s; }
+  .pin.on { color: var(--accent-fg); background: var(--accent); border-color: var(--accent); }
+  .pin.on:hover { background: var(--accent); filter: brightness(1.08); }
+  .pin.on svg { transform: none; }
   .mode { font-size: 0.75em; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
   .mode.locked { background: var(--accent); color: var(--accent-fg); }
   .crumb { flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 6px 0; }
