@@ -1,0 +1,97 @@
+insert.before:
+  title: 在光标前插入
+  summary: 按 i 进入插入模式，输入的文字出现在光标所在字符的前面。
+  keywords: [插入, 进入插入模式, 开始输入, 编辑模式, 输入文字]
+  variants:
+    count: 把输入的文字重复 {n} 次（按 Esc 后生效）
+  examples:
+    - keys: "3i-<Esc>"
+      before: "▌标题"
+      after: "--▌-标题"
+      note: 输入一次「-」，按 Esc 后变成 3 个。
+  origin:
+    - key: i
+      kind: etymology
+      word: insert
+      note: i 取自 insert（插入）。
+
+insert.after:
+  title: 在光标后插入（追加）
+  summary: 按 a 进入插入模式，输入的文字出现在光标所在字符的后面。
+  keywords: [追加, 光标后插入, 后面输入, 在后面插入]
+  origin:
+    - key: a
+      kind: etymology
+      word: append
+      note: a 取自 append（追加）。
+
+insert.line-start:
+  title: 在行首插入
+  summary: 按大写 I 跳到本行第一个非空字符前面并进入插入模式，适合在行首加注释符号。
+  keywords: [行首插入, 在开头插入, 行前插入, 开头加]
+  pitfalls:
+    - I 插在第一个非空字符前，不是第一列。要插在第一列用 gI。
+
+insert.line-end:
+  title: 在行尾插入（追加）
+  summary: 按大写 A 跳到本行末尾并进入插入模式，适合在行尾补分号、逗号。
+  keywords: [行尾插入, 末尾追加, 在结尾输入, 行末加, 句尾添加]
+  examples:
+    - keys: A
+      before: "let ▌x = 1"
+      after: "let x = 1▌;"
+      note: 按 A 输入分号。
+
+insert.line-below:
+  title: 在下面新开一行
+  summary: 按 o 在当前行下面插入一个空行，并进入插入模式。
+  keywords: [下面插入一行, 新建一行, 在下方新增行, 换行输入, 插入新行]
+  variants:
+    count: 在下面新开 {n} 行，每行都是输入的内容
+  origin:
+    - key: o
+      kind: etymology
+      word: open
+      note: Vi 把「开一行」叫 open a line，所以 o 下面开、O 上面开。
+
+insert.line-above:
+  title: 在上面新开一行
+  summary: 按大写 O 在当前行上面插入一个空行，并进入插入模式。
+  keywords: [上面插入一行, 在上方新增行, 上方新建行]
+
+insert.last-position:
+  title: 回到上次插入的位置继续输入
+  summary: 按 gi 跳到上一次退出插入模式的位置并直接进入插入模式，适合看完别处后回去接着写。
+  keywords: [继续输入, 回到上次编辑位置, 上次插入的地方]
+
+insert.delete-word:
+  title: 插入模式里删除前一个单词
+  summary: 在插入模式按 Ctrl+w 删除光标前面的一个单词，不用退出插入模式，也不用连按退格。
+  keywords: [删除前一个词, 插入模式删词, 退格删单词, 删掉刚输入的词]
+  pitfalls:
+    - 按了没反应、或删不过行首？见「退格键删不掉内容」，需要设置 backspace。
+
+insert.delete-to-start:
+  title: 插入模式里删除到行首
+  summary: 在插入模式按 Ctrl+u 删除光标前面本行的内容，常用来重写一整行。
+  keywords: [删除到行首, 清空本行输入, 插入模式删行]
+
+insert.paste-register:
+  title: 插入模式里粘贴寄存器内容
+  summary: 在插入模式按 Ctrl+r 再按寄存器名，把寄存器内容插到光标处。Ctrl+r " 粘贴最近复制或删除的内容，Ctrl+r 0 粘贴最近复制的内容。
+  keywords: [插入模式粘贴, 不退出插入模式粘贴, 粘贴寄存器]
+  examples:
+    - keys: '<C-r>"'
+      note: 插入刚才 yy 或 dd 的内容。
+    - keys: "<C-r>%"
+      note: 插入当前文件名。
+
+insert.one-command:
+  title: 插入模式里临时执行一条普通命令
+  summary: 在插入模式按 Ctrl+o，可以执行一条普通模式命令，执行完自动回到插入模式。底部显示 -- (insert) --。
+  keywords: [临时执行命令, 不退出插入模式, 插入模式执行命令]
+  examples:
+    - keys: "<C-o>zz"
+      note: 把当前行滚到屏幕中间，然后继续输入。
+    - keys: "<C-o>$"
+      note: 跳到行尾继续输入。

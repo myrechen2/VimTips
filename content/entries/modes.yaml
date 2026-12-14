@@ -1,6 +1,50 @@
+# 模式切换。语言无关部分；文字在 locales/<语言>/modes.yaml。
+# 进入插入模式的 i a o 等写在 insert.yaml，同时属于 modes 分类。
+- id: modes.normal
+  categories: [modes, rescue]
+  mode: normal
+  level: basic
+  keys: ["<Esc>", "<C-[>"]
+  related: [modes.indicator, insert.before, modes.cmdline]
+
+- id: modes.visual
+  categories: [modes, visual]
+  mode: normal
+  level: basic
+  keys: ["v"]
+  related: [modes.visual-line, modes.visual-block, visual.swap-end, visual.reselect]
+
+- id: modes.visual-line
+  categories: [modes, visual]
+  mode: normal
+  level: basic
+  keys: ["V"]
+  related: [modes.visual, modes.visual-block, visual.select-all, visual.indent]
+
 - id: modes.visual-block
   categories: [modes, visual]
   mode: normal
   level: common
   keys: ["<C-v>"]
-  related: [visual.block-insert]
+  related: [visual.block-insert, visual.block-append, visual.block-delete, modes.visual]
+
+- id: modes.cmdline
+  categories: [modes]
+  mode: normal
+  level: basic
+  keys: [":"]
+  related: [modes.normal, rescue.cmd-window, rescue.help]
+
+- id: modes.replace
+  categories: [modes, change]
+  mode: normal
+  level: common
+  keys: ["R"]
+  related: [change.replace-char, modes.normal]
+
+- id: modes.indicator
+  categories: [modes, settings]
+  mode: cmdline
+  level: common
+  keys: [":set showmode"]
+  related: [modes.normal, settings.showcmd, rescue.nocompatible]

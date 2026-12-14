@@ -1,0 +1,153 @@
+search.forward:
+  title: Search forward
+  summary: Press a slash, type what to find and press Enter; the cursor jumps to the next match. Then n finds the next one and N the previous.
+  keywords: [search, find, search forward, find text]
+  examples:
+    - keys: "/error"
+      note: Find the next "error".
+  details: |
+    The search text is a regular expression. Common pieces:
+
+    | Pattern | Meaning |
+    |---|---|
+    | `^` | start of line |
+    | `$` | end of line |
+    | `.` | any one character |
+    | `.*` | anything |
+    | `\s` | space or tab |
+    | `\d` | digit |
+    | `\<` `\>` | start and end of a word |
+    | `\c` | ignore case for this search |
+
+    To search for . * [ ~ or / literally, put a backslash before it, as in `/1\.0`.
+  pitfalls:
+    - Searching wraps around the end of the file; the bottom shows "search hit BOTTOM, continuing at TOP".
+
+search.backward:
+  title: Search backward
+  summary: Press a question mark, type the text and press Enter to search upward. Then n keeps going up and N goes down.
+  keywords: [search backward, reverse search, find above]
+  examples:
+    - keys: "?TODO"
+      note: Find TODO above the cursor.
+
+search.next:
+  title: Next or previous match
+  summary: After a search, n jumps to the next match and capital N to the previous one (relative to the search direction).
+  keywords: [next match, previous match, find next]
+  origin:
+    - key: n
+      kind: etymology
+      word: next
+      note: n is for next; capital N goes the other way.
+
+search.word-under-cursor:
+  title: Search for the word under the cursor
+  summary: The star searches forward for the whole word under the cursor and the hash searches backward, with no typing.
+  keywords: [search word under cursor, find this word, star search]
+  variants:
+    partial: Search forward for the word, also matching longer words that contain it
+  origin:
+    - key: "*"
+      kind: mnemonic
+      note: The star stamps a mark on the word and finds every copy of it.
+    - key: "#"
+      kind: mnemonic
+      note: "On a US keyboard # and * are Shift+3 and Shift+8; remember them as a pair, one up and one down."
+
+search.no-highlight:
+  title: Clear search highlighting
+  summary: :noh removes the current search highlighting; it comes back on the next search.
+  keywords: [clear highlight, no highlight, remove highlighting, nohlsearch]
+  pitfalls:
+    - To stop highlighting for good, use :set nohls.
+
+search.ignore-case:
+  title: Search ignoring case
+  summary: Add \c to the pattern to ignore case for this search, so /\cerror finds Error and ERROR.
+  keywords: [case insensitive search, ignore case]
+  examples:
+    - keys: '/\cerror'
+      note: Finds error, Error and ERROR.
+
+search.whole-word:
+  title: Search for a whole word
+  summary: Wrap the word in \< and \> to match only whole words; /\<id\> will not match the id in width.
+  keywords: [whole word search, exact word match]
+  examples:
+    - keys: '/\<id\>'
+      note: Find id only as a word of its own.
+
+search.replace-line:
+  title: Substitute on the current line
+  summary: ":s/old/new/ replaces the first match on the current line; add g to replace every match on the line."
+  keywords: [replace in line, substitute line]
+  examples:
+    - keys: ":s/foo/bar/"
+      before: "▌foo foo"
+      after: "▌bar foo"
+    - keys: ":s/foo/bar/g"
+      before: "▌foo foo"
+      after: "▌bar bar"
+  origin:
+    - key: s
+      kind: etymology
+      word: substitute
+      note: :s is short for :substitute.
+    - key: g
+      kind: etymology
+      word: global
+      note: The trailing g means every match on the line.
+
+search.replace-all:
+  title: Replace in the whole file
+  summary: ":%s/old/new/g replaces every match in the file. % means all lines and g every match on each line. Add c to confirm each one."
+  keywords: [replace all, find and replace, global replace, search and replace]
+  variants:
+    confirm: Replace in the whole file, asking each time (y yes, n skip, a all, q quit)
+    ignore-case: Replace in the whole file, ignoring case
+  examples:
+    - keys: ":%s/foo/bar/g"
+      note: Change every foo to bar.
+    - keys: ":%s/foo/bar/gc"
+      note: Ask before each change.
+  details: |
+    Syntax: `:[range]s/find/replace/[flags]`
+
+    - Range: `%` whole file, `10,20` lines 10 to 20, nothing means the current line.
+    - Flags: `g` every match per line, `c` confirm, `i` ignore case, `e` no error when nothing matches, `n` count only.
+    - If the text contains slashes, use another separator: `:%s#/usr/local#/opt#g`.
+    - In the replacement `&` is the matched text and `\r` is a line break.
+  pitfalls:
+    - The find part is a regular expression; escape . * [ with a backslash, as in :%s/1\.0/2.0/g.
+    - One u undoes the whole replacement.
+
+search.replace-range:
+  title: Replace in some lines or the selection
+  summary: ":10,20s/old/new/g only touches lines 10 to 20. In Visual mode, pressing a colon fills in :'<,'> so s/old/new/g affects only the selection."
+  keywords: [replace in range, replace in selection, substitute range]
+  examples:
+    - keys: ":10,20s/foo/bar/g"
+      note: Only lines 10 to 20.
+    - keys: ":'<,'>s/foo/bar/g"
+      note: Only the selected lines.
+
+search.repeat-substitute:
+  title: Repeat the last substitute
+  summary: "& repeats the last :s on the current line (without its flags); g& repeats it on every line with the same flags."
+  keywords: [repeat substitute, repeat replace]
+
+search.trailing-space:
+  title: Remove trailing whitespace
+  summary: ":%s/\\s\\+$//e deletes spaces and tabs at the end of every line."
+  keywords: [trailing whitespace, trailing spaces, strip spaces]
+  details: |
+    Piece by piece: `\s\+` is one or more whitespace characters, `$` is the end of the line, the replacement is empty, and `e` suppresses the error when nothing matches.
+
+search.count-matches:
+  title: Count matches
+  summary: ":%s/pattern//gn counts the matches in the file without replacing anything."
+  keywords: [count matches, how many times, count occurrences]
+  examples:
+    - keys: ":%s/error//gn"
+      note: The bottom shows something like "12 matches on 9 lines".

@@ -1,0 +1,78 @@
+macro.record:
+  title: 录制宏
+  summary: 按 q 加一个寄存器名（如 qa）开始录制宏，底部显示 recording @a；接着做一遍要重复的操作，再按 q 停止。之后用 @a 重放。
+  keywords: [宏, 录制宏, 录宏, 记录操作, 批量重复操作, 自动化]
+  examples:
+    - keys: "qa"
+      note: 开始把操作录进寄存器 a，再按一次 q 结束。
+  details: |
+    一个完整的例子：给每行开头的单词加上引号。
+
+    1. 光标放在第一行，按 `qa` 开始录制。
+    2. 按 `0` 回行首，`i"` 加左引号，`Esc`，`e` 到词尾，`a"` 加右引号，`Esc`。
+    3. 按 `j` 移到下一行（让下次执行从下一行开始）。
+    4. 按 `q` 停止录制。
+    5. 按 `@a` 处理下一行，或 `10@a` 处理接下来 10 行。
+
+    录制时尽量用 0 ^ $ w f 这类「相对」移动，而不是固定次数的 l，这样每行长度不同也能正确执行。
+  origin:
+    - key: q
+      kind: mnemonic
+      note: 可以记成 queue（排队）：把一串按键排进寄存器里。
+  pitfalls:
+    - 底部出现 recording 却不想录，直接再按一次 q 结束即可。
+
+macro.play:
+  title: 执行宏
+  summary: 按 @ 加寄存器名执行录好的宏，如 @a；前面加数字重复执行多次，如 10@a。
+  keywords: [执行宏, 运行宏, 重放宏, 播放宏, 重复执行宏]
+  variants:
+    count: 执行寄存器 {reg} 里的宏 {n} 次
+  examples:
+    - keys: "@a"
+      note: 执行宏 a 一次。
+    - keys: "100@a"
+      note: 执行 100 次；中途某一步失败（比如到了文件末尾）会自动停下。
+  origin:
+    - key: "@"
+      kind: mnemonic
+      word: at
+      note: 记作 at register a：执行寄存器 a 里的内容。
+  pitfalls:
+    - 宏里任何一步失败（如 f 找不到字符、j 到了最后一行、搜索没找到），后面的步骤和剩余次数都会中止。可以利用这一点给一个很大的次数，让它跑到末尾自己停。
+
+macro.repeat-last:
+  title: 重复执行上一次的宏
+  summary: "@@ 再执行一次上次执行过的宏，不用再输入寄存器名。"
+  keywords: [重复上一个宏, 再执行一次宏]
+  variants:
+    count: 把上一次执行的宏再执行 {n} 次
+
+macro.range:
+  title: 对多行执行宏
+  summary: ":起,止normal @a 对范围内的每一行分别执行宏 a；可视模式选中后用 :'<,'>normal @a。每行从行首开始执行，宏里不需要再移到下一行。"
+  keywords: [每行执行宏, 多行执行宏, 批量执行宏, 选中行执行宏]
+  variants:
+    all: 对全文每一行执行寄存器 {reg} 里的宏
+  examples:
+    - keys: ":10,20normal @a"
+      note: 对第 10 到 20 行各执行一次宏 a。
+    - keys: ":'<,'>normal @a"
+      note: 对选中的每一行执行宏 a。
+  pitfalls:
+    - 某一行执行失败只会跳过这一行，不会影响其他行，这点和 100@a 不同。
+
+macro.append:
+  title: 在已有的宏后面追加操作
+  summary: 用大写寄存器名录制（如 qA），新录的按键会接在宏 a 的后面，用来补上漏掉的步骤。
+  keywords: [追加宏, 修改宏, 补充宏]
+
+macro.view:
+  title: 查看宏的内容
+  summary: ":reg a 查看寄存器 a 里录了哪些按键。^[ 表示 Esc，^M 表示回车。"
+  keywords: [查看宏, 宏的内容, 宏录了什么]
+  examples:
+    - keys: ":reg a"
+      note: 显示宏 a 的按键。
+  details: |
+    想修改宏：在空行上 `"ap` 把宏粘贴出来，改好后回到行首用 `"ay$` 复制回寄存器 a。

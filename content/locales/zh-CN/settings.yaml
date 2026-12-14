@@ -1,0 +1,158 @@
+settings.number:
+  title: 显示或隐藏行号
+  summary: :set nu 在左边显示行号，:set nonu 隐藏，:set nu! 在显示和隐藏之间切换。
+  keywords: [行号, 显示行号, 隐藏行号, 关闭行号, 打开行号]
+  origin:
+    - key: nu
+      kind: etymology
+      word: number
+      note: nu 是选项 number 的缩写；前面加 no 表示关闭，后面加 ! 表示切换，所有开关类选项都这样写。
+
+settings.relative-number:
+  title: 显示相对行号
+  summary: :set rnu 让每行显示离当前行的距离，方便直接看出 5j、3dd 该写几。和 :set nu 一起用时当前行显示真实行号。
+  keywords: [相对行号, 显示距离, 相对编号]
+
+settings.paste:
+  title: 粘贴模式（防止粘贴后缩进错乱）
+  summary: 从别处粘贴代码到 Vim 时缩进变成阶梯状，先 :set paste 再进入插入模式粘贴，粘完 :set nopaste 恢复。
+  keywords: [粘贴模式, 粘贴缩进错乱, 粘贴后格式乱了, 阶梯状缩进, 粘贴变形, 自动缩进乱了]
+  examples:
+    - keys: ":set paste"
+      note: 打开粘贴模式，底部显示 -- INSERT (paste) --。
+  details: |
+    原因：终端把粘贴的内容当作你一个字一个字敲进来的，Vim 的自动缩进对每一行又加了一次缩进。
+
+    `paste` 模式会临时关闭自动缩进、自动换行等功能，粘贴完一定要关掉，否则平时输入时这些功能都不生效。
+
+    新版 Vim 在多数终端里能自动识别粘贴（bracketed paste），不一定需要手动开；远程服务器上的老版本或精简版仍可能需要。
+  pitfalls:
+    - 粘完记得 :set nopaste，否则自动缩进和按键映射都会失效。
+
+settings.hlsearch:
+  title: 开关搜索高亮
+  summary: :set hls 高亮所有搜索匹配，:set nohls 关掉。:set is 让输入搜索内容时就实时跳到匹配处。
+  keywords: [搜索高亮, 高亮匹配, 关闭高亮, 实时搜索]
+  variants:
+    incsearch: 边输入边搜索，实时显示第一个匹配
+
+settings.ignorecase:
+  title: 搜索时忽略大小写
+  summary: :set ic 让搜索不区分大小写，:set noic 恢复。再加 :set scs（智能大小写），搜索词全小写时忽略大小写、含大写字母时区分。
+  keywords: [忽略大小写, 不区分大小写, 智能大小写, 大小写敏感]
+  pitfalls:
+    - smartcase 只在 ignorecase 打开时才起作用。
+
+settings.list:
+  title: 显示 Tab、行尾空格等不可见字符
+  summary: :set list 把 Tab 显示成 ^I、行尾显示 $，用来区分 Tab 和空格、找出行尾空格；:set nolist 关闭。
+  keywords: [显示不可见字符, 显示 tab, 显示空格, 隐藏字符, 区分 tab 和空格]
+  details: |
+    想换成更清楚的符号：
+
+    ```
+    :set listchars=tab:>-,trail:~,eol:$
+    ```
+
+    Tab 显示为 `>---`，行尾空格显示为 `~`。
+
+settings.syntax:
+  title: 打开或关闭语法高亮
+  summary: :syntax on 按文件类型给代码上色，:syntax off 关闭。
+  keywords: [语法高亮, 代码颜色, 关闭颜色, 打开高亮]
+
+settings.indent:
+  title: 设置缩进宽度、Tab 转空格
+  summary: :set ts=4 sw=4 et 让 Tab 显示为 4 格、缩进 4 格并用空格代替 Tab；:retab 把文件里已有的 Tab 按新设置转换。
+  keywords: [缩进宽度, tab 转空格, 空格代替 tab, tab 宽度, 4 空格缩进]
+  variants:
+    noexpand: 缩进时用真正的 Tab 字符（写 Makefile 时需要）
+  examples:
+    - keys: ":set ts=4 sw=4 et"
+      note: 4 空格缩进。
+    - keys: ":set ts=2 sw=2 et"
+      note: 2 空格缩进（YAML 常用）。
+  details: |
+    - `ts`（tabstop）：一个 Tab 字符显示成几格。
+    - `sw`（shiftwidth）：`>>`、自动缩进一次缩进几格。
+    - `et`（expandtab）：按 Tab 键时输入空格而不是 Tab 字符。
+
+settings.wrap:
+  title: 开关自动折行显示
+  summary: :set wrap 让长行折到下一行显示，:set nowrap 不折行、超出屏幕的部分要横向滚动。只影响显示，不改文件内容。
+  keywords: [自动换行, 折行, 长行显示, 不换行]
+  pitfalls:
+    - 折行时 j k 按真实行移动，一行很长时会一下跳过好几屏行；用 gj gk 按屏幕行移动。
+
+settings.query:
+  title: 查看某个选项的当前值
+  summary: ":set 选项名? 显示这个选项现在的值，如 :set ts? 显示 tabstop=8。:verbose set ts? 还会显示是哪个配置文件设置的。"
+  keywords: [查看设置, 当前配置, 选项的值, 查看选项]
+  variants:
+    verbose: 查看选项 {option} 的值以及是在哪里设置的
+  examples:
+    - keys: ":set ts?"
+      note: 看 Tab 宽度。
+    - keys: ":set ff?"
+      note: 看换行符格式。
+
+settings.fileformat:
+  title: 换行符格式（行尾出现 ^M）
+  summary: 文件来自 Windows 时行尾可能显示 ^M。:set ff? 查看当前格式，:set ff=unix 再 :w，把换行符改成 Linux 格式。
+  keywords: [^m, 换行符, windows 换行, dos 格式, crlf, 行尾乱码]
+  details: |
+    - `unix`：换行符是 LF，Linux 和 macOS 用。
+    - `dos`：换行符是 CRLF，Windows 用。
+
+    如果只有部分行有 ^M（文件混用了两种换行），用 `:%s/\r$//` 删除。
+  pitfalls:
+    - 脚本文件带 Windows 换行时运行会报 bad interpreter，改成 unix 后保存即可。
+
+settings.encoding:
+  title: 中文乱码：换编码重新打开
+  summary: 打开中文文件显示乱码时，用 :e ++enc=gbk 按 GBK 重新读取；要把文件转成 UTF-8 保存，再 :set fenc=utf-8 后 :w。
+  keywords: [乱码, 中文乱码, 编码, gbk, utf-8, 文件编码]
+  examples:
+    - keys: ":e ++enc=gbk"
+      note: 按 GBK 编码重新打开当前文件。
+    - keys: ":set fenc=utf-8"
+      note: 设置保存时使用 UTF-8，之后 :w。
+  details: |
+    - `:set fenc?` 查看文件当前按什么编码保存。
+    - Windows 上中文文件常见编码是 GBK（cp936），Linux 上一般是 UTF-8。
+  pitfalls:
+    - 如果终端本身不是 UTF-8，换了编码仍会乱码，要先检查终端和 SSH 客户端的编码设置。
+
+settings.mouse:
+  title: 开启鼠标支持
+  summary: :set mouse=a 让鼠标可以点击定位光标、拖动选择、滚动和调整分屏大小；:set mouse= 关闭。
+  keywords: [鼠标, 开启鼠标, 鼠标点击, 鼠标滚动]
+  pitfalls:
+    - 开启后用鼠标选中文字会进入可视模式，不能直接复制到本机剪贴板，见「远程服务器上复制到本机」。
+
+settings.showcmd:
+  title: 显示正在输入的命令
+  summary: :set showcmd 在右下角显示你已经按下但还没执行完的按键，比如按了 d2 还没按完时会显示出来，方便确认自己按了什么。
+  keywords: [显示按键, 显示命令, 看到输入的按键, 右下角]
+
+settings.vimrc:
+  title: 让设置永久生效（.vimrc）
+  summary: 用 :set 改的设置只在本次有效。把它们去掉冒号写进 ~/.vimrc，以后每次启动都会生效。
+  keywords: [配置文件, vimrc, 永久设置, 保存设置, 默认设置]
+  examples:
+    - keys: ":e ~/.vimrc"
+      note: 打开自己的配置文件，没有就新建。
+  details: |
+    一个适合新手的起步配置：
+
+    ```vim
+    source $VIMRUNTIME/defaults.vim
+    set number
+    set hlsearch ignorecase smartcase
+    set tabstop=4 shiftwidth=4 expandtab
+    ```
+
+    改完保存后，用 `:source ~/.vimrc` 立即生效，或重新打开 Vim。
+  pitfalls:
+    - 一旦创建了 ~/.vimrc，Vim 就不再自动加载默认配置 defaults.vim（语法高亮、显示光标位置等会消失），所以第一行要写 source $VIMRUNTIME/defaults.vim。
+    - 在公共服务器上改的是你自己用户的配置，不影响别人。

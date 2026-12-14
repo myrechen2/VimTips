@@ -1,0 +1,115 @@
+# 显示与设置。
+- id: settings.number
+  categories: [settings]
+  mode: cmdline
+  level: basic
+  keys: [":set nu", ":set nonu", ":set nu!"]
+  related: [settings.relative-number, jump.line, file.info]
+
+- id: settings.relative-number
+  categories: [settings]
+  mode: cmdline
+  level: common
+  keys: [":set rnu", ":set nornu"]
+  related: [settings.number, move.hjkl]
+
+- id: settings.paste
+  categories: [settings, rescue]
+  mode: cmdline
+  level: basic
+  keys: [":set paste", ":set nopaste"]
+  related: [register.ssh-copy, settings.indent]
+
+- id: settings.hlsearch
+  categories: [settings, search]
+  mode: cmdline
+  level: common
+  keys: [":set hls", ":set nohls"]
+  variants:
+    - id: incsearch
+      keys: ":set is"
+  related: [search.no-highlight, settings.ignorecase]
+
+- id: settings.ignorecase
+  categories: [settings, search]
+  mode: cmdline
+  level: common
+  keys: [":set ic", ":set noic", ":set scs"]
+  related: [search.ignore-case, settings.hlsearch]
+
+- id: settings.list
+  categories: [settings]
+  mode: cmdline
+  level: common
+  keys: [":set list", ":set nolist"]
+  related: [search.trailing-space, settings.indent]
+
+- id: settings.syntax
+  categories: [settings]
+  mode: cmdline
+  level: common
+  keys: [":syntax on", ":syntax off"]
+  related: [settings.vimrc]
+
+- id: settings.indent
+  categories: [settings, change]
+  mode: cmdline
+  level: common
+  keys: [":set ts={n} sw={n} et", ":retab"]
+  variants:
+    - id: noexpand
+      keys: ":set noet"
+  related: [change.indent, settings.list, settings.paste]
+
+- id: settings.wrap
+  categories: [settings]
+  mode: cmdline
+  level: common
+  keys: [":set wrap", ":set nowrap"]
+  related: [settings.number]
+
+- id: settings.query
+  categories: [settings]
+  mode: cmdline
+  level: common
+  keys: [":set {option}?"]
+  variants:
+    - id: verbose
+      keys: ":verbose set {option}?"
+      example: ":verbose set ts?"
+  related: [settings.vimrc, settings.fileformat]
+
+- id: settings.fileformat
+  categories: [settings, rescue]
+  mode: cmdline
+  level: advanced
+  keys: [":set ff?", ":set ff=unix"]
+  related: [settings.encoding, settings.query]
+
+- id: settings.encoding
+  categories: [settings, rescue]
+  mode: cmdline
+  level: advanced
+  keys: [":e ++enc={text}", ":set fenc={text}"]
+  related: [settings.fileformat, file.revert]
+
+- id: settings.mouse
+  categories: [settings]
+  mode: cmdline
+  level: common
+  keys: [":set mouse=a"]
+  related: [register.ssh-copy]
+
+- id: settings.showcmd
+  categories: [settings, modes]
+  mode: cmdline
+  level: common
+  keys: [":set showcmd"]
+  related: [modes.indicator]
+
+- id: settings.vimrc
+  categories: [settings]
+  mode: cmdline
+  level: common
+  keys: [":e ~/.vimrc"]
+  related: [settings.query, rescue.nocompatible]

@@ -1,4 +1,140 @@
+file.save:
+  title: 保存
+  summary: :w 把修改写入文件，继续编辑。
+  keywords: [保存, 存盘, 保存文件, ctrl+s]
+  variants:
+    force: 强制保存（文件是只读的但你有权限时）
+  origin:
+    - key: w
+      kind: etymology
+      word: write
+      note: :w 是 :write（写入磁盘）的缩写。
+  pitfalls:
+    - 不要在终端里按 Ctrl+S 保存，那会让终端冻结，见「终端卡住不动」。
+
+file.quit:
+  title: 退出
+  summary: :q 退出 Vim。有未保存的修改时会拒绝退出并提示 E37。
+  keywords: [退出, 关闭, 离开 vim, 退出编辑器, 怎么退出 vim]
+  origin:
+    - key: q
+      kind: etymology
+      word: quit
+      note: :q 是 :quit 的缩写。
+
 file.save-quit:
   title: 保存并退出
-  summary: 保存文件后退出 Vim。:x 和 ZZ 只在有修改时才写盘。
-  keywords: [保存退出, 存盘退出, 保存并关闭]
+  summary: :wq 保存后退出 Vim。:x 和 ZZ 也是保存退出，但只在有修改时才写盘，不会改动文件的修改时间。
+  keywords: [保存退出, 存盘退出, 保存并关闭, 写入并退出]
+  origin:
+    - key: ZZ
+      kind: mnemonic
+      note: 连按两次大写 Z，像在文件末尾划上句号。ZZ 保存退出，ZQ 不保存退出（Q 是 quit）。
+
+file.force-quit:
+  title: 不保存，强制退出
+  summary: :q! 放弃所有修改直接退出；ZQ 效果相同。改乱了、不想要了就用它。
+  keywords: [不保存退出, 强制退出, 放弃修改退出, 退不出去, 直接退出, 丢弃修改]
+  pitfalls:
+    - 所有未保存的修改都会丢失，无法找回。
+
+file.all:
+  title: 保存或退出所有文件
+  summary: 打开了多个文件或分屏时：:wa 保存全部，:qa 全部退出，:wqa 全部保存后退出，:qa! 全部不保存退出。
+  keywords: [全部保存, 全部退出, 关闭所有, 保存所有文件, 退出所有窗口]
+
+file.save-as:
+  title: 另存为
+  summary: ":w 文件名 把内容写到另一个文件，但继续编辑原文件；:saveas 文件名 写到新文件后改为编辑新文件。"
+  keywords: [另存为, 保存为新文件, 保存副本, 换个名字保存]
+  examples:
+    - keys: ":w backup.conf"
+      note: 写一份副本到 backup.conf，当前仍在编辑原文件。
+    - keys: ":saveas new.conf"
+      note: 写到 new.conf，之后的编辑都针对 new.conf。
+
+file.write-range:
+  title: 把部分行保存到另一个文件
+  summary: ":起,止w 文件名 只把这几行写到另一个文件，如 :10,20w part.txt。"
+  keywords: [保存部分内容, 导出几行, 部分行另存]
+  variants:
+    append: 把这几行追加到文件 {file} 末尾
+  examples:
+    - keys: ":10,20w part.txt"
+      note: 把第 10 到 20 行存成 part.txt。
+
+file.open:
+  title: 打开另一个文件
+  summary: ":e 文件名 在当前窗口打开另一个文件，按 Tab 可以补全文件名。"
+  keywords: [打开文件, 编辑另一个文件, 切换文件, 新建文件]
+  examples:
+    - keys: ":e /etc/hosts"
+      note: 打开 /etc/hosts。
+  origin:
+    - key: e
+      kind: etymology
+      word: edit
+      note: :e 是 :edit 的缩写。
+  pitfalls:
+    - 当前文件有未保存的修改时会提示 E37，先 :w 保存再打开。
+
+file.revert:
+  title: 放弃修改，重新载入文件
+  summary: :e! 丢弃所有未保存的修改，把文件恢复到上次保存时的样子，不退出 Vim。
+  keywords: [放弃修改, 恢复文件, 重新加载, 撤销所有修改, 还原文件]
+  pitfalls:
+    - 放弃的修改仍可以用 u 撤销回来，但不要依赖这一点。
+
+file.sudo-save:
+  title: 没有权限时保存（sudo 保存）
+  summary: 编辑系统文件忘了加 sudo、保存时报错，用 :w !sudo tee % 借 sudo 写入，输入密码后再按 L 重新载入。
+  keywords: [没有权限保存, sudo 保存, 权限不足, 无法写入, 忘了 sudo, can't open file for writing]
+  variants:
+    quiet: 同样用 sudo 保存，但不在屏幕上回显文件内容
+  details: |
+    1. 输入 `:w !sudo tee %` 回车。
+    2. 输入当前用户的 sudo 密码。
+    3. Vim 提示文件已在外部改变（W12），按 `L` 重新载入，或按 `O` 保持现状。
+    4. 之后用 `:q!` 退出即可。
+
+    原理：把缓冲区内容通过管道交给 `sudo tee`，由 tee 以 root 身份写入当前文件（`%` 代表当前文件名）。
+  pitfalls:
+    - 需要当前用户有 sudo 权限。
+    - 如果没有出现输入密码的提示（例如在图形界面的 gVim 里），先 :w /tmp/x 存一份，退出后用 sudo cp 复制回去。
+
+file.read:
+  title: 插入另一个文件或命令的输出
+  summary: ":r 文件名 把文件内容插到当前行下面；:r !命令 把 shell 命令的输出插进来，如 :r !date。"
+  keywords: [插入文件, 读入文件, 插入命令输出, 导入内容]
+  examples:
+    - keys: ":r !date"
+      note: 在下面插入当前日期时间。
+    - keys: ":r ~/.ssh/id_ed25519.pub"
+      note: 把公钥内容插进来。
+  origin:
+    - key: r
+      kind: etymology
+      word: read
+      note: :r 是 :read 的缩写。
+
+file.shell:
+  title: 不退出 Vim 执行 shell 命令
+  summary: ":!命令 临时执行一条 shell 命令，看完结果按回车回到 Vim；:sh 打开一个 shell，输入 exit 回到 Vim。"
+  keywords: [执行命令, 运行 shell, 终端命令, 临时回到终端]
+  examples:
+    - keys: ":!ls"
+      note: 看看当前目录有哪些文件。
+    - keys: ":!python3 %"
+      note: 用 python3 运行当前文件。
+
+file.info:
+  title: 显示文件名和当前位置
+  summary: 按 Ctrl+g 在底部显示文件名、是否修改过、总行数和当前所在行的百分比。
+  keywords: [文件名, 当前行号, 文件信息, 第几行, 总行数]
+
+file.explorer:
+  title: 浏览目录、选择文件打开
+  summary: :Ex 打开 Vim 自带的文件浏览器，用 j k 选择、回车打开，- 返回上一级目录。
+  keywords: [文件浏览器, 目录列表, 浏览文件夹, 选择文件]
+  pitfalls:
+    - 精简版 vi（vim.tiny）没有这个功能。

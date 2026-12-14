@@ -1,7 +1,64 @@
+visual.select-all:
+  title: Select all
+  summary: ggVG jumps to the first line, starts Visual Line mode and extends to the last line. Then y yanks, d deletes, = re-indents.
+  keywords: [select all, select everything, select whole file]
+  pitfalls:
+    - Ctrl+a is not select-all in Vim; it increments a number.
+
+visual.swap-end:
+  title: Go to the other end of the selection
+  summary: In Visual mode o moves the cursor to the other end of the selection so you can adjust that end.
+  keywords: [other end of selection, adjust selection]
+  origin:
+    - key: o
+      kind: mnemonic
+      word: other end
+      note: Think "other end".
+
+visual.reselect:
+  title: Reselect the last selection
+  summary: gv brings back the previous Visual selection, handy after indenting once and wanting to indent again.
+  keywords: [reselect, last selection, restore selection]
+
+visual.operate:
+  title: Delete, yank or change the selection
+  summary: After selecting in Visual mode, d deletes (cuts), y yanks and c deletes and enters Insert mode.
+  keywords: [delete selection, copy selection, cut selection, change selection]
+  examples:
+    - keys: "y"
+      note: V then 3j selects 4 lines; y yanks them, move and press p to put.
+  pitfalls:
+    - In Visual mode x deletes like d; r plus a character replaces every selected character.
+
+visual.indent:
+  title: Indent the selected lines
+  summary: In Visual mode > indents the selected lines one level right and < one level left. A count indents several levels.
+  keywords: [indent selection, indent multiple lines, shift lines]
+  variants:
+    count: Indent the selected lines {n} levels to the right
+  pitfalls:
+    - The selection is gone after indenting; press . to indent again or gv to reselect.
+
+visual.case:
+  title: Uppercase or lowercase the selection
+  summary: In Visual mode capital U makes the selection uppercase, lowercase u makes it lowercase and ~ toggles case.
+  keywords: [uppercase selection, lowercase selection, change case selection]
+  pitfalls:
+    - In Visual mode u lowercases; it does not undo. Press Esc first to undo.
+
+visual.join:
+  title: Join the selected lines
+  summary: In Visual mode J joins all selected lines into one, separated by spaces.
+  keywords: [join selected lines, merge lines]
+
 visual.block-insert:
   title: Insert on many lines at once (block insert)
-  summary: Select the same column on several lines with Ctrl+v, press I, type, and press Esc; the text appears on every line.
-  keywords: [multi-line insert, column edit, insert on every line]
+  summary: Select the same column on several lines with Ctrl+v, press I, type, and press Esc; the text appears on every line. Great for commenting out lines.
+  keywords: [multi-line insert, column edit, insert on every line, comment out lines, multiple cursors]
+  examples:
+    - keys: "<C-v>2jI# <Esc>"
+      before: "▌a = 1\nb = 2\nc = 3"
+      after: "# a = 1\n# b = 2\n# c = 3"
   details: |
     1. Put the cursor where the text should go on the first line and press Ctrl+v.
     2. Extend the selection down with j or 5j.
@@ -9,3 +66,80 @@ visual.block-insert:
     4. Press Esc and the text appears on every selected line.
   pitfalls:
     - It must be capital I; lowercase i starts a text object in Visual mode.
+    - Other lines do not change until you press Esc.
+    - Leaving with Ctrl+c does not apply it; use Esc.
+
+visual.block-append:
+  title: Append to the end of many lines
+  summary: Select lines with Ctrl+v, press $ to extend to each line's end, press capital A and type; after Esc every line gets the text, even if they differ in length.
+  keywords: [append to multiple lines, add to end of every line, block append]
+  examples:
+    - keys: "<C-v>2j$A;<Esc>"
+      before: "▌a = 1\nbb = 2\nccc = 3"
+      after: "a = 1;\nbb = 2;\nccc = 3;"
+  details: |
+    1. Ctrl+v and select lines with j.
+    2. Press $; the block now reaches the end of every line.
+    3. Press capital A and type the text.
+    4. Press Esc and it is appended to every line.
+
+    Without $, A inserts after the block's right edge, padding short lines with spaces.
+
+visual.block-delete:
+  title: Delete a column (block delete)
+  summary: Select a rectangle across lines with Ctrl+v and press d, for example to remove a comment marker from each line.
+  keywords: [delete column, block delete, uncomment lines, delete from multiple lines]
+  examples:
+    - keys: "<C-v>2jld"
+      before: "▌# a = 1\n# b = 2\n# c = 3"
+      after: "▌a = 1\nb = 2\nc = 3"
+
+visual.block-change:
+  title: Change a column on many lines
+  summary: Select a block with Ctrl+v, press c and type the replacement; after Esc every line's block is replaced.
+  keywords: [block change, replace column]
+  examples:
+    - keys: "<C-v>2jecfoo<Esc>"
+      note: Replace the first word on 3 lines with foo (block width taken from the first line).
+
+visual.increment:
+  title: Make an increasing sequence
+  summary: Select numbers on several lines and press g Ctrl+a; the first gets +1, the second +2 and so on, turning a column of 0s into 1 2 3.
+  keywords: [number sequence, increment sequence, auto numbering]
+  examples:
+    - keys: "g<C-a>"
+      before: "item 0\nitem 0\nitem 0"
+      after: "item 1\nitem 2\nitem 3"
+      note: Select the three 0s with Ctrl+v, then press g Ctrl+a.
+
+visual.ex-range:
+  title: Run a command on the selected lines
+  summary: Press a colon in Visual mode and the command line starts with :'<,'>, meaning the selected lines. Then type a command such as d, s/a/b/g, sort or normal A;.
+  keywords: [command on selection, selected range]
+  examples:
+    - keys: ":'<,'>d"
+      note: Delete the selected lines.
+    - keys: ":'<,'>sort"
+      note: Sort only the selected lines.
+
+visual.normal-cmd:
+  title: Run the same Normal command on each line
+  summary: ":'<,'>normal followed by keys runs those Normal mode keys on each selected line; :'<,'>normal A; adds a semicolon to every line."
+  keywords: [normal on every line, edit multiple lines, append to each line]
+  variants:
+    all: Run the keys on every line of the file
+  examples:
+    - keys: ":'<,'>normal A;"
+      before: "a = 1\nb = 2"
+      after: "a = 1;\nb = 2;"
+    - keys: ":'<,'>normal I// "
+      note: Prefix each line with //.
+  details: |
+    The text after normal is Normal mode keys, run once per line starting at the line's beginning:
+
+    - `A;` appends a semicolon
+    - `I# ` inserts # at the start
+    - `0x` deletes the first character
+    - `@a` runs macro a (see "Run a macro on many lines")
+  pitfalls:
+    - You cannot type Esc there; text typed after A or I ends automatically when each line is done.

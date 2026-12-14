@@ -1,4 +1,26 @@
 # 删除与剪切。语言无关部分；文字在 locales/<语言>/delete.yaml。
+- id: delete.char
+  categories: [delete]
+  mode: normal
+  level: basic
+  keys: ["x"]
+  variants:
+    - id: count
+      keys: "{n}x"
+      example: "3x"
+  related: [delete.char-before, change.char, copy.swap-chars]
+
+- id: delete.char-before
+  categories: [delete]
+  mode: normal
+  level: common
+  keys: ["X"]
+  variants:
+    - id: count
+      keys: "{n}X"
+      example: "3X"
+  related: [delete.char]
+
 - id: delete.line
   categories: [delete]
   mode: normal
@@ -8,23 +30,113 @@
     - id: count
       keys: "{n}dd"
       example: "3dd"
+    - id: down
+      keys: "d{n}j"
+      example: "d2j"
     - id: to-file-end
       keys: "dG"
       ref: delete.to-file-end
-  related: [copy.line, delete.to-file-end]
+    - id: range
+      keys: ":{a},{b}d"
+      ref: delete.range
+  related: [copy.line, delete.to-file-end, delete.range, register.blackhole]
   grammar: { operator: d, range: line }
+
+- id: delete.word
+  categories: [delete]
+  mode: normal
+  level: basic
+  keys: ["dw", "de"]
+  variants:
+    - id: count
+      keys: "d{n}w"
+      example: "d3w"
+    - id: count-before
+      keys: "{n}dw"
+      example: "3dw"
+    - id: back
+      keys: "db"
+  related: [delete.inner-word, change.word, textobj.word]
+  grammar: { operator: d, range: w }
+
+- id: delete.inner-word
+  categories: [delete, textobj]
+  mode: normal
+  level: common
+  keys: ["diw", "daw"]
+  related: [delete.word, change.inner-word, textobj.word]
+  grammar: { operator: d, range: iw }
+
+- id: delete.to-line-end
+  categories: [delete]
+  mode: normal
+  level: basic
+  keys: ["D", "d$"]
+  related: [delete.to-line-start, change.to-line-end, copy.to-line-end]
+  grammar: { operator: d, range: $ }
+
+- id: delete.to-line-start
+  categories: [delete]
+  mode: normal
+  level: common
+  keys: ["d0", "d^"]
+  related: [delete.to-line-end, insert.delete-to-start]
+  grammar: { operator: d, range: "0" }
 
 - id: delete.to-file-end
   categories: [delete, jump]
   mode: normal
   level: common
   keys: ["dG"]
-  related: [delete.line, delete.all]
+  related: [delete.line, delete.to-file-start, delete.all]
   grammar: { operator: d, range: G }
+
+- id: delete.to-file-start
+  categories: [delete]
+  mode: normal
+  level: common
+  keys: ["dgg"]
+  related: [delete.to-file-end, delete.all]
+  grammar: { operator: d, range: gg }
+
+- id: delete.to-char
+  categories: [delete]
+  mode: normal
+  level: common
+  keys: ["dt{char}", "df{char}"]
+  variants:
+    - id: back-till
+      keys: "dT{char}"
+      example: "dT("
+    - id: back-find
+      keys: "dF{char}"
+      example: "dF("
+  related: [move.till-char, move.find-char, change.to-char]
 
 - id: delete.all
   categories: [delete]
   mode: normal
   level: common
   keys: ["ggdG", ":%d"]
-  related: [delete.to-file-end, copy.all]
+  related: [delete.to-file-end, copy.all, file.revert]
+
+- id: delete.range
+  categories: [delete]
+  mode: cmdline
+  level: common
+  keys: [":{a},{b}d"]
+  related: [delete.line, copy.range, settings.number]
+
+- id: delete.matching-lines
+  categories: [delete, search]
+  mode: cmdline
+  level: advanced
+  keys: [":g/{pattern}/d"]
+  related: [delete.non-matching-lines, search.forward]
+
+- id: delete.non-matching-lines
+  categories: [delete, search]
+  mode: cmdline
+  level: advanced
+  keys: [":v/{pattern}/d", ":g!/{pattern}/d"]
+  related: [delete.matching-lines]

@@ -1,6 +1,108 @@
+# 文件、保存与退出。
+- id: file.save
+  categories: [file]
+  mode: cmdline
+  level: basic
+  keys: [":w"]
+  variants:
+    - id: force
+      keys: ":w!"
+  related: [file.save-quit, file.save-as, file.sudo-save]
+
+- id: file.quit
+  categories: [file]
+  mode: cmdline
+  level: basic
+  keys: [":q"]
+  related: [file.force-quit, file.save-quit, rescue.e37]
+
 - id: file.save-quit
   categories: [file]
   mode: cmdline
   level: basic
   keys: [":wq", ":x", "ZZ"]
-  related: []
+  related: [file.save, file.quit, file.all]
+
+- id: file.force-quit
+  categories: [file, rescue]
+  mode: cmdline
+  level: basic
+  keys: [":q!", "ZQ"]
+  related: [file.quit, file.revert, rescue.e37]
+
+- id: file.all
+  categories: [file, window]
+  mode: cmdline
+  level: common
+  keys: [":wa", ":qa", ":wqa", ":qa!"]
+  related: [file.save-quit, file.force-quit]
+
+- id: file.save-as
+  categories: [file]
+  mode: cmdline
+  level: common
+  keys: [":w {file}", ":saveas {file}"]
+  related: [file.save, file.write-range]
+
+- id: file.write-range
+  categories: [file]
+  mode: cmdline
+  level: advanced
+  keys: [":{a},{b}w {file}"]
+  variants:
+    - id: append
+      keys: ":{a},{b}w >> {file}"
+      example: ":10,20w >> notes.txt"
+  related: [file.save-as, copy.range]
+
+- id: file.open
+  categories: [file]
+  mode: cmdline
+  level: common
+  keys: [":e {file}"]
+  related: [file.revert, file.explorer, window.buffer-list]
+
+- id: file.revert
+  categories: [file, undo]
+  mode: cmdline
+  level: common
+  keys: [":e!"]
+  related: [file.force-quit, undo.undo]
+
+- id: file.sudo-save
+  categories: [file, rescue]
+  mode: cmdline
+  level: common
+  keys: [":w !sudo tee %"]
+  variants:
+    - id: quiet
+      keys: ":w !sudo tee % > /dev/null"
+  related: [rescue.e212, rescue.e45]
+
+- id: file.read
+  categories: [file]
+  mode: cmdline
+  level: advanced
+  keys: [":r {file}", ":r !{cmd}"]
+  related: [file.shell, file.open]
+
+- id: file.shell
+  categories: [file]
+  mode: cmdline
+  level: common
+  keys: [":!{cmd}", ":sh"]
+  related: [file.read, rescue.suspended]
+
+- id: file.info
+  categories: [file]
+  mode: normal
+  level: common
+  keys: ["<C-g>"]
+  related: [settings.number, jump.line]
+
+- id: file.explorer
+  categories: [file]
+  mode: cmdline
+  level: advanced
+  keys: [":Ex", ":e ."]
+  related: [file.open, window.vsplit]

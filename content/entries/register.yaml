@@ -1,0 +1,69 @@
+# 寄存器与剪贴板。
+- id: register.yank-to
+  categories: [register, copy]
+  mode: normal
+  level: common
+  keys: ['"{reg}y{motion}', '"{reg}d{motion}']
+  related: [register.paste-from, register.append, register.list]
+
+- id: register.paste-from
+  categories: [register, copy]
+  mode: normal
+  level: common
+  keys: ['"{reg}p', '"{reg}P']
+  related: [register.yank-to, register.yank-zero, insert.paste-register]
+
+- id: register.append
+  categories: [register]
+  mode: normal
+  level: advanced
+  keys: ['"Ayy', '"Ay{motion}']
+  related: [register.yank-to, macro.append]
+
+- id: register.yank-zero
+  categories: [register, copy]
+  mode: normal
+  level: common
+  keys: ['"0p', '"0P']
+  related: [register.blackhole, copy.paste-after, register.list]
+
+- id: register.blackhole
+  categories: [register, delete]
+  mode: normal
+  level: common
+  keys: ['"_d{motion}', '"_x']
+  variants:
+    - id: replace-selection
+      keys: '"_dP'
+  related: [register.yank-zero, delete.line]
+
+- id: register.clipboard
+  categories: [register, copy]
+  mode: normal
+  level: common
+  keys: ['"+y{motion}', '"+p', '"*p']
+  variants:
+    - id: all
+      keys: ":%y+"
+  related: [register.ssh-copy, copy.all, settings.paste]
+
+- id: register.ssh-copy
+  categories: [register, copy, rescue]
+  mode: cmdline
+  level: common
+  keys: [":set mouse="]
+  related: [register.clipboard, settings.mouse, settings.number, settings.paste]
+
+- id: register.list
+  categories: [register]
+  mode: cmdline
+  level: common
+  keys: [":reg", ":reg {text}", ":di"]
+  related: [register.paste-from, register.readonly, macro.view]
+
+- id: register.readonly
+  categories: [register]
+  mode: normal
+  level: advanced
+  keys: ['"%p', '".p', '":p', '"/p']
+  related: [register.list, insert.paste-register]

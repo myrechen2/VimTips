@@ -1,6 +1,106 @@
+# 可视模式与多行编辑。进入三种可视模式的条目在 modes.yaml，同时属于 visual 分类。
+- id: visual.select-all
+  categories: [visual]
+  mode: normal
+  level: common
+  keys: ["ggVG"]
+  related: [copy.all, delete.all, modes.visual-line]
+
+- id: visual.swap-end
+  categories: [visual]
+  mode: visual
+  level: common
+  keys: ["o"]
+  related: [modes.visual, visual.reselect]
+
+- id: visual.reselect
+  categories: [visual]
+  mode: normal
+  level: common
+  keys: ["gv"]
+  related: [visual.swap-end, visual.indent]
+
+- id: visual.operate
+  categories: [visual, delete, copy]
+  mode: visual
+  level: basic
+  keys: ["d", "y", "c"]
+  related: [modes.visual, modes.visual-line, copy.paste-after]
+
+- id: visual.indent
+  categories: [visual, change]
+  mode: visual
+  level: common
+  keys: [">", "<"]
+  variants:
+    - id: count
+      keys: "{n}>"
+      example: "3>"
+  related: [change.indent, visual.reselect, undo.repeat]
+
+- id: visual.case
+  categories: [visual, change]
+  mode: visual
+  level: common
+  keys: ["U", "u", "~"]
+  related: [change.case-motion, change.toggle-case]
+
+- id: visual.join
+  categories: [visual, change]
+  mode: visual
+  level: common
+  keys: ["J"]
+  related: [change.join]
+
 - id: visual.block-insert
   categories: [visual]
   mode: visual-block
   level: common
   keys: ["<C-v>{motion}I{text}<Esc>"]
-  related: [modes.visual-block]
+  related: [modes.visual-block, visual.block-append, visual.normal-cmd]
+
+- id: visual.block-append
+  categories: [visual]
+  mode: visual-block
+  level: common
+  keys: ["<C-v>{motion}$A{text}<Esc>", "<C-v>{motion}A{text}<Esc>"]
+  related: [visual.block-insert, visual.normal-cmd, insert.line-end]
+
+- id: visual.block-delete
+  categories: [visual, delete]
+  mode: visual-block
+  level: common
+  keys: ["<C-v>{motion}d"]
+  related: [visual.block-insert, visual.block-change]
+
+- id: visual.block-change
+  categories: [visual, change]
+  mode: visual-block
+  level: advanced
+  keys: ["<C-v>{motion}c{text}<Esc>"]
+  related: [visual.block-delete, visual.block-insert]
+
+- id: visual.increment
+  categories: [visual, change]
+  mode: visual
+  level: advanced
+  keys: ["g<C-a>"]
+  related: [change.increment, visual.block-insert]
+
+- id: visual.ex-range
+  categories: [visual]
+  mode: visual
+  level: common
+  keys: [":'<,'>{cmd}"]
+  related: [visual.normal-cmd, search.replace-range, change.sort]
+
+- id: visual.normal-cmd
+  categories: [visual, macro]
+  mode: cmdline
+  level: advanced
+  keys: [":'<,'>normal {cmd}", ":'<,'>norm {cmd}"]
+  variants:
+    - id: all
+      keys: ":%normal {cmd}"
+      example: ":%normal A;"
+  related: [visual.block-append, macro.range, visual.ex-range]

@@ -1,0 +1,138 @@
+rescue.frozen:
+  title: 终端卡住不动（误按了 Ctrl+S）
+  summary: 按什么都没反应、屏幕不刷新，多半是按了 Ctrl+S 让终端暂停了输出。按 Ctrl+Q 恢复，期间按过的键会一下子生效。
+  keywords: [终端卡住, 卡死, 没反应, 屏幕冻结, 按键无效, ctrl+s, 不动了]
+  details: |
+    Ctrl+S / Ctrl+Q 是终端的「流量控制」：Ctrl+S 暂停输出，Ctrl+Q 继续。Vim 并没有死机，你卡住期间按的键都排着队，按 Ctrl+Q 后会一起执行，所以恢复后最好先看一眼是否多出了意外的修改，不对就按 u 撤销。
+
+    想彻底禁用：在 shell 配置文件（~/.bashrc）里加 `stty -ixon`。
+  pitfalls:
+    - 很多人习惯 Ctrl+S 保存，在 Vim 里保存请用 :w。
+
+rescue.suspended:
+  title: 误按 Ctrl+Z，Vim 不见了
+  summary: Ctrl+Z 把 Vim 挂到后台，回到了 shell，文件并没有关闭。在 shell 里输入 fg 回车就能回到 Vim。
+  keywords: [vim 不见了, 突然退出, 回到了终端, ctrl+z, 挂起, 后台, stopped]
+  details: |
+    shell 会显示类似 `[1]+  Stopped  vim file.txt`。
+
+    - `fg`：回到最近挂起的程序。
+    - `jobs`：查看有哪些挂起的程序，`fg %2` 回到第 2 个。
+
+    如果忘了这回事又打开同一个文件，会看到 E325 交换文件提示。
+
+rescue.cmd-window:
+  title: 误打开命令历史窗口（q:）
+  summary: 想输入 :q 却按成了 q:，底部会出现一个列着历史命令的小窗口。输入 :q 回车或按 Ctrl+c 关掉它。
+  keywords: [奇怪的窗口, 命令历史窗口, 底部多了个窗口, q 冒号, 历史命令列表]
+  details: |
+    这个窗口其实有用：可以像编辑普通文本一样修改历史命令，在某一行上按回车就执行它。q/ 打开的是搜索历史。
+
+rescue.ex-mode:
+  title: 误入 Ex 模式（底部一直是冒号）
+  summary: 底部出现「Entering Ex mode」、每执行一条命令后仍停在冒号提示符，说明进了 Ex 模式。输入 vi 回车回到正常界面。
+  keywords: [ex 模式, entering ex mode, 一直是冒号, 回不去了, 界面消失]
+  details: |
+    在 Ex 模式里每条命令都不用再输冒号，屏幕也不刷新。
+
+    - 输入 `vi` 或 `visual` 回车，回到普通模式。
+    - 用 Vim 默认配置时 Q 被改成了格式化文本，按 gQ 才会进入 Ex 模式；精简版 vi 里 Q 仍会进入 Ex 模式。
+
+rescue.recording:
+  title: 底部显示 recording（正在录宏）
+  summary: 底部出现 recording @a 之类的字样，说明误按了 q 加某个键开始录宏。再按一次 q 停止即可，不会影响文件。
+  keywords: [recording, 底部显示 recording, 录制中, 停止录制, 误按 q]
+  pitfalls:
+    - 录下的内容存在那个寄存器里，不执行（@）就不会有任何作用。
+
+rescue.swap-file:
+  title: 打开文件时出现 E325 ATTENTION（交换文件）
+  summary: Vim 发现这个文件有交换文件（.swp），说明有另一个 Vim 正在编辑它，或者上次 Vim 异常退出。看清提示后按对应字母选择。
+  keywords: [e325, attention, swap file, swp 文件, 交换文件, found a swap file, 恢复文件]
+  variants:
+    recover: 从交换文件恢复上次未保存的内容
+  details: |
+    提示底部的选项：
+
+    | 按键 | 含义 | 什么时候选 |
+    |---|---|---|
+    | `O` | 只读打开 | 只是看看，或别人正在编辑 |
+    | `E` | 照常编辑 | 确认没有别的 Vim 在编辑这个文件 |
+    | `R` | 恢复 | 上次 Vim 崩溃或断网，想找回未保存的修改 |
+    | `D` | 删除交换文件 | 确认交换文件没用了（只在拥有它的进程已不存在时出现） |
+    | `Q` | 退出 | 先去处理另一个 Vim |
+    | `A` | 中止 | 同 Q |
+
+    恢复（R）之后先检查内容，没问题就 `:w` 保存，然后退出 Vim，手动删掉 `.文件名.swp`，否则下次打开还会提示。
+  pitfalls:
+    - 提示里如果写着 process ID ... (STILL RUNNING)，说明真的还有一个 Vim 开着这个文件，可能是你在另一个终端或被 Ctrl+Z 挂起的那个，先去关掉它。
+
+rescue.e37:
+  title: E37 有未保存的修改，退不出去
+  summary: 用 :q 退出时提示 E37 No write since last change，说明有修改还没保存。要保存就 :wq，不要修改就 :q!。
+  keywords: [e37, no write since last change, 退不出去, 无法退出, 未保存]
+  details: |
+    - `:wq` 保存并退出
+    - `:q!` 放弃修改退出
+    - 打开了多个文件时用 `:wqa` 或 `:qa!`
+  origin:
+    - key: "!"
+      kind: mnemonic
+      note: 命令后面的感叹号表示「我确定，强制执行」，提示里写的 add ! to override 就是这个意思。
+
+rescue.e45:
+  title: E45 文件是只读的
+  summary: 保存时提示 E45 'readonly' option is set，说明文件以只读方式打开。如果你有写权限，用 :w! 强制保存；没有权限见「E212」。
+  keywords: [e45, readonly, 只读文件, 无法保存, 只读选项]
+  details: |
+    文件被标为只读的常见原因：用 `view` 或 `vim -R` 打开、在交换文件提示里选了 O、或你对这个文件没有写权限。
+
+rescue.e212:
+  title: E212 无法写入文件（没有权限）
+  summary: 保存时提示 E212 Can't open file for writing，通常是没有权限，比如编辑 /etc 下的文件忘了 sudo。用 :w !sudo tee % 保存。
+  keywords: [e212, can't open file for writing, 没有权限, 权限不足, 无法写入, permission denied]
+  details: |
+    其他可能的原因：所在目录不存在（新建的路径写错了）、磁盘满了、文件被别的程序锁住。
+
+rescue.backspace:
+  title: 退格键删不掉内容
+  summary: 插入模式里退格键删不掉换行、删不掉进入插入模式之前的内容，用 :set backspace=indent,eol,start 解决。
+  keywords: [退格键无效, 删不掉, backspace 不能用, 退格删不了]
+  details: |
+    这是 Vi 兼容的老行为。Vim 默认配置会打开它，但精简版 vi 或没加载默认配置时会遇到。要永久生效，写进 ~/.vimrc：
+
+    ```vim
+    set backspace=indent,eol,start
+    ```
+
+rescue.nocompatible:
+  title: 方向键打出 A B C D、界面很老旧
+  summary: 插入模式按方向键却插入了 A B C D，撤销只能撤一步，看不到模式提示，说明 Vim 运行在 Vi 兼容模式。用 :set nocp 关掉兼容模式。
+  keywords: [方向键乱码, 方向键打出字母, 方向键 abcd, vi 兼容模式, vim.tiny, 撤销只能一次]
+  details: |
+    Ubuntu、Debian 等系统里的 `vi` 常常是精简版 vim.tiny，默认开启 Vi 兼容模式。
+
+    - 临时：`:set nocp`
+    - 永久：创建 `~/.vimrc`（哪怕是空文件，Vim 也会自动关闭兼容模式）
+    - 根本：安装完整版 `sudo apt install vim`，用 `vim` 命令打开
+
+rescue.man-page:
+  title: 误按 K 跳出说明页
+  summary: 普通模式按大写 K 会查光标下单词的 man 手册，屏幕被说明页占满。按 q 退出说明页，再按回车回到 Vim。
+  keywords: [误按 k, man 页面, 突然出现说明, 屏幕变成文档]
+  pitfalls:
+    - 如果很多命令都表现奇怪（j 合并行、k 跳说明页），检查一下大写锁定（Caps Lock）是不是开着。
+
+rescue.help:
+  title: 查看 Vim 自带的帮助
+  summary: ":h 加命令或主题查看官方帮助，如 :h dd、:h :s、:h i_CTRL-W。用 :q 关闭帮助窗口。"
+  keywords: [帮助, 文档, 查手册, 官方帮助]
+  examples:
+    - keys: ":h dd"
+      note: 普通模式命令 dd 的说明。
+    - keys: ":h i_CTRL-W"
+      note: 插入模式 Ctrl+w 的说明（i_ 表示插入模式）。
+  details: |
+    - 帮助里按 Ctrl+] 跳到光标下的链接，Ctrl+o 跳回。
+    - 前缀表示模式：`i_` 插入模式，`v_` 可视模式，`:` 命令行命令。
+    - 输入 `:h` 加部分关键字后按 Ctrl+d，列出所有匹配的主题。

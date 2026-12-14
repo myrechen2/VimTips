@@ -1,0 +1,123 @@
+window.split:
+  title: Split horizontally
+  summary: :sp or Ctrl+w then s splits the window into top and bottom showing the same file; :sp filename opens another file in the new window.
+  keywords: [split, horizontal split, split window, two views]
+  examples:
+    - keys: ":sp config.yaml"
+      note: Split and open config.yaml in the new window.
+  origin:
+    - key: "<C-w>"
+      kind: mnemonic
+      word: window
+      note: Ctrl+w commands deal with windows; the s is for split.
+  pitfalls:
+    - Both windows show the same buffer; edits in one appear in the other.
+
+window.vsplit:
+  title: Split vertically
+  summary: :vs or Ctrl+w then v splits the window into left and right; :vs filename opens another file beside it.
+  keywords: [split, vertical split, side by side, compare files]
+  examples:
+    - keys: ":vs other.py"
+      note: Split side by side and open other.py.
+  origin:
+    - key: vs
+      kind: etymology
+      word: vertical split
+      note: :vs is short for :vsplit.
+
+window.new:
+  title: Split with a new empty file
+  summary: :new opens an empty window above, :vnew an empty window beside; good for scratch notes.
+  keywords: [new window, empty window, scratch]
+
+window.move:
+  title: Move between split windows
+  summary: Press Ctrl+w, then h j k l to go to the window on the left, below, above or right; Ctrl+w then w cycles through them.
+  keywords: [switch window, move between windows, change split]
+  pitfalls:
+    - Release Ctrl+w before pressing the direction letter; no need to hold them together.
+
+window.close:
+  title: Close the current window
+  summary: Ctrl+w then q closes the current window (quitting Vim if it is the last); Ctrl+w c or :close also closes it but never the last one.
+  keywords: [close window, close split]
+
+window.only:
+  title: Keep only the current window
+  summary: Ctrl+w then o, or :only, closes every other window.
+  keywords: [close other windows, unsplit, only window]
+
+window.resize:
+  title: Resize split windows
+  summary: Ctrl+w then = makes all windows equal; Ctrl+w + and Ctrl+w - change the height, Ctrl+w > and Ctrl+w < the width. A count resizes by that much.
+  keywords: [resize window, bigger window, smaller window, equal windows]
+  variants:
+    taller: Make the window {n} lines taller
+    wider: Make the window {n} columns wider
+    height: Set the window height to {n} lines
+    width: Set the window width to {n} columns
+
+window.maximize:
+  title: Maximize the current window
+  summary: Ctrl+w then _ maximizes the height and Ctrl+w then | the width. Ctrl+w = evens them out again.
+  keywords: [maximize window, zoom window]
+
+window.tab-new:
+  title: New tab page
+  summary: :tabnew opens an empty tab page; :tabe filename opens a file in a new tab. Each tab can have its own split layout.
+  keywords: [tab, new tab, open in tab, tab page]
+  examples:
+    - keys: ":tabe app.log"
+      note: Open app.log in a new tab.
+
+window.tab-switch:
+  title: Switch tab pages
+  summary: gt goes to the next tab and gT to the previous one; a count before gt jumps to that tab, as in 2gt.
+  keywords: [next tab, previous tab, switch tab, go to tab]
+  variants:
+    nth: Go to tab page {n}
+  origin:
+    - key: gt
+      kind: mnemonic
+      word: go tab
+      note: Think "go to tab".
+
+window.tab-close:
+  title: Close tab pages
+  summary: :tabc closes the current tab; :tabo closes all the others.
+  keywords: [close tab, close other tabs]
+
+window.buffer-list:
+  title: List open files (buffers)
+  summary: :ls lists every file you have opened, each with a number; % marks the current window's file and + marks unsaved changes.
+  keywords: [buffers, buffer list, open files, list files]
+  details: |
+    A buffer is a file loaded into memory. Files opened with `:e` stay in the buffer list even when no window shows them, so you can switch back any time.
+
+window.buffer-switch:
+  title: Switch to another open file
+  summary: :bn goes to the next buffer and :bp to the previous; :b with a number (:b2) or part of the name switches directly.
+  keywords: [switch buffer, next file, previous file, change file]
+  examples:
+    - keys: ":b2"
+      note: Go to buffer number 2.
+    - keys: ":b conf"
+      note: Go to the file whose name contains conf; Tab completes.
+
+window.buffer-delete:
+  title: Close an open file (delete a buffer)
+  summary: :bd removes the current file from the buffer list; :bd 3 removes buffer 3. The file on disk is not deleted.
+  keywords: [close buffer, delete buffer, close file]
+  variants:
+    nth: Close buffer number {n}
+
+window.open-multiple:
+  title: Open several files split from the start
+  summary: In a shell, vim -o file1 file2 opens them stacked, vim -O side by side and vim -p one tab each.
+  keywords: [open multiple files, start split, command line arguments]
+  examples:
+    - keys: "vim -O a.conf b.conf"
+      note: Open two files side by side to compare them.
+  pitfalls:
+    - This is typed in the shell, not inside Vim.

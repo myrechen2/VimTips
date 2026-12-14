@@ -1,0 +1,92 @@
+# 跳转与标记。
+- id: jump.file-start
+  categories: [jump]
+  mode: normal
+  level: basic
+  keys: ["gg"]
+  related: [jump.file-end, jump.line, delete.to-file-start]
+
+- id: jump.file-end
+  categories: [jump]
+  mode: normal
+  level: basic
+  keys: ["G"]
+  related: [jump.file-start, jump.line, delete.to-file-end]
+
+- id: jump.line
+  categories: [jump]
+  mode: normal
+  level: basic
+  keys: ["{n}G", ":{n}", "{n}gg"]
+  related: [jump.file-end, jump.file-start, settings.number]
+
+- id: jump.percent-of-file
+  categories: [jump]
+  mode: normal
+  level: advanced
+  keys: ["{n}%"]
+  related: [jump.line]
+
+- id: jump.match-pair
+  categories: [jump]
+  mode: normal
+  level: common
+  keys: ["%"]
+  related: [textobj.parens, textobj.braces]
+
+- id: jump.back-forward
+  categories: [jump]
+  mode: normal
+  level: common
+  keys: ["<C-o>", "<C-i>"]
+  variants:
+    - id: count
+      keys: "{n}<C-o>"
+      example: "3<C-o>"
+  related: [jump.last-position, jump.last-change]
+
+- id: jump.last-position
+  categories: [jump]
+  mode: normal
+  level: common
+  keys: ["''", "``"]
+  related: [jump.back-forward, jump.to-mark]
+
+- id: jump.last-change
+  categories: [jump, undo]
+  mode: normal
+  level: common
+  keys: ["g;", "g,", "`."]
+  related: [insert.last-position, jump.back-forward]
+
+- id: jump.set-mark
+  categories: [jump]
+  mode: normal
+  level: common
+  keys: ["m{mark}"]
+  related: [jump.to-mark, jump.marks-list]
+
+- id: jump.to-mark
+  categories: [jump]
+  mode: normal
+  level: common
+  keys: ["'{mark}", "`{mark}"]
+  variants:
+    - id: delete-to
+      keys: "d'{mark}"
+      example: "d'a"
+  related: [jump.set-mark, jump.marks-list]
+
+- id: jump.marks-list
+  categories: [jump]
+  mode: cmdline
+  level: advanced
+  keys: [":marks"]
+  related: [jump.set-mark, jump.to-mark]
+
+- id: jump.definition
+  categories: [jump, search]
+  mode: normal
+  level: common
+  keys: ["gd", "gD"]
+  related: [search.word-under-cursor, jump.back-forward]

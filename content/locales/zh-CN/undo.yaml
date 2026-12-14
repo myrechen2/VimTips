@@ -1,0 +1,60 @@
+undo.undo:
+  title: 撤销
+  summary: 在普通模式按 u 撤销上一次修改，可以一直按下去往回退。
+  keywords: [撤销, 撤回, 回退, 取消上一步, ctrl+z]
+  variants:
+    count: 撤销 {n} 次
+  origin:
+    - key: u
+      kind: etymology
+      word: undo
+      note: u 取自 undo（撤销）。
+  pitfalls:
+    - 在插入模式里按 u 只会输入字母 u，先按 Esc。
+    - 不要按 Ctrl+z，那是把 Vim 挂到后台，见「误按 Ctrl+Z」。
+    - 从进入插入模式到按 Esc 之间输入的所有内容算一次修改，一次 u 会全部撤掉。
+
+undo.redo:
+  title: 重做（恢复撤销）
+  summary: 按 Ctrl+r 把刚才撤销的修改恢复回来。
+  keywords: [重做, 恢复撤销, 反撤销, 撤销多了, ctrl+y]
+  variants:
+    count: 重做 {n} 次
+  origin:
+    - key: "<C-r>"
+      kind: etymology
+      word: redo
+      note: r 取自 redo（重做）。
+
+undo.line:
+  title: 撤销对当前行的所有修改
+  summary: 大写 U 一次撤销最近在同一行上做的所有修改。再按一次 U 又恢复。
+  keywords: [撤销整行修改, 恢复本行]
+  pitfalls:
+    - U 本身也算一次修改，可以用 u 撤销；一般用 u 就够了。
+
+undo.repeat:
+  title: 重复上一次修改
+  summary: 按点号 . 重复上一次修改，比如刚用 dd 删了一行，再按 . 又删一行；刚用 A 在行尾加了分号，移到别的行按 . 也加上。
+  keywords: [重复上一次操作, 再来一次, 重复命令, 重复修改]
+  variants:
+    count: 重复上一次修改，次数换成 {n}
+  examples:
+    - keys: "."
+      note: 先 cw 把一个词改成 total，再按 n 找到下一个、按 . 同样改掉。
+  origin:
+    - key: "."
+      kind: mnemonic
+      note: 点号小而顺手，记作「照上次那样再点一下」。
+  pitfalls:
+    - . 只重复修改类操作，不重复移动和搜索。
+
+undo.time:
+  title: 按时间撤销或恢复
+  summary: :earlier 10m 把文件退回到 10 分钟前的状态，:later 10m 往回走；单位可以是 s m h，或者 f 表示按保存次数。
+  keywords: [回到几分钟前, 按时间撤销, 退回到保存前]
+  examples:
+    - keys: ":earlier 10m"
+      note: 回到 10 分钟前。
+    - keys: ":earlier 1f"
+      note: 回到上一次保存时的状态。

@@ -1,0 +1,153 @@
+search.forward:
+  title: 向下搜索
+  summary: 按斜杠 / 输入要找的内容再回车，光标跳到下一个匹配处。之后按 n 找下一个，N 找上一个。
+  keywords: [搜索, 查找, 向下查找, 找文字, 查找字符串, 搜索关键字]
+  examples:
+    - keys: "/error"
+      note: 找下一个 error。
+  details: |
+    搜索内容是正则表达式，常用写法：
+
+    | 写法 | 含义 |
+    |---|---|
+    | `^` | 行首 |
+    | `$` | 行尾 |
+    | `.` | 任意一个字符 |
+    | `.*` | 任意长度的任意字符 |
+    | `\s` | 空格或 Tab |
+    | `\d` | 数字 |
+    | `\<` `\>` | 单词开头、结尾 |
+    | `\c` | 本次搜索忽略大小写 |
+
+    要搜索 . * [ ~ / 这些符号本身，在前面加反斜杠，如 `/1\.0`。
+  pitfalls:
+    - 搜到文件末尾会自动从头继续，底部提示 search hit BOTTOM, continuing at TOP。
+
+search.backward:
+  title: 向上搜索
+  summary: 按问号 ? 输入内容再回车，向上找。之后 n 继续向上，N 改为向下。
+  keywords: [向上查找, 反向搜索, 往回找]
+  examples:
+    - keys: "?TODO"
+      note: 向上找 TODO。
+
+search.next:
+  title: 下一个、上一个匹配
+  summary: 搜索后按 n 跳到下一个匹配，大写 N 跳到上一个（方向相对上一次搜索）。
+  keywords: [下一个, 上一个, 继续查找, 查找下一个, 下一处]
+  origin:
+    - key: n
+      kind: etymology
+      word: next
+      note: n 取自 next（下一个），大写 N 反方向。
+
+search.word-under-cursor:
+  title: 搜索光标下的单词
+  summary: "按星号 * 向下搜索光标所在的整个单词，按井号 # 向上搜索，不用手动输入。"
+  keywords: [搜索当前单词, 查找光标处的词, 高亮同名变量, 找相同的词]
+  variants:
+    partial: 向下搜索光标下的单词，也匹配包含它的更长的词
+  origin:
+    - key: "*"
+      kind: mnemonic
+      note: 星号像在单词上打一个记号，标出所有同样的词。
+    - key: "#"
+      kind: mnemonic
+      note: "在美式键盘上 # 和 * 是 Shift+3 与 Shift+8，作为一对记：一个向上、一个向下。"
+
+search.no-highlight:
+  title: 取消搜索高亮
+  summary: :noh 清除当前的搜索高亮，下次搜索时高亮会重新出现。
+  keywords: [取消高亮, 清除高亮, 去掉黄色背景, 关闭搜索高亮]
+  pitfalls:
+    - 想以后都不高亮，用 :set nohls。
+
+search.ignore-case:
+  title: 搜索时忽略大小写
+  summary: 在搜索内容里加 \c，本次搜索不区分大小写，如 /\cerror 能找到 Error 和 ERROR。
+  keywords: [忽略大小写搜索, 不区分大小写, 大小写不敏感]
+  examples:
+    - keys: '/\cerror'
+      note: 找 error、Error、ERROR。
+
+search.whole-word:
+  title: 全词匹配搜索
+  summary: 用 \< 和 \> 把单词包起来，只匹配完整的单词，如 /\<id\> 不会匹配 width 里的 id。
+  keywords: [全词匹配, 精确匹配单词, 完整单词搜索]
+  examples:
+    - keys: '/\<id\>'
+      note: 只找单独的 id。
+
+search.replace-line:
+  title: 替换当前行里的内容
+  summary: ":s/旧/新/ 只替换当前行的第一个匹配；末尾加 g 替换当前行的所有匹配。"
+  keywords: [替换当前行, 本行替换, 行内替换]
+  examples:
+    - keys: ":s/foo/bar/"
+      before: "▌foo foo"
+      after: "▌bar foo"
+    - keys: ":s/foo/bar/g"
+      before: "▌foo foo"
+      after: "▌bar bar"
+  origin:
+    - key: s
+      kind: etymology
+      word: substitute
+      note: :s 是 :substitute（替换）的缩写。
+    - key: g
+      kind: etymology
+      word: global
+      note: 末尾的 g 表示一行里所有匹配都替换。
+
+search.replace-all:
+  title: 全文替换
+  summary: ":%s/旧/新/g 把全文所有匹配都替换掉。% 表示所有行，g 表示每行的所有匹配。末尾加 c 会逐个确认。"
+  keywords: [全文替换, 全部替换, 批量替换, 查找替换, 替换所有]
+  variants:
+    confirm: 全文替换，每处都先询问（y 替换，n 跳过，a 全部替换，q 退出）
+    ignore-case: 全文替换，匹配时忽略大小写
+  examples:
+    - keys: ":%s/foo/bar/g"
+      note: 把全文所有 foo 换成 bar。
+    - keys: ":%s/foo/bar/gc"
+      note: 每一处都问一下再换。
+  details: |
+    写法：`:[范围]s/查找/替换为/[标志]`
+
+    - 范围：`%` 全文，`10,20` 第 10 到 20 行，不写就是当前行。
+    - 标志：`g` 每行所有匹配，`c` 逐个确认，`i` 忽略大小写，`e` 没找到也不报错，`n` 只计数不替换。
+    - 内容里有斜杠时，可以换一个分隔符：`:%s#/usr/local#/opt#g`。
+    - 替换部分里 `&` 代表匹配到的原文，`\r` 代表换行。
+  pitfalls:
+    - 查找部分是正则表达式，. * [ 等符号要加反斜杠，如 :%s/1\.0/2.0/g。
+    - 替换错了按 u 一次就能全部撤销。
+
+search.replace-range:
+  title: 在指定行或选中的行里替换
+  summary: ":10,20s/旧/新/g 只在第 10 到 20 行替换；可视模式选中后按冒号会自动填好 :'<,'>，接着输入 s/旧/新/g 就只替换选中的行。"
+  keywords: [部分替换, 范围替换, 选中区域替换, 指定行替换]
+  examples:
+    - keys: ":10,20s/foo/bar/g"
+      note: 只替换第 10 到 20 行。
+    - keys: ":'<,'>s/foo/bar/g"
+      note: 只替换可视模式选中的行。
+
+search.repeat-substitute:
+  title: 重复上一次替换
+  summary: "& 在当前行重复上一次 :s 替换（不带标志）；g& 在全文按原来的标志重复。"
+  keywords: [重复替换, 再替换一次]
+
+search.trailing-space:
+  title: 删除行尾多余的空格
+  summary: ":%s/\\s\\+$//e 删除全文每行末尾的空格和 Tab。"
+  keywords: [删除行尾空格, 去掉尾部空白, 清理空格]
+  details: |
+    拆开看：`\s\+` 一个或多个空白，`$` 行尾，替换为空，`e` 表示没有找到时不报错。
+
+search.count-matches:
+  title: 统计匹配次数
+  summary: ":%s/内容//gn 只统计全文有多少处匹配，不做替换。"
+  keywords: [统计次数, 出现了几次, 计数, 有多少个]
+  examples:
+    - keys: ":%s/error//gn"
+      note: 底部显示类似 12 matches on 9 lines。

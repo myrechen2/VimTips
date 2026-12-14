@@ -1,0 +1,175 @@
+move.hjkl:
+  title: Move left, down, up, right
+  summary: h left, j down, k up, l right. A count moves further, so 5j goes down 5 lines. Arrow keys work too.
+  keywords: [move cursor, arrow keys, down, up, left, right]
+  variants:
+    down-n: Move down {n} lines
+    up-n: Move up {n} lines
+    right-n: Move right {n} characters
+  origin:
+    - key: hjkl
+      kind: etymology
+      note: The ADM-3A terminal Vi was written on had no separate arrow keys; the arrows were printed on H J K L.
+    - key: j
+      kind: mnemonic
+      note: The tail of j hooks downward, so j goes down.
+
+move.word:
+  title: Next word
+  summary: w jumps to the start of the next word; capital W splits only on spaces, so foo.bar counts as one.
+  keywords: [next word, word forward, move by word]
+  variants:
+    count: Jump forward {n} words
+  details: |
+    Lowercase vs uppercase:
+
+    - word (w b e): letters, digits and underscore form a word; punctuation is its own word. `foo.bar` is 3 words.
+    - WORD (W B E): anything that is not whitespace. `foo.bar` is 1 WORD.
+
+    Use the uppercase versions on paths, URLs and dotted names.
+  origin:
+    - key: w
+      kind: etymology
+      word: word
+      note: w is for word.
+
+move.word-back:
+  title: Previous word
+  summary: b jumps back to the start of the current or previous word; capital B splits only on spaces.
+  keywords: [previous word, word backward, back a word]
+  variants:
+    count: Jump back {n} words
+  origin:
+    - key: b
+      kind: etymology
+      word: back
+      note: b is for back.
+
+move.word-end:
+  title: End of word
+  summary: e jumps to the last character of the current or next word; ge goes to the end of the previous word. Capital E splits only on spaces.
+  keywords: [end of word, word end]
+  variants:
+    count: Jump to the end of the {n}th word
+  origin:
+    - key: e
+      kind: etymology
+      word: end
+      note: e is for end.
+
+move.line-start:
+  title: Start of line
+  summary: 0 goes to the first column; ^ goes to the first non-blank character, skipping indentation.
+  keywords: [start of line, beginning of line, line start, home]
+  pitfalls:
+    - 0 cannot take a count; 10 is read as the number ten.
+
+move.line-end:
+  title: End of line
+  summary: $ goes to the last character of the line.
+  keywords: [end of line, line end]
+  variants:
+    count: Go to the end of the {n}th line counting from this one (2$ is the end of the next line)
+  origin:
+    - key: $
+      kind: mnemonic
+      note: In regular expressions $ means end of line, and Vim borrows that.
+
+move.find-char:
+  title: Jump to a character on the line
+  summary: f followed by a character jumps right onto it; capital F searches left. Only the current line is searched.
+  keywords: [find character, jump to character, find in line]
+  variants:
+    count: Jump onto the {n}th {char} to the right
+  examples:
+    - keys: "f("
+      before: "▌print(name, age)"
+      after: "print▌(name, age)"
+  origin:
+    - key: f
+      kind: etymology
+      word: find
+      note: f is for find.
+
+move.till-char:
+  title: Jump to just before a character
+  summary: t followed by a character jumps right to the position just before it; capital T searches left. Best with d and c, as in dt) to delete up to the parenthesis.
+  keywords: [till character, up to character, before character]
+  examples:
+    - keys: "t)"
+      before: "▌print(name, age)"
+      after: "print(name, ag▌e)"
+  origin:
+    - key: t
+      kind: etymology
+      word: till
+      note: t is for till; it stops before the target.
+
+move.repeat-find:
+  title: Repeat the last character search
+  summary: After f, t, F or T, a semicolon finds the next match in the same direction and a comma goes the other way.
+  keywords: [repeat find, next character, semicolon comma]
+  pitfalls:
+    - ; and , only repeat f t F T; for / searches use n.
+
+move.screen:
+  title: Top, middle or bottom of the screen
+  summary: H jumps to the top line on screen, M to the middle, L to the bottom. The view does not scroll.
+  keywords: [top of screen, middle of screen, bottom of screen, high middle low]
+  origin:
+    - key: H
+      kind: etymology
+      word: Home
+      note: Vim's help describes H as the top (Home) of the window; many also remember it as High.
+    - key: M
+      kind: etymology
+      word: Middle
+      note: M is for middle.
+    - key: L
+      kind: mnemonic
+      word: Low / Last
+      note: Remember it as Low or Last line.
+
+move.page:
+  title: Page down and page up
+  summary: Ctrl+f scrolls one screen down, Ctrl+b one screen up. PageDown and PageUp usually work too.
+  keywords: [page down, page up, scroll page, next page]
+  origin:
+    - key: "<C-f>"
+      kind: etymology
+      word: Forward
+      note: Vim's help describes it as scrolling Forwards (down) a page.
+    - key: "<C-b>"
+      kind: etymology
+      word: Backward
+      note: Vim's help describes it as scrolling Backwards (up) a page.
+
+move.half-page:
+  title: Scroll half a screen
+  summary: Ctrl+d scrolls half a screen down and Ctrl+u half a screen up; easier to keep your place than full pages.
+  keywords: [half page, scroll down, scroll up]
+  origin:
+    - key: "<C-d>"
+      kind: etymology
+      word: Down
+      note: Vim's help says it scrolls Downwards.
+    - key: "<C-u>"
+      kind: etymology
+      word: Up
+      note: Vim's help says it scrolls Upwards.
+
+move.scroll-cursor:
+  title: Scroll the current line to the middle, top or bottom
+  summary: zz scrolls so the cursor line is in the middle of the screen, zt puts it at the top, zb at the bottom. The cursor stays put.
+  keywords: [center line, center screen, scroll to top, recenter]
+  origin:
+    - key: z
+      kind: mnemonic
+      note: z commands deal with the view and folds; the t in zt is top and the b in zb is bottom.
+  pitfalls:
+    - Do not confuse zz with ZZ, which saves and quits.
+
+move.paragraph:
+  title: Next or previous paragraph
+  summary: A closing brace jumps to the next blank line (end of paragraph) and an opening brace to the previous one. In code it hops between blocks.
+  keywords: [next paragraph, previous paragraph, blank line, paragraph motion]

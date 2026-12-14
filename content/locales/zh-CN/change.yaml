@@ -1,0 +1,181 @@
+change.replace-char:
+  title: 替换一个字符
+  summary: r 加一个字符，把光标处的字符换成它，替换完仍在普通模式，不用按 Esc。
+  keywords: [替换字符, 改一个字母, 换掉一个字, 修改单个字符]
+  variants:
+    count: 把光标处起 {n} 个字符都换成 {char}
+  examples:
+    - keys: "rx"
+      before: "c▌at"
+      after: "c▌xt"
+    - keys: "3rx"
+      before: "▌abcde"
+      after: "xx▌xde"
+  origin:
+    - key: r
+      kind: etymology
+      word: replace
+      note: r 取自 replace（替换）。
+
+change.char:
+  title: 删除字符并开始输入
+  summary: s 删除光标处的一个字符并进入插入模式，用来把一个字符改成几个字符。
+  keywords: [替换字符并输入, 删字符后插入]
+  variants:
+    count: 删除光标处起 {n} 个字符并进入插入模式
+  origin:
+    - key: s
+      kind: etymology
+      word: substitute
+      note: s 取自 substitute（替换）。
+
+change.word:
+  title: 修改单词
+  summary: cw 删除从光标到单词结尾的部分并进入插入模式，输入新内容后按 Esc。
+  keywords: [改单词, 修改一个词, 替换单词, 重写单词]
+  variants:
+    count: 修改光标后的 {n} 个单词
+  examples:
+    - keys: "cw"
+      before: "let ▌count = 0"
+      after: "let tota▌l = 0"
+      note: 输入 total 后按 Esc。
+  origin:
+    - key: c
+      kind: etymology
+      word: change
+      note: c 取自 change（修改）。
+  pitfalls:
+    - cw 是个特例：它像 ce 一样只改到单词结尾，不会吃掉后面的空格（dw 会）。
+
+change.inner-word:
+  title: 修改光标所在的整个单词
+  summary: ciw 删除光标所在的整个单词并进入插入模式，光标在单词中间也行，是最常用的改词方式。
+  keywords: [改整个单词, 替换当前单词, 修改这个词]
+  examples:
+    - keys: "ciw"
+      before: "let cou▌nt = 0"
+      after: "let tota▌l = 0"
+      note: 输入 total 后按 Esc。
+
+change.line:
+  title: 重写整行
+  summary: cc 清空当前行（保留缩进）并进入插入模式；大写 S 效果相同。
+  keywords: [重写一行, 修改整行, 清空当前行重新输入, 改整行]
+  variants:
+    count: 把从当前行开始的 {n} 行替换成新输入的内容
+
+change.to-line-end:
+  title: 修改到行尾
+  summary: 大写 C 删除从光标到行尾的内容并进入插入模式，等同于 c$。
+  keywords: [修改到行尾, 改后半行, 重写行尾]
+
+change.to-char:
+  title: 修改到某个字符
+  summary: ct 加字符删到这个字符之前并进入插入模式；cf 连这个字符一起改。
+  keywords: [修改到字符, 改到括号, 改到逗号]
+  examples:
+    - keys: "ct)"
+      before: "print(▌name)"
+      after: "print(use▌r)"
+      note: 输入 user 后按 Esc。
+
+change.inner-quotes:
+  title: 修改引号或括号里的内容
+  summary: ci" 删除双引号里的内容并进入插入模式；ci' ci( ci{ 分别对应单引号、圆括号、花括号。光标在引号外但同一行也行。
+  keywords: [修改引号里的内容, 改括号里的内容, 替换字符串, 清空引号]
+  examples:
+    - keys: 'ci"'
+      before: "name = ▌\"old\""
+      after: "name = \"ne▌w\""
+      note: 输入 new 后按 Esc。
+
+change.toggle-case:
+  title: 切换大小写
+  summary: ~ 切换光标处字符的大小写并右移一格，连按可以一路切下去。
+  keywords: [大小写切换, 大写变小写, 小写变大写, 反转大小写]
+  variants:
+    count: 切换光标处起 {n} 个字符的大小写
+    word: 切换光标所在单词的大小写
+  origin:
+    - key: "~"
+      kind: mnemonic
+      note: 波浪线像一上一下的翻转，记作「翻转大小写」。
+
+change.case-line:
+  title: 整行转大写或小写
+  summary: gUU 把当前行全部转成大写，guu 全部转成小写。
+  keywords: [整行大写, 整行小写, 转大写, 转小写]
+  variants:
+    toggle: 切换当前行所有字母的大小写
+  origin:
+    - key: gU
+      kind: mnemonic
+      word: Upper / lower
+      note: 大写 U 对应 upper（大写），小写 u 对应 lower（小写）。
+
+change.case-motion:
+  title: 把一段文字转大写或小写
+  summary: gU 或 gu 后面接任意移动或文本对象，如 gUiw 把当前单词转大写，gu$ 把到行尾的部分转小写。
+  keywords: [单词转大写, 单词转小写, 转换大小写]
+  examples:
+    - keys: "gUiw"
+      before: "max_▌size"
+      after: "▌MAX_SIZE"
+
+change.join:
+  title: 合并行（把下一行接上来）
+  summary: J 把下一行接到当前行末尾，中间放一个空格；gJ 合并时不加空格。前面加数字合并多行。
+  keywords: [合并行, 连接两行, 把两行变一行, 删除换行, 拼接行]
+  variants:
+    count: 把从当前行开始的 {n} 行合并成一行
+  examples:
+    - keys: "J"
+      before: "▌hello\n    world"
+      after: "hello▌ world"
+  origin:
+    - key: J
+      kind: etymology
+      word: Join
+      note: J 取自 join（连接）。
+
+change.indent:
+  title: 缩进当前行
+  summary: ">> 把当前行向右缩进一级，<< 向左缩进一级。前面加数字缩进多行。"
+  keywords: [缩进, 增加缩进, 减少缩进, 向右缩进, 向左缩进, 多行缩进]
+  variants:
+    count: 把从当前行开始的 {n} 行向右缩进
+    count-left: 把从当前行开始的 {n} 行向左缩进
+    paragraph: 把当前段落向右缩进
+  pitfalls:
+    - 缩进多宽由 shiftwidth 决定，用 Tab 还是空格由 expandtab 决定，见「设置缩进宽度」。
+
+change.auto-indent:
+  title: 自动整理缩进
+  summary: gg=G 按文件类型自动整理整个文件的缩进；== 只整理当前行。
+  keywords: [自动缩进, 格式化缩进, 整理缩进, 对齐代码]
+  variants:
+    paragraph: 自动整理当前段落的缩进
+  pitfalls:
+    - 效果取决于 Vim 是否认识这种文件类型；不认识时可能把缩进全部去掉，不满意就按 u 撤销。
+
+change.increment:
+  title: 数字加一、减一
+  summary: Ctrl+a 把光标处或右边的第一个数字加一，Ctrl+x 减一。前面加数字就是加减这么多。
+  keywords: [数字加1, 数字减1, 递增, 递减, 数字自增]
+  variants:
+    add-n: 把数字加 {n}
+    sub-n: 把数字减 {n}
+  examples:
+    - keys: "5<C-a>"
+      before: "▌port = 8080"
+      after: "port = 808▌5"
+  pitfalls:
+    - 精简版 vi 或没加载默认配置时，以 0 开头的数（如 007）会被当成八进制。
+
+change.sort:
+  title: 排序行
+  summary: :sort 按字母顺序排序全文的行；:sort u 排序并去掉重复行；:sort n 按数字大小排序。可视模式选中后执行只排序选中的行。
+  keywords: [排序, 行排序, 去重, 删除重复行, 按数字排序]
+  variants:
+    selection: 只排序可视模式选中的行

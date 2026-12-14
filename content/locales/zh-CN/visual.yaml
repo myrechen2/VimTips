@@ -1,7 +1,64 @@
+visual.select-all:
+  title: 全选
+  summary: ggVG 先跳到第一行，按 V 进入可视行模式，再跳到最后一行，选中全文。之后可以按 y 复制、d 删除、= 整理缩进。
+  keywords: [全选, 选中全部, 选择所有内容, ctrl+a]
+  pitfalls:
+    - Vim 里 Ctrl+a 不是全选，而是把数字加一。
+
+visual.swap-end:
+  title: 切换到选区的另一端
+  summary: 在可视模式按 o，光标跳到选区的另一头，可以从另一头继续调整选区。
+  keywords: [调整选区, 选区另一端, 扩大选区开头]
+  origin:
+    - key: o
+      kind: mnemonic
+      word: other end
+      note: 可以记成 other（另一端）。
+
+visual.reselect:
+  title: 重新选中上一次的选区
+  summary: 按 gv 恢复上一次可视模式的选区，常用于缩进一次后再选回来继续缩进。
+  keywords: [重新选择, 恢复选区, 上次选中的内容, 再选一次]
+
+visual.operate:
+  title: 对选中的内容删除、复制、修改
+  summary: 在可视模式选好后，按 d 删除（剪切），y 复制，c 删除并进入插入模式。
+  keywords: [删除选中, 复制选中, 剪切选中内容, 修改选中, 选中后删除]
+  examples:
+    - keys: "y"
+      note: 先 V 再 3j 选中 4 行，按 y 复制，移到别处按 p 粘贴。
+  pitfalls:
+    - 可视模式里 x 和 d 一样是删除；r 加字符会把选中的每个字符都换掉。
+
+visual.indent:
+  title: 缩进选中的行
+  summary: 在可视模式按 > 把选中的行向右缩进一级，按 < 向左。前面加数字缩进多级。
+  keywords: [多行缩进, 选中缩进, 批量缩进, 缩进多行]
+  variants:
+    count: 把选中的行向右缩进 {n} 级
+  pitfalls:
+    - 缩进一次后选区就没了；按 . 再缩进一次，或按 gv 重新选中。
+
+visual.case:
+  title: 把选中的文字转大写或小写
+  summary: 在可视模式按大写 U 转成大写，小写 u 转成小写，~ 切换大小写。
+  keywords: [选中转大写, 选中转小写, 批量大小写]
+  pitfalls:
+    - 可视模式里的 u 是转小写，不是撤销。先按 Esc 再按 u 才是撤销。
+
+visual.join:
+  title: 合并选中的行
+  summary: 在可视模式按 J 把选中的所有行合并成一行，中间用空格隔开。
+  keywords: [合并多行, 多行变一行, 选中合并]
+
 visual.block-insert:
   title: 多行同时插入（可视块插入）
-  summary: 用 Ctrl+v 选中多行的同一列，按 I 输入文字，按 Esc 后文字出现在每一行。
-  keywords: [多行插入, 多行编辑, 批量插入, 每行前面加, 列编辑]
+  summary: 用 Ctrl+v 选中多行的同一列，按大写 I 输入文字，按 Esc 后文字出现在每一行。常用来给多行加注释符号。
+  keywords: [多行插入, 多行编辑, 批量插入, 每行前面加, 列编辑, 多行注释, 批量加注释]
+  examples:
+    - keys: "<C-v>2jI# <Esc>"
+      before: "▌a = 1\nb = 2\nc = 3"
+      after: "# a = 1\n# b = 2\n# c = 3"
   details: |
     1. 光标放到第一行要插入的位置，按 Ctrl+v 进入可视块模式。
     2. 用 j 或 5j 向下选中多行。
@@ -10,3 +67,79 @@ visual.block-insert:
   pitfalls:
     - 必须按大写 I；小写 i 在可视模式里是文本对象的开头。
     - 按 Esc 之前其他行看不到变化，这是正常的。
+    - 用 Ctrl+c 退出不会生效，一定要按 Esc。
+
+visual.block-append:
+  title: 多行同时在行尾追加
+  summary: 用 Ctrl+v 选中多行，按 $ 把选区扩到每行行尾，再按大写 A 输入，按 Esc 后每一行末尾都加上了，行长短不一也没关系。
+  keywords: [多行行尾追加, 每行末尾加, 批量追加, 行尾添加分号, 多行末尾]
+  examples:
+    - keys: "<C-v>2j$A;<Esc>"
+      before: "▌a = 1\nbb = 2\nccc = 3"
+      after: "a = 1;\nbb = 2;\nccc = 3;"
+  details: |
+    1. Ctrl+v 进入可视块模式，用 j 选中多行。
+    2. 按 $，选区右边扩展到每一行各自的行尾。
+    3. 按大写 A，输入要追加的内容。
+    4. 按 Esc，每一行都追加上。
+
+    不按 $ 直接按 A，会在选区右边那一列插入，行短的会用空格补齐。
+
+visual.block-delete:
+  title: 删除一列（块删除）
+  summary: 用 Ctrl+v 选中多行的同一块矩形区域，按 d 删除，比如去掉每行开头的注释符号。
+  keywords: [删除一列, 块删除, 删除多行开头, 批量删除注释, 列删除]
+  examples:
+    - keys: "<C-v>2jld"
+      before: "▌# a = 1\n# b = 2\n# c = 3"
+      after: "▌a = 1\nb = 2\nc = 3"
+
+visual.block-change:
+  title: 多行同时修改一列
+  summary: 用 Ctrl+v 选中一块区域，按 c 删除并输入新内容，按 Esc 后每一行的这块都换成新内容。
+  keywords: [块修改, 多行替换一列, 批量修改]
+  examples:
+    - keys: "<C-v>2jecfoo<Esc>"
+      note: 把 3 行开头的单词都换成 foo（以第一行单词长度为准）。
+
+visual.increment:
+  title: 生成递增序号
+  summary: 选中多行的数字后按 g Ctrl+a，第一行加 1、第二行加 2……用来把一列 0 变成 1 2 3。
+  keywords: [递增序号, 自动编号, 生成序列, 数字递增]
+  examples:
+    - keys: "g<C-a>"
+      before: "item 0\nitem 0\nitem 0"
+      after: "item 1\nitem 2\nitem 3"
+      note: 先 Ctrl+v 选中三行的 0，再按 g Ctrl+a。
+
+visual.ex-range:
+  title: 对选中的行执行命令行命令
+  summary: 在可视模式按冒号，命令行自动填好 :'<,'>，表示「选中的行」，接着输入命令，如 d、s/a/b/g、sort、normal A;。
+  keywords: [对选中执行命令, 选中范围, 选区命令]
+  examples:
+    - keys: ":'<,'>d"
+      note: 删除选中的行。
+    - keys: ":'<,'>sort"
+      note: 只排序选中的行。
+
+visual.normal-cmd:
+  title: 对每一行执行同一个普通命令
+  summary: ":'<,'>normal 加命令，对选中的每一行分别执行这串普通模式按键，如 :'<,'>normal A; 给每行末尾加分号。"
+  keywords: [每行执行命令, 批量编辑多行, 每行末尾加, 多行同样操作]
+  variants:
+    all: 对全文每一行执行这串按键
+  examples:
+    - keys: ":'<,'>normal A;"
+      before: "a = 1\nb = 2"
+      after: "a = 1;\nb = 2;"
+    - keys: ":'<,'>normal I// "
+      note: 每行开头加 //。
+  details: |
+    normal 后面写的是普通模式下的按键，每一行都从行首开始执行一遍：
+
+    - `A;` 在行尾加分号
+    - `I# ` 在行首加 #
+    - `0x` 删掉每行第一个字符
+    - `@a` 执行宏 a（见「对多行执行宏」）
+  pitfalls:
+    - 按键里不能直接写 Esc；A 或 I 输入的内容在每行执行完后会自动结束。

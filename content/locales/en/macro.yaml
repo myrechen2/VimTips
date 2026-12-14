@@ -1,0 +1,78 @@
+macro.record:
+  title: Record a macro
+  summary: Press q and a register name (such as qa) to start recording a macro; the bottom shows recording @a. Do the edit once, then press q to stop. Replay with @a.
+  keywords: [macro, record macro, recording, repeat steps, automate]
+  examples:
+    - keys: "qa"
+      note: Start recording into register a; press q again to stop.
+  details: |
+    A full example: wrap the first word of each line in quotes.
+
+    1. On the first line, press `qa` to start.
+    2. `0` to the start, `i"` for the opening quote, `Esc`, `e` to the end of the word, `a"` for the closing quote, `Esc`.
+    3. `j` to move to the next line (so the next run starts there).
+    4. `q` to stop.
+    5. `@a` for the next line, or `10@a` for the next ten.
+
+    Prefer relative motions such as 0 ^ $ w f over counted l moves, so the macro works on lines of different lengths.
+  origin:
+    - key: q
+      kind: mnemonic
+      note: Think queue; the keys are queued up in a register.
+  pitfalls:
+    - If recording shows at the bottom and you did not mean it, just press q again.
+
+macro.play:
+  title: Run a macro
+  summary: Press @ and the register name to run a recorded macro, as in @a; a count runs it several times, as in 10@a.
+  keywords: [run macro, play macro, execute macro, replay]
+  variants:
+    count: Run the macro in register {reg} {n} times
+  examples:
+    - keys: "@a"
+      note: Run macro a once.
+    - keys: "100@a"
+      note: Run it 100 times; it stops by itself when a step fails, such as reaching the end of the file.
+  origin:
+    - key: "@"
+      kind: mnemonic
+      word: at
+      note: 'Read it as "at register a", meaning run what is in register a.'
+  pitfalls:
+    - If any step fails (f finds nothing, j hits the last line, a search has no match), the rest of the macro and the remaining count are abandoned. A large count is a handy way to run it until the end.
+
+macro.repeat-last:
+  title: Repeat the last macro
+  summary: "@@ runs the macro you ran last again, without typing the register name."
+  keywords: [repeat macro, run last macro again]
+  variants:
+    count: Run the last macro {n} more times
+
+macro.range:
+  title: Run a macro on many lines
+  summary: ":a,bnormal @a runs macro a once on each line of the range; in Visual mode use :'<,'>normal @a. Each run starts at the beginning of the line, so the macro need not move down."
+  keywords: [macro on every line, run macro on range, macro on selection]
+  variants:
+    all: Run the macro in register {reg} on every line of the file
+  examples:
+    - keys: ":10,20normal @a"
+      note: Run macro a on each of lines 10 to 20.
+    - keys: ":'<,'>normal @a"
+      note: Run macro a on each selected line.
+  pitfalls:
+    - A failure on one line only skips that line, unlike 100@a which stops completely.
+
+macro.append:
+  title: Append to an existing macro
+  summary: Record with the uppercase register name (such as qA) to add keys to the end of macro a; useful for a forgotten step.
+  keywords: [append to macro, extend macro, fix macro]
+
+macro.view:
+  title: See what a macro contains
+  summary: ":reg a shows the keys recorded in register a. ^[ stands for Esc and ^M for Enter."
+  keywords: [view macro, show macro, macro contents]
+  examples:
+    - keys: ":reg a"
+      note: Show the keys of macro a.
+  details: |
+    To edit a macro, put it on an empty line with `"ap`, fix it, then go to the start of the line and `"ay$` to store it back in register a.

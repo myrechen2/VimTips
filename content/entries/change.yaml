@@ -1,0 +1,168 @@
+# 修改与替换。
+- id: change.replace-char
+  categories: [change]
+  mode: normal
+  level: basic
+  keys: ["r{char}"]
+  variants:
+    - id: count
+      keys: "{n}r{char}"
+      example: "3rx"
+  related: [modes.replace, change.char, delete.char]
+
+- id: change.char
+  categories: [change]
+  mode: normal
+  level: common
+  keys: ["s"]
+  variants:
+    - id: count
+      keys: "{n}s"
+      example: "3s"
+  related: [change.replace-char, change.line]
+
+- id: change.word
+  categories: [change]
+  mode: normal
+  level: basic
+  keys: ["cw", "ce"]
+  variants:
+    - id: count
+      keys: "c{n}w"
+      example: "c2w"
+  related: [change.inner-word, delete.word]
+  grammar: { operator: c, range: w }
+
+- id: change.inner-word
+  categories: [change, textobj]
+  mode: normal
+  level: basic
+  keys: ["ciw", "caw"]
+  related: [change.word, delete.inner-word, textobj.word]
+  grammar: { operator: c, range: iw }
+
+- id: change.line
+  categories: [change]
+  mode: normal
+  level: basic
+  keys: ["cc", "S"]
+  variants:
+    - id: count
+      keys: "{n}cc"
+      example: "3cc"
+  related: [change.to-line-end, delete.line]
+  grammar: { operator: c, range: line }
+
+- id: change.to-line-end
+  categories: [change]
+  mode: normal
+  level: basic
+  keys: ["C", "c$"]
+  related: [change.line, delete.to-line-end]
+  grammar: { operator: c, range: $ }
+
+- id: change.to-char
+  categories: [change]
+  mode: normal
+  level: common
+  keys: ["ct{char}", "cf{char}"]
+  related: [delete.to-char, move.till-char]
+
+- id: change.inner-quotes
+  categories: [change, textobj]
+  mode: normal
+  level: common
+  keys: ['ci"', "ci'", "ci(", "ci{"]
+  related: [textobj.quotes, textobj.parens, change.inner-word]
+  grammar: { operator: c, range: 'i"' }
+
+- id: change.toggle-case
+  categories: [change]
+  mode: normal
+  level: common
+  keys: ["~"]
+  variants:
+    - id: count
+      keys: "{n}~"
+      example: "5~"
+    - id: word
+      keys: "g~iw"
+  related: [change.case-line, change.case-motion, visual.case]
+
+- id: change.case-line
+  categories: [change]
+  mode: normal
+  level: common
+  keys: ["gUU", "guu"]
+  variants:
+    - id: toggle
+      keys: "g~~"
+  related: [change.case-motion, change.toggle-case]
+
+- id: change.case-motion
+  categories: [change]
+  mode: normal
+  level: common
+  keys: ["gU{motion}", "gu{motion}"]
+  related: [change.case-line, visual.case]
+
+- id: change.join
+  categories: [change]
+  mode: normal
+  level: common
+  keys: ["J", "gJ"]
+  variants:
+    - id: count
+      keys: "{n}J"
+      example: "3J"
+  related: [visual.join]
+
+- id: change.indent
+  categories: [change]
+  mode: normal
+  level: common
+  keys: [">>", "<<"]
+  variants:
+    - id: count
+      keys: "{n}>>"
+      example: "3>>"
+    - id: count-left
+      keys: "{n}<<"
+      example: "3<<"
+    - id: paragraph
+      keys: ">ip"
+  related: [visual.indent, change.auto-indent, settings.indent]
+
+- id: change.auto-indent
+  categories: [change]
+  mode: normal
+  level: common
+  keys: ["gg=G", "=="]
+  variants:
+    - id: paragraph
+      keys: "=ip"
+  related: [change.indent, settings.indent]
+
+- id: change.increment
+  categories: [change]
+  mode: normal
+  level: advanced
+  keys: ["<C-a>", "<C-x>"]
+  variants:
+    - id: add-n
+      keys: "{n}<C-a>"
+      example: "5<C-a>"
+    - id: sub-n
+      keys: "{n}<C-x>"
+      example: "5<C-x>"
+  related: [visual.increment]
+
+- id: change.sort
+  categories: [change]
+  mode: cmdline
+  level: advanced
+  keys: [":sort", ":sort u", ":sort n"]
+  variants:
+    - id: selection
+      keys: ":'<,'>sort"
+  related: [visual.ex-range]

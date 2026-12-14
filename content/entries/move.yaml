@@ -1,0 +1,128 @@
+# 光标移动。
+- id: move.hjkl
+  categories: [move]
+  mode: normal
+  level: basic
+  keys: ["h", "j", "k", "l"]
+  variants:
+    - id: down-n
+      keys: "{n}j"
+      example: "5j"
+    - id: up-n
+      keys: "{n}k"
+      example: "3k"
+    - id: right-n
+      keys: "{n}l"
+      example: "4l"
+  related: [move.word, jump.line, settings.relative-number]
+
+- id: move.word
+  categories: [move]
+  mode: normal
+  level: basic
+  keys: ["w", "W"]
+  variants:
+    - id: count
+      keys: "{n}w"
+      example: "3w"
+  related: [move.word-back, move.word-end, textobj.word]
+
+- id: move.word-back
+  categories: [move]
+  mode: normal
+  level: basic
+  keys: ["b", "B"]
+  variants:
+    - id: count
+      keys: "{n}b"
+      example: "2b"
+  related: [move.word, move.word-end]
+
+- id: move.word-end
+  categories: [move]
+  mode: normal
+  level: common
+  keys: ["e", "E", "ge"]
+  variants:
+    - id: count
+      keys: "{n}e"
+      example: "2e"
+  related: [move.word, move.word-back]
+
+- id: move.line-start
+  categories: [move]
+  mode: normal
+  level: basic
+  keys: ["0", "^"]
+  related: [move.line-end, insert.line-start]
+
+- id: move.line-end
+  categories: [move]
+  mode: normal
+  level: basic
+  keys: ["$"]
+  variants:
+    - id: count
+      keys: "{n}$"
+      example: "2$"
+  related: [move.line-start, insert.line-end, delete.to-line-end]
+
+- id: move.find-char
+  categories: [move]
+  mode: normal
+  level: common
+  keys: ["f{char}", "F{char}"]
+  variants:
+    - id: count
+      keys: "{n}f{char}"
+      example: "2f,"
+  related: [move.till-char, move.repeat-find, delete.to-char]
+
+- id: move.till-char
+  categories: [move]
+  mode: normal
+  level: common
+  keys: ["t{char}", "T{char}"]
+  related: [move.find-char, move.repeat-find, change.to-char]
+
+- id: move.repeat-find
+  categories: [move]
+  mode: normal
+  level: common
+  keys: [";", ","]
+  related: [move.find-char, move.till-char]
+
+- id: move.screen
+  categories: [move]
+  mode: normal
+  level: common
+  keys: ["H", "M", "L"]
+  related: [move.scroll-cursor, move.page]
+
+- id: move.page
+  categories: [move]
+  mode: normal
+  level: basic
+  keys: ["<C-f>", "<C-b>"]
+  related: [move.half-page, move.screen]
+
+- id: move.half-page
+  categories: [move]
+  mode: normal
+  level: common
+  keys: ["<C-d>", "<C-u>"]
+  related: [move.page, move.scroll-cursor]
+
+- id: move.scroll-cursor
+  categories: [move]
+  mode: normal
+  level: common
+  keys: ["zz", "zt", "zb"]
+  related: [move.screen, move.half-page]
+
+- id: move.paragraph
+  categories: [move]
+  mode: normal
+  level: common
+  keys: ["}", "{"]
+  related: [textobj.paragraph, move.half-page]

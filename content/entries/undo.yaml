@@ -1,0 +1,47 @@
+# 撤销、重做与重复。
+- id: undo.undo
+  categories: [undo]
+  mode: normal
+  level: basic
+  keys: ["u"]
+  variants:
+    - id: count
+      keys: "{n}u"
+      example: "3u"
+  related: [undo.redo, undo.line, file.revert]
+
+- id: undo.redo
+  categories: [undo]
+  mode: normal
+  level: basic
+  keys: ["<C-r>"]
+  variants:
+    - id: count
+      keys: "{n}<C-r>"
+      example: "3<C-r>"
+  related: [undo.undo]
+
+- id: undo.line
+  categories: [undo]
+  mode: normal
+  level: advanced
+  keys: ["U"]
+  related: [undo.undo]
+
+- id: undo.repeat
+  categories: [undo]
+  mode: normal
+  level: common
+  keys: ["."]
+  variants:
+    - id: count
+      keys: "{n}."
+      example: "3."
+  related: [undo.undo, search.repeat-substitute, macro.play]
+
+- id: undo.time
+  categories: [undo]
+  mode: cmdline
+  level: advanced
+  keys: [":earlier {text}", ":later {text}"]
+  related: [undo.undo, file.revert]

@@ -1,0 +1,54 @@
+# 宏。
+- id: macro.record
+  categories: [macro]
+  mode: normal
+  level: common
+  keys: ["q{reg}"]
+  related: [macro.play, macro.repeat-last, rescue.recording]
+
+- id: macro.play
+  categories: [macro]
+  mode: normal
+  level: common
+  keys: ["@{reg}"]
+  variants:
+    - id: count
+      keys: "{n}@{reg}"
+      example: "10@a"
+  related: [macro.record, macro.repeat-last, macro.range]
+
+- id: macro.repeat-last
+  categories: [macro]
+  mode: normal
+  level: common
+  keys: ["@@"]
+  variants:
+    - id: count
+      keys: "{n}@@"
+      example: "5@@"
+  related: [macro.play, undo.repeat]
+
+- id: macro.range
+  categories: [macro, visual]
+  mode: cmdline
+  level: advanced
+  keys: [":{a},{b}normal @{reg}", ":'<,'>normal @{reg}"]
+  variants:
+    - id: all
+      keys: ":%normal @{reg}"
+      example: ":%normal @a"
+  related: [macro.play, visual.normal-cmd]
+
+- id: macro.append
+  categories: [macro]
+  mode: normal
+  level: advanced
+  keys: ["qA"]
+  related: [macro.record, register.append]
+
+- id: macro.view
+  categories: [macro, register]
+  mode: cmdline
+  level: advanced
+  keys: [":reg {reg}"]
+  related: [register.list, macro.record]

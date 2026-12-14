@@ -1,0 +1,103 @@
+textobj.word:
+  title: "Text object: word (iw aw)"
+  summary: After an operator it means the whole word under the cursor. iw is just the word; aw includes one adjacent space. Capital iW aW split on spaces only.
+  keywords: [text object, inner word, a word, whole word]
+  variants:
+    select: Select the word under the cursor
+    big-delete: Delete the run of non-blank characters under the cursor (a whole path, say)
+  details: |
+    Text objects only work after an operator or v:
+
+    | Keys | Meaning |
+    |---|---|
+    | `diw` | delete word |
+    | `ciw` | change word |
+    | `yiw` | yank word |
+    | `viw` | select word |
+    | `gUiw` | uppercase word |
+
+    The i / a difference is the same for every text object: i is inner (contents only), a is a / around (with the surroundings or space).
+  origin:
+    - key: i
+      kind: mnemonic
+      word: inner
+      note: Think inner; only the contents.
+    - key: a
+      kind: mnemonic
+      word: a / around
+      note: Think "a" whole thing, or around (including the surroundings).
+
+textobj.sentence:
+  title: "Text object: sentence (is as)"
+  summary: After an operator it means the sentence under the cursor (ending in . ! or ? and a space). Mostly useful for prose.
+  keywords: [sentence, delete sentence]
+  variants:
+    delete: Delete the sentence and the following space
+    change: Change the sentence
+
+textobj.paragraph:
+  title: "Text object: paragraph (ip ap)"
+  summary: After an operator it means the paragraph under the cursor (a block separated by blank lines). ip is the paragraph; ap includes the blank line after it.
+  keywords: [paragraph, code block, delete paragraph]
+  variants:
+    delete: Delete the paragraph and the blank line after it
+    yank: Yank the paragraph
+    indent: Indent the paragraph to the right
+    select: Select the paragraph
+
+textobj.quotes:
+  title: "Text object: inside quotes (i\" a\")"
+  summary: i" is the text inside double quotes and a" includes the quotes; single quotes and backticks work the same. Works even if the cursor is before the quotes on the line.
+  keywords: [inside quotes, string contents, double quotes, single quotes]
+  variants:
+    delete: Delete the text inside double quotes
+    delete-around: Delete the quoted text and the quotes
+    yank: Yank the text inside double quotes
+    select: Select the text inside double quotes
+  examples:
+    - keys: 'i"'
+      before: "msg = \"hel▌lo world\""
+      note: di" gives msg = "" and da" gives msg = .
+
+textobj.parens:
+  title: "Text object: inside parentheses (i( a()"
+  summary: i( is the text inside parentheses and a( includes them. ib and ab mean the same (b for bracket). The cursor must be inside the parentheses.
+  keywords: [inside parentheses, function arguments, parens]
+  variants:
+    delete: Delete the text inside the parentheses
+    delete-around: Delete the text and the parentheses
+    yank: Yank the text inside the parentheses
+  examples:
+    - keys: "i("
+      before: "print(na▌me, age)"
+      note: ci( then type new arguments; di( leaves print().
+
+textobj.braces:
+  title: "Text object: inside braces (i{ a{)"
+  summary: i{ is the text inside curly braces and a{ includes them; iB and aB mean the same. Handy for whole code blocks.
+  keywords: [braces, curly braces, code block, function body]
+  variants:
+    delete: Delete the text inside the braces
+    yank: Yank the whole block including the braces
+    select: Select the text inside the braces
+    indent: Indent the text inside the braces
+
+textobj.brackets:
+  title: "Text object: inside square or angle brackets (i[ i<)"
+  summary: i[ is the text inside square brackets and i< inside angle brackets; a[ and a< include the brackets.
+  keywords: [square brackets, angle brackets, array index]
+  variants:
+    change: Change the text inside square brackets
+    delete: Delete the text inside angle brackets
+
+textobj.tag:
+  title: "Text object: inside an HTML/XML tag (it at)"
+  summary: it is the text between a pair of tags and at includes the tags; handy for HTML and XML.
+  keywords: [tag contents, html tag, xml tag]
+  variants:
+    change: Change the text between the tags
+    delete: Delete the whole element including its tags
+  examples:
+    - keys: "it"
+      before: "<title>Old ▌Title</title>"
+      note: cit then type the new title.

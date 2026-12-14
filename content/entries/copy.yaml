@@ -1,3 +1,4 @@
+# 复制与粘贴。
 - id: copy.line
   categories: [copy]
   mode: normal
@@ -7,15 +8,144 @@
     - id: count
       keys: "{n}yy"
       example: "3yy"
+    - id: down
+      keys: "y{n}j"
+      example: "y2j"
     - id: register
       keys: '"{reg}yy'
       example: '"ayy'
-  related: [delete.line, copy.all]
+    - id: range
+      keys: ":{a},{b}y"
+      ref: copy.range
+  related: [copy.paste-after, delete.line, copy.all, copy.duplicate-line]
   grammar: { operator: y, range: line }
+
+- id: copy.word
+  categories: [copy]
+  mode: normal
+  level: common
+  keys: ["yiw", "yw"]
+  variants:
+    - id: with-space
+      keys: "yaw"
+    - id: count
+      keys: "y{n}w"
+      example: "y3w"
+  related: [copy.line, textobj.word, delete.inner-word]
+  grammar: { operator: y, range: w }
+
+- id: copy.to-line-end
+  categories: [copy]
+  mode: normal
+  level: common
+  keys: ["y$"]
+  variants:
+    - id: to-start
+      keys: "y0"
+    - id: to-first-char
+      keys: "y^"
+  related: [copy.line, delete.to-line-end]
+  grammar: { operator: y, range: $ }
+
+- id: copy.to-file-end
+  categories: [copy]
+  mode: normal
+  level: common
+  keys: ["yG"]
+  variants:
+    - id: to-start
+      keys: "ygg"
+  related: [copy.all, delete.to-file-end]
+  grammar: { operator: y, range: G }
 
 - id: copy.all
   categories: [copy]
   mode: normal
   level: common
   keys: ["ggyG", ":%y"]
-  related: [copy.line, delete.all]
+  variants:
+    - id: clipboard
+      keys: ":%y+"
+  related: [copy.line, delete.all, register.clipboard, register.ssh-copy]
+
+- id: copy.paste-after
+  categories: [copy]
+  mode: normal
+  level: basic
+  keys: ["p"]
+  variants:
+    - id: count
+      keys: "{n}p"
+      example: "3p"
+    - id: register
+      keys: '"{reg}p'
+      ref: register.paste-from
+  related: [copy.paste-before, copy.line, register.yank-zero]
+
+- id: copy.paste-before
+  categories: [copy]
+  mode: normal
+  level: basic
+  keys: ["P"]
+  variants:
+    - id: count
+      keys: "{n}P"
+      example: "2P"
+  related: [copy.paste-after]
+
+- id: copy.paste-cursor-after
+  categories: [copy]
+  mode: normal
+  level: advanced
+  keys: ["gp", "gP"]
+  related: [copy.paste-after]
+
+- id: copy.range
+  categories: [copy]
+  mode: cmdline
+  level: common
+  keys: [":{a},{b}y"]
+  related: [copy.line, delete.range, copy.lines-to]
+
+- id: copy.lines-to
+  categories: [copy]
+  mode: cmdline
+  level: advanced
+  keys: [":{a},{b}t{c}", ":{a},{b}co{c}"]
+  variants:
+    - id: current
+      keys: ":t{c}"
+      example: ":t."
+  related: [copy.move-lines, copy.range, copy.duplicate-line]
+
+- id: copy.move-lines
+  categories: [copy, change]
+  mode: cmdline
+  level: advanced
+  keys: [":{a},{b}m{c}"]
+  variants:
+    - id: current
+      keys: ":m{c}"
+      example: ":m0"
+  related: [copy.lines-to, copy.swap-lines]
+
+- id: copy.duplicate-line
+  categories: [copy]
+  mode: normal
+  level: common
+  keys: ["yyp"]
+  related: [copy.line, copy.paste-after, copy.lines-to]
+
+- id: copy.swap-lines
+  categories: [copy, change]
+  mode: normal
+  level: common
+  keys: ["ddp", "ddkP"]
+  related: [copy.move-lines, copy.swap-chars]
+
+- id: copy.swap-chars
+  categories: [copy, change]
+  mode: normal
+  level: advanced
+  keys: ["xp"]
+  related: [copy.swap-lines, delete.char]
