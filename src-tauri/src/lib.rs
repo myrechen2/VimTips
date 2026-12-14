@@ -59,6 +59,7 @@ pub fn run() {
                 first_run: AtomicBool::new(first_run),
                 pinned: AtomicBool::new(false),
                 bounds_dirty: AtomicBool::new(false),
+                auto_height: Mutex::new(None),
                 hotkey: Mutex::new(Default::default()),
                 test_deadline: Mutex::new(None),
                 prev_focus: Mutex::new(None),
@@ -80,6 +81,9 @@ pub fn run() {
                 #[cfg(target_os = "macos")]
                 let _ = w.set_visible_on_all_workspaces(true);
                 let _ = w.set_always_on_top(true);
+                let _ = w.set_resizable(true);
+                let _ = w.set_maximizable(false);
+                window::apply_constraints(&handle, &w);
                 platform::configure_panel(&w);
             }
 
@@ -106,6 +110,7 @@ pub fn run() {
             commands::get_hotkey_status,
             commands::set_pinned,
             commands::set_compact,
+            commands::fit_height,
             commands::restore_previous_focus,
             commands::hide_panel,
             commands::set_language,

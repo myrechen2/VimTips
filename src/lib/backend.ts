@@ -16,6 +16,8 @@ export interface Settings {
   lastPopup: Bounds | null;
   pinnedBounds: Bounds | null;
   compact: boolean;
+  /** 列表视图收起主区域（分类、列表、预览），只留搜索框和底栏 */
+  collapsed: boolean;
   pinnedOpacity: number;
   theme: 'system' | 'light' | 'dark';
   fontSize: number;
@@ -50,6 +52,8 @@ export interface BackendEvents {
   'pinned-changed': boolean;
   'language-changed': Locale;
   'autostart-changed': boolean;
+  /** 弹出状态下拖边缘改了面板大小（逻辑像素） */
+  'popup-size-changed': { width: number; height: number };
 }
 
 export const isTauri = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
@@ -84,6 +88,8 @@ export const backend = {
   getHotkeyStatus: () => call<HotkeyStatus>('get_hotkey_status'),
   setPinned: (pinned: boolean) => call<void>('set_pinned', { pinned }),
   setCompact: (compact: boolean) => call<void>('set_compact', { compact }),
+  /** 收起时按内容设置窗口高度（逻辑像素）；null 恢复正常高度 */
+  fitHeight: (height: number | null) => call<void>('fit_height', { height }),
   restorePreviousFocus: () => call<void>('restore_previous_focus'),
   hidePanel: () => call<void>('hide_panel'),
   setLanguage: (locale: Locale) => call<void>('set_language', { locale }),
@@ -95,11 +101,18 @@ export const backend = {
   quit: () => call<void>('quit_app'),
 };
 
+/** 窗口被拖动（位置变化）时回调；浏览器 mock 里不会触发 */
+export async function onWindowMoved(handler: () => void): Promise<() => void> {
+  if (!isTauri) return () => {};
+  const { getCurrentWindow } = await import('@tauri-apps/api/window');
+  return getCurrentWindow().onMoved(() => handler());
+}
+
 // ---------- 浏览器 mock ----------
 const mockState = {
   settings: {
     hotkey: null, language: null, autostartAsked: false, popupPosition: 'center', popupWidth: 760, popupHeight: 520,
-    lastPopup: null, pinnedBounds: null, compact: false, pinnedOpacity: 1, theme: 'system', fontSize: 14,
+    lastPopup: null, pinnedBounds: null, compact: false, collapsed: false, pinnedOpacity: 1, theme: 'system', fontSize: 14,
     showAdvanced: true, recentEnabled: true,
   } as Settings,
   pinned: false,
@@ -139,6 +152,8 @@ function mock(cmd: string, args: Record<string, unknown> = {}): unknown {
       return 10;
     case 'get_hotkey_status':
       return hotkey;
+    case 'fit_height':
+      return;
     case 'set_autostart':
       return Boolean(args.enabled);
     case 'load_data': {

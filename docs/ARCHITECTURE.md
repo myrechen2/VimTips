@@ -75,6 +75,7 @@ search(query: string, ctx: SearchContext): SearchOutput
 | `get_hotkey_status` | — | `HotkeyStatus` | 当前生效组合与每一步尝试的结果 |
 | `set_pinned` | `pinned` | — | 钉住 / 取消钉住 |
 | `set_compact` | `compact` | — | 钉住时的紧凑模式（宽 420） |
+| `fit_height` | `height \| null` | — | 收起主区域时按内容设置窗口高度（逻辑像素），高度固定、只能改宽度；null 恢复正常高度 |
 | `restore_previous_focus` | — | — | 焦点还给弹出前的窗口，面板保持显示 |
 | `hide_panel` | — | — | 隐藏面板并归还焦点 |
 | `set_language` | `locale` | — | 切换语言，重建托盘菜单 |
@@ -92,6 +93,9 @@ search(query: string, ctx: SearchContext): SearchOutput
 | `pinned-changed` | `bool` | 钉住状态变化（托盘或快捷键触发） |
 | `language-changed` | `locale` | 托盘切换了语言 |
 | `autostart-changed` | `bool` | 托盘切换了开机自启 |
+| `popup-size-changed` | `{ width, height }` | 弹出状态下拖边缘改了面板大小，前端更新设置页显示 |
+
+窗口大小与位置（`src-tauri/src/window.rs`）：任何状态下都可拖动（顶部栏 `data-tauri-drag-region="deep"`）和拖边缘改大小，范围 480×320 到 1600×1200（`settings.rs` 的常量；钉住紧凑模式最窄 420）。弹出状态下改的大小记为 `popupWidth` / `popupHeight`，钉住状态记在 `pinnedBounds`。弹出状态下拖动过窗口，前端把「弹出位置」改为 `last`。
 
 ## 数据文件位置
 

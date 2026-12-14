@@ -1,19 +1,31 @@
 //! 面板窗口：弹出、隐藏、钉住、定位、焦点归还。
 //!
 //! 三种状态：隐藏、弹出（临时，失焦即隐藏）、钉住（失焦仍保持在最前）。
+//!
+//! 窗口任何状态下都能拖动（顶部栏）和拖边缘改大小（限制在 settings.rs 的范围内）。
+//! 弹出状态改大小记为「面板大小」，钉住状态单独记忆。
+//! 列表视图「收起」时，高度由前端按内容决定（`fit_height`），不记入面板大小。
 
 use crate::platform;
-use crate::settings::Bounds;
+use crate::settings::{Bounds, MAX_HEIGHT, MAX_WIDTH, MIN_HEIGHT, MIN_WIDTH};
 use crate::state::AppState;
 use serde::Serialize;
 use std::sync::atomic::Ordering;
 use tauri::{
-    AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, PhysicalSize, Runtime,
+    AppHandle, Emitter, LogicalSize, Manager, PhysicalPosition, PhysicalSize, Runtime, Size,
     WebviewWindow, WindowEvent,
 };
 
 pub const LABEL: &str = "main";
 pub const COMPACT_WIDTH: f64 = 420.0;
+
+/// 用户拖边缘改了弹出状态的面板大小，前端据此更新设置页显示
+#[derive(Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct PopupSize {
+    pub width: f64,
+    pub height: f64,
+}
 
 #[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -114,21 +126,23 @@ pub fn set_pinned<R: Runtime>(app: &AppHandle<R>, pinned: bool) {
         return;
     }
     if pinned {
-        let _ = w.set_resizable(true);
         let (bounds, compact, popup_h) = {
             let s = state.settings.lock().unwrap();
             (s.pinned_bounds.clone(), s.compact, s.popup_height)
         };
         if let Some(b) = bounds {
             let width = if compact { COMPACT_WIDTH } else { b.width };
-            let _ = w.set_size(LogicalSize::new(width, b.height));
-            let _ = w.set_position(tauri::LogicalPosition::new(b.x, b.y));
+            resize(app, &w, LogicalSize::new(width, target_height(app, b.height)).into());
+            if on_screen(app, &b) {
+                let _ = w.set_position(tauri::LogicalPosition::new(b.x, b.y));
+            }
         } else if compact {
-            let _ = w.set_size(LogicalSize::new(COMPACT_WIDTH, popup_h));
+            resize(app, &w, LogicalSize::new(COMPACT_WIDTH, target_height(app, popup_h)).into());
+        } else {
+            apply_constraints(app, &w);
         }
     } else {
         persist_bounds(app);
-        let _ = w.set_resizable(false);
         position_popup(app, &w);
     }
     platform::configure_panel(&w);
@@ -148,13 +162,82 @@ pub fn set_compact<R: Runtime>(app: &AppHandle<R>, compact: bool) {
         return;
     }
     let Some(w) = panel(app) else { return };
-    let height = bounds.as_ref().map(|b| b.height).unwrap_or(popup_h);
+    let height = target_height(app, bounds.as_ref().map(|b| b.height).unwrap_or(popup_h));
     let width = if compact {
         COMPACT_WIDTH
     } else {
-        bounds.as_ref().map(|b| b.width.max(COMPACT_WIDTH + 1.0)).unwrap_or(popup_w)
+        bounds.as_ref().map(|b| b.width.max(MIN_WIDTH)).unwrap_or(popup_w)
     };
-    let _ = w.set_size(LogicalSize::new(width, height));
+    resize(app, &w, LogicalSize::new(width, height).into());
+}
+
+/// 收起状态下，前端按内容（搜索框 + 下拉结果 + 底栏）请求的窗口高度；
+/// `None` 表示回到正常高度（展开，或打开了详情等其他页面）。
+pub fn fit_height<R: Runtime>(app: &AppHandle<R>, height: Option<f64>) {
+    let state = app.state::<AppState>();
+    let h = height.map(|h| h.clamp(40.0, MAX_HEIGHT).round());
+    {
+        let mut cur = state.auto_height.lock().unwrap();
+        if *cur == h {
+            return;
+        }
+        *cur = h;
+    }
+    let Some(w) = panel(app) else { return };
+    let Some(b) = logical_bounds(&w) else { return };
+    let height = h.unwrap_or_else(|| normal_height(app));
+    resize(app, &w, LogicalSize::new(b.width, height).into());
+}
+
+/// 不收起时的窗口高度：钉住时用钉住记忆的高度，否则用面板大小。
+fn normal_height<R: Runtime>(app: &AppHandle<R>) -> f64 {
+    let state = app.state::<AppState>();
+    let s = state.settings.lock().unwrap();
+    match (is_pinned(app), &s.pinned_bounds) {
+        (true, Some(b)) => b.height,
+        _ => s.popup_height,
+    }
+}
+
+/// 收起时用前端给的高度，否则用传入的正常高度。
+fn target_height<R: Runtime>(app: &AppHandle<R>, normal: f64) -> f64 {
+    app.state::<AppState>().auto_height.lock().unwrap().unwrap_or(normal)
+}
+
+/// 拖边缘改大小的范围。收起时高度固定为内容高度，只能改宽度。
+pub fn apply_constraints<R: Runtime>(app: &AppHandle<R>, w: &WebviewWindow<R>) {
+    let state = app.state::<AppState>();
+    let compact = is_pinned(app) && state.settings.lock().unwrap().compact;
+    let min_w = if compact { COMPACT_WIDTH } else { MIN_WIDTH };
+    let (min_h, max_h) = match *state.auto_height.lock().unwrap() {
+        Some(h) => (h, h),
+        None => (MIN_HEIGHT, MAX_HEIGHT),
+    };
+    let _ = w.set_min_size(Some(LogicalSize::new(min_w, min_h)));
+    let _ = w.set_max_size(Some(LogicalSize::new(MAX_WIDTH, max_h)));
+}
+
+/// 改窗口大小：先去掉大小限制（否则从收起切到展开时会被旧限制卡住），改完再按当前状态加回。
+fn resize<R: Runtime>(app: &AppHandle<R>, w: &WebviewWindow<R>, size: Size) {
+    let _ = w.set_min_size(None::<Size>);
+    let _ = w.set_max_size(None::<Size>);
+    let _ = w.set_size(size);
+    apply_constraints(app, w);
+}
+
+/// 记住的位置是否还在某个显示器上（显示器拔掉后不要弹到屏幕外）。
+fn on_screen<R: Runtime>(app: &AppHandle<R>, b: &Bounds) -> bool {
+    let Ok(monitors) = app.available_monitors() else { return true };
+    if monitors.is_empty() {
+        return true;
+    }
+    monitors.iter().any(|m| {
+        let scale = m.scale_factor();
+        let pos = m.position().to_logical::<f64>(scale);
+        let size = m.size().to_logical::<f64>(scale);
+        // 顶部栏至少有一块露在这个显示器里，才能拖得回来
+        b.x + 80.0 > pos.x && b.x + 80.0 < pos.x + size.width && b.y >= pos.y - 4.0 && b.y + 20.0 < pos.y + size.height
+    })
 }
 
 /// 弹出位置：鼠标所在显示器，水平居中、距顶部约 20%；或上次位置。
@@ -165,9 +248,11 @@ fn position_popup<R: Runtime>(app: &AppHandle<R>, w: &WebviewWindow<R>) {
         (s.popup_width, s.popup_height, s.popup_position.clone(), s.last_popup.clone())
     };
 
+    let height = target_height(app, height);
+
     if mode == "last" {
-        if let Some(b) = last {
-            let _ = w.set_size(LogicalSize::new(width, height));
+        if let Some(b) = last.filter(|b| on_screen(app, b)) {
+            resize(app, w, LogicalSize::new(width, height).into());
             let _ = w.set_position(tauri::LogicalPosition::new(b.x, b.y));
             return;
         }
@@ -187,11 +272,11 @@ fn position_popup<R: Runtime>(app: &AppHandle<R>, w: &WebviewWindow<R>) {
             let area = m.work_area();
             let x = area.position.x + (area.size.width as i32 - size.width as i32) / 2;
             let y = area.position.y + (area.size.height as f64 * 0.2) as i32;
-            let _ = w.set_size(size);
+            resize(app, w, size.into());
             let _ = w.set_position(PhysicalPosition::new(x, y.max(area.position.y)));
         }
         None => {
-            let _ = w.set_size(LogicalSize::new(width, height));
+            resize(app, w, LogicalSize::new(width, height).into());
             let _ = w.center();
         }
     }
@@ -240,20 +325,43 @@ pub fn on_window_event<R: Runtime>(w: &tauri::Window<R>, event: &WindowEvent) {
             }
         }
         WindowEvent::Moved(_) | WindowEvent::Resized(_) => {
+            let Some(ww) = panel(app) else { return };
+            if !ww.is_visible().unwrap_or(false) {
+                return;
+            }
+            let Some(b) = logical_bounds(&ww) else { return };
+            if b.width < 100.0 || b.height < 30.0 {
+                return; // 最小化 / 隐藏过程中的异常尺寸
+            }
+            let state = app.state::<AppState>();
+            // 收起时高度跟着内容走，不记入面板大小
+            let auto = state.auto_height.lock().unwrap().is_some();
+            let mut s = state.settings.lock().unwrap();
             if is_pinned(app) {
-                if let Some(ww) = panel(app) {
-                    if let Some(b) = logical_bounds(&ww) {
-                        let state = app.state::<AppState>();
-                        let mut s = state.settings.lock().unwrap();
-                        // 紧凑模式下只记位置和高度，不覆盖正常宽度
-                        let width = if s.compact {
-                            s.pinned_bounds.as_ref().map(|p| p.width).unwrap_or(s.popup_width)
-                        } else {
-                            b.width
-                        };
-                        s.pinned_bounds = Some(Bounds { width, ..b });
-                        state.bounds_dirty.store(true, Ordering::SeqCst);
-                    }
+                let prev = s.pinned_bounds.clone();
+                // 紧凑模式下只记位置和高度，不覆盖正常宽度
+                let width = if s.compact {
+                    prev.as_ref().map(|p| p.width).unwrap_or(s.popup_width)
+                } else {
+                    b.width.round()
+                };
+                let height = if auto {
+                    prev.as_ref().map(|p| p.height).unwrap_or(s.popup_height)
+                } else {
+                    b.height.round()
+                };
+                s.pinned_bounds = Some(Bounds { width, height, ..b });
+                state.bounds_dirty.store(true, Ordering::SeqCst);
+            } else if matches!(event, WindowEvent::Resized(_)) {
+                // 弹出状态下拖边缘改大小：记为面板大小（设置页的宽度 / 高度）
+                let width = b.width.round().clamp(MIN_WIDTH, MAX_WIDTH);
+                let height = if auto { s.popup_height } else { b.height.round().clamp(MIN_HEIGHT, MAX_HEIGHT) };
+                if width != s.popup_width || height != s.popup_height {
+                    s.popup_width = width;
+                    s.popup_height = height;
+                    state.bounds_dirty.store(true, Ordering::SeqCst);
+                    drop(s);
+                    let _ = app.emit_to(LABEL, "popup-size-changed", PopupSize { width, height });
                 }
             }
         }

@@ -6,6 +6,12 @@ use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::{Path, PathBuf};
 
+/// 面板（展开时）的尺寸范围，逻辑像素。拖边缘改大小、设置页滑块都限制在这个范围内。
+pub const MIN_WIDTH: f64 = 480.0;
+pub const MAX_WIDTH: f64 = 1600.0;
+pub const MIN_HEIGHT: f64 = 320.0;
+pub const MAX_HEIGHT: f64 = 1200.0;
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Bounds {
@@ -35,6 +41,8 @@ pub struct Settings {
     pub pinned_bounds: Option<Bounds>,
     /// 钉住时的紧凑模式
     pub compact: bool,
+    /// 列表视图收起主区域（分类、列表、预览），只留搜索框和底栏
+    pub collapsed: bool,
     /// 钉住时的不透明度，0.6 ~ 1.0
     pub pinned_opacity: f64,
     /// `system` | `light` | `dark`
@@ -58,6 +66,7 @@ impl Default for Settings {
             last_popup: None,
             pinned_bounds: None,
             compact: false,
+            collapsed: false,
             pinned_opacity: 1.0,
             theme: "system".into(),
             font_size: 14,
@@ -70,8 +79,8 @@ impl Default for Settings {
 impl Settings {
     /// 把用户可能手改出来的非法值拉回合理范围。
     pub fn sanitize(&mut self) {
-        self.popup_width = self.popup_width.clamp(480.0, 1600.0);
-        self.popup_height = self.popup_height.clamp(320.0, 1200.0);
+        self.popup_width = self.popup_width.clamp(MIN_WIDTH, MAX_WIDTH);
+        self.popup_height = self.popup_height.clamp(MIN_HEIGHT, MAX_HEIGHT);
         self.pinned_opacity = self.pinned_opacity.clamp(0.6, 1.0);
         self.font_size = self.font_size.clamp(12, 18);
         if !matches!(self.popup_position.as_str(), "center" | "last") {

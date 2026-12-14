@@ -27,7 +27,7 @@ function copied(k: string | undefined) {
 /** 当前视图下「选中的条目」：收藏、复制等全局操作的对象 */
 function focusedEntryId(): string | undefined {
   if (app.view === 'detail' || app.view === 'origin') return app.detailId ?? undefined;
-  if (app.view === 'list') return app.current?.entry.id;
+  if (app.view === 'list') return app.suggestOpen || !app.collapsed ? app.active?.entry.id : undefined;
   return undefined;
 }
 
@@ -72,18 +72,12 @@ function handleGlobal(e: KeyboardEvent): boolean {
   return false;
 }
 
-/** 列表视图 */
+/** 列表视图。搜索框有字时键盘操作搜索下拉；没字时操作主区域（收起时主区域不可见，不响应） */
 function handleList(e: KeyboardEvent): boolean {
   const mod = modKey(e);
   const ctrl = e.ctrlKey && !e.metaKey && !e.altKey;
   const key = e.key;
-  if (key === 'ArrowDown' || (ctrl && (key === 'n' || key === 'j'))) return app.move(1), true;
-  if (key === 'ArrowUp' || (ctrl && (key === 'p' || key === 'k'))) return app.move(-1), true;
-  if (key === 'PageDown') return app.move(pageSize()), true;
-  if (key === 'PageUp') return app.move(-pageSize()), true;
-  if (key === 'Tab' && !mod && !e.altKey) return app.moveCategory(e.shiftKey ? -1 : 1), true;
-  if (key === 'Enter' && mod) return app.copyKeys().then(copied), true;
-  if (key === 'Enter' && plain(e)) return app.openDetail(), true;
+  if (mod && key.toLowerCase() === 'e' && !e.shiftKey && !e.altKey) return app.toggleCollapsed(), true;
   if (mod && key.toLowerCase() === 'm' && !e.shiftKey) {
     const cur = app.forcedMode ?? (app.output.mode === 'keys' ? 'keys' : 'keyword');
     app.forcedMode = cur === 'keys' ? 'keyword' : 'keys';
@@ -91,6 +85,35 @@ function handleList(e: KeyboardEvent): boolean {
     app.showToast(t('search.lockedTo', { mode: label, mod: app.isMac ? '⌘' : 'Ctrl' }));
     return true;
   }
+
+  const down = key === 'ArrowDown' || (ctrl && (key === 'n' || key === 'j'));
+  const up = key === 'ArrowUp' || (ctrl && (key === 'p' || key === 'k'));
+  const tab = key === 'Tab' && !mod && !e.altKey;
+
+  if (app.suggestOpen) {
+    if (down) return app.moveSuggest(1), true;
+    if (up) return app.moveSuggest(-1), true;
+    if (key === 'PageDown') return app.moveSuggest(pageSize('[data-suggest]')), true;
+    if (key === 'PageUp') return app.moveSuggest(-pageSize('[data-suggest]')), true;
+    if (tab) return app.cycleSuggest(e.shiftKey ? -1 : 1), true;
+  } else if (app.query.trim() && (down || up)) {
+    // 下拉被点掉了：↑↓ 重新展开（和浏览器地址栏一样）
+    app.suggestDismissed = false;
+    return true;
+  } else if (!app.collapsed) {
+    if (down) return app.move(1), true;
+    if (up) return app.move(-1), true;
+    if (key === 'PageDown') return app.move(pageSize('[data-results]')), true;
+    if (key === 'PageUp') return app.move(-pageSize('[data-results]')), true;
+    if (tab) return app.moveCategory(e.shiftKey ? -1 : 1), true;
+  } else if (down || up || tab || key === 'PageDown' || key === 'PageUp') {
+    return true;
+  }
+
+  // 收起且下拉没展开时，主区域看不见，Enter 不打开看不见的条目
+  const actionable = app.suggestOpen || !app.collapsed;
+  if (key === 'Enter' && mod) return actionable && app.copyKeys().then(copied), true;
+  if (key === 'Enter' && plain(e)) return actionable && app.openDetail(), true;
   // 焦点不在搜索框时（比如点了一下结果），直接打字也回到搜索框
   const input = document.querySelector<HTMLInputElement>('[data-search-input]');
   if (input && document.activeElement !== input && plain(e) && (key.length === 1 || key === 'Backspace')) input.focus();
@@ -98,8 +121,8 @@ function handleList(e: KeyboardEvent): boolean {
 }
 
 /** 结果列表一页有几行 */
-function pageSize(): number {
-  const box = document.querySelector<HTMLElement>('[data-results]');
+function pageSize(selector: string): number {
+  const box = document.querySelector<HTMLElement>(selector);
   const row = box?.querySelector<HTMLElement>('li');
   if (!box || !row || !row.offsetHeight) return 10;
   return Math.max(1, Math.floor(box.clientHeight / row.offsetHeight) - 1);
