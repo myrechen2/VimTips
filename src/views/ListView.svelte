@@ -1,5 +1,6 @@
 <script lang="ts">
-  // 列表视图：左栏分类、中栏结果、右栏预览。钉住后的紧凑模式隐藏左右栏。
+  // 列表视图（主区域）：左栏分类、中栏该分类下的条目、右栏预览。钉住后的紧凑模式隐藏左右栏。
+  // 搜索结果不在这里，在搜索框下方的下拉（components/SuggestList.svelte）。
   // 预览只放一句话说明、变体和一两个例子；字母由来等深度内容在详情 / 字母由来页。
   import { tick } from 'svelte';
   import { app, CUSTOM_CATEGORY, FIXED_CATEGORIES } from '../stores/app.svelte';
@@ -7,7 +8,6 @@
   import { t } from '../lib/i18n.svelte';
   import { fill } from '../lib/format';
   import Keys from '../components/Keys.svelte';
-  import ParseCard from '../components/ParseCard.svelte';
 
   const mod = $derived(app.isMac ? '⌘' : 'Ctrl');
   const fixed: readonly string[] = FIXED_CATEGORIES;
@@ -16,15 +16,14 @@
   const catDesc = (id: string) => app.bundle?.categories.find((c) => c.id === id)?.desc ?? '';
 
   const emptyText = $derived.by(() => {
-    if (app.query.trim()) return t('search.noResults');
     if (app.category === 'favorites') return t('search.favoritesEmpty', { mod });
     if (app.category === 'recent') return t('search.recentEmpty');
     return t('search.categoryEmpty');
   });
 
-  /** 「全部」且搜索框为空时，前几条是最近使用 */
+  /** 「全部」分类的前几条是最近使用 */
   const recentTop = $derived(
-    !app.query.trim() && app.category === 'all' && app.settings?.recentEnabled !== false ? new Set(app.recentTop) : new Set<string>(),
+    app.category === 'all' && app.settings?.recentEnabled !== false ? new Set(app.recentTop) : new Set<string>(),
   );
 
   $effect(() => {
@@ -61,7 +60,6 @@
   {/if}
 
   <div class="middle" data-results>
-    {#if app.query && app.output.parse}<ParseCard parse={app.output.parse} />{/if}
     <ul class="results">
       {#each app.results as r, i (r.entry.id)}
         <li class:selected={i === app.selected}>

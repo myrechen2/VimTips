@@ -34,7 +34,8 @@
     "lockedTo": "Locked to {{mode}} mode, {{mod}}+M to switch",
     "favoritesEmpty": "No favorites yet. Select a command and press {{mod}}+D.",
     "recentEmpty": "Commands you open or copy show up here.",
-    "categoryEmpty": "Nothing in this category yet."
+    "categoryEmpty": "Nothing in this category yet.",
+    "suggestions": "Search results"
   },
   "category": {
     "all": "All",
@@ -102,7 +103,9 @@
     "settingsToggle": "Enter / Space toggle",
     "originsAll": "a all letters",
     "favorite": "{{mod}}+D favorite",
-    "select": "j/k select"
+    "select": "j/k select",
+    "clear": "Esc clear",
+    "typeToSearch": "Type keywords or keys to search"
   },
   "settings": {
     "title": "Settings",
@@ -150,7 +153,7 @@
     },
     "width": "Panel width",
     "height": "Panel height",
-    "sizeHint": "Takes effect next time the panel opens",
+    "sizeHint": "Takes effect next time the panel opens; you can also drag the window edges",
     "on": "On",
     "off": "Off",
     "userEntriesHint": "Add entries to this file in the same format (ids start with user.), save it, then press Reload.",
@@ -174,7 +177,7 @@
     "formula": "Formula",
     "global": "Anywhere",
     "action": {
-      "search": "Type keywords or keys to search",
+      "search": "Type keywords or keys; results drop down below the search box",
       "move": "Move selection",
       "page": "Page up / down",
       "open": "Open details",
@@ -199,7 +202,8 @@
       "settings": "Settings",
       "help": "Keyboard help",
       "escape": "Step back: sub-page → list → clear search → hide panel",
-      "allOrigins": "All letter origins"
+      "allOrigins": "All letter origins",
+      "collapse": "Collapse / expand categories and list (remembered)"
     }
   },
   "welcome": {
@@ -213,7 +217,14 @@
   "ui": {
     "langShort": "EN",
     "langSwitch": "Switch language ({{mod}}+L)",
-    "pinTip": "Pinned ({{mod}}+T to unpin)"
+    "pinTip": "Pinned ({{mod}}+T to unpin)",
+    "back": "Back",
+    "backTip": "Back to the previous page (Esc)",
+    "collapse": "Collapse",
+    "expand": "Expand",
+    "collapseTip": "Collapse categories and list, keep only the search box ({{mod}}+E)",
+    "expandTip": "Expand categories and list ({{mod}}+E)",
+    "dragTip": "Drag here to move the window"
   },
   "tag": {
     "custom": "Custom",

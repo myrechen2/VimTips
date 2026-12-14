@@ -18,6 +18,9 @@ pub struct AppState {
     pub pinned: AtomicBool,
     /// 钉住时位置、大小有改动但还没写盘
     pub bounds_dirty: AtomicBool,
+    /// 收起状态下由前端决定的窗口高度（逻辑像素）；None 表示正常高度。
+    /// 这时高度跟着内容走，不记入面板大小。
+    pub auto_height: Mutex<Option<f64>>,
     pub hotkey: Mutex<HotkeyStatus>,
     /// 快捷键实测的截止时间
     pub test_deadline: Mutex<Option<Instant>>,

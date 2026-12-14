@@ -117,6 +117,12 @@ pub fn set_compact<R: Runtime>(app: AppHandle<R>, compact: bool) {
     window::set_compact(&app, compact);
 }
 
+/// 收起状态下按内容调整窗口高度；`height` 为空表示恢复正常高度。
+#[tauri::command]
+pub fn fit_height<R: Runtime>(app: AppHandle<R>, height: Option<f64>) {
+    window::fit_height(&app, height);
+}
+
 #[tauri::command]
 pub fn restore_previous_focus<R: Runtime>(app: AppHandle<R>) {
     window::restore_previous_focus(&app);

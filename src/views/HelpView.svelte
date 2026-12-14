@@ -16,6 +16,7 @@
         ['Tab / Shift+Tab', 'category'],
         [`${mod}+0 … ${mod}+9`, 'jumpCategory'],
         [`${mod}+M`, 'modeLock'],
+        [`${mod}+E`, 'collapse'],
       ],
     },
     {

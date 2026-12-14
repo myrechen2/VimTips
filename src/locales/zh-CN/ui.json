@@ -34,7 +34,8 @@
     "lockedTo": "已锁定为「{{mode}}」模式，{{mod}}+M 再切换",
     "favoritesEmpty": "还没有收藏。选中一条命令后按 {{mod}}+D 收藏。",
     "recentEmpty": "打开过详情或复制过按键的命令会出现在这里。",
-    "categoryEmpty": "这个分类还没有条目。"
+    "categoryEmpty": "这个分类还没有条目。",
+    "suggestions": "搜索结果"
   },
   "category": {
     "all": "全部",
@@ -102,7 +103,9 @@
     "settingsToggle": "Enter / 空格 切换",
     "originsAll": "a 全部字母",
     "favorite": "{{mod}}+D 收藏",
-    "select": "j/k 选择"
+    "select": "j/k 选择",
+    "clear": "Esc 清空",
+    "typeToSearch": "输入关键词或按键即可搜索"
   },
   "settings": {
     "title": "设置",
@@ -150,7 +153,7 @@
     },
     "width": "面板宽度",
     "height": "面板高度",
-    "sizeHint": "下次弹出时生效",
+    "sizeHint": "下次弹出时生效；也可以直接拖动窗口边缘调整",
     "on": "开",
     "off": "关",
     "userEntriesHint": "在这个文件里按同一格式添加条目（id 以 user. 开头），保存后按「重新加载」。",
@@ -174,7 +177,7 @@
     "formula": "组合公式",
     "global": "任何时候",
     "action": {
-      "search": "输入关键词或按键直接搜索",
+      "search": "输入关键词或按键，结果在搜索框下方弹出",
       "move": "上下选择",
       "page": "翻页",
       "open": "打开详情",
@@ -199,7 +202,8 @@
       "settings": "设置",
       "help": "快捷键帮助",
       "escape": "分层退出：子页面 → 列表 → 清空搜索框 → 隐藏面板",
-      "allOrigins": "所有字母的由来"
+      "allOrigins": "所有字母的由来",
+      "collapse": "收起 / 展开分类和列表（会记住）"
     }
   },
   "welcome": {
@@ -213,7 +217,14 @@
   "ui": {
     "langShort": "中",
     "langSwitch": "切换语言（{{mod}}+L）",
-    "pinTip": "已钉住（{{mod}}+T 取消）"
+    "pinTip": "已钉住（{{mod}}+T 取消）",
+    "back": "返回",
+    "backTip": "返回上一页（Esc）",
+    "collapse": "收起",
+    "expand": "展开",
+    "collapseTip": "收起分类和列表，只留搜索框（{{mod}}+E）",
+    "expandTip": "展开分类和列表（{{mod}}+E）",
+    "dragTip": "按住这里拖动窗口"
   },
   "tag": {
     "custom": "自定义",

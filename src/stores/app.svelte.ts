@@ -25,7 +25,12 @@ class AppStore {
   history = $state<View[]>([]);
   query = $state('');
   category = $state<string>('all');
+  /** 主区域（分类下的列表）的选中项 */
   selected = $state(0);
+  /** 搜索下拉的选中项 */
+  suggestIndex = $state(0);
+  /** 用户点了下拉以外的地方，暂时收起下拉；再打字、点搜索框或按 ↑↓ 时重新展开 */
+  suggestDismissed = $state(false);
   pinned = $state(false);
   forcedMode = $state<'keyword' | 'keys' | undefined>(undefined);
   /** 输入法组字中：Enter / ↑↓ / Esc 交给输入法 */
@@ -74,6 +79,9 @@ class AppStore {
   /** 钉住且开启紧凑模式时只显示搜索框和结果列表 */
   compact = $derived(this.pinned && !!this.settings?.compact);
 
+  /** 列表视图收起主区域，只留搜索框（和下拉）、底栏 */
+  collapsed = $derived(!!this.settings?.collapsed);
+
   hideAdvanced = $derived(this.settings ? !this.settings.showAdvanced : false);
 
   /** 左栏分类 id 列表（含固定项） */
@@ -94,7 +102,17 @@ class AppStore {
     });
   });
 
-  /** 中栏显示的结果：有查询时按分类过滤搜索结果；没查询时列出分类下的条目 */
+  /** 搜索下拉：搜索框有字时显示，与主区域的分类无关（收起、展开时行为一致） */
+  suggestOpen = $derived(this.view === 'list' && !!this.query.trim() && !this.suggestDismissed);
+
+  /** 下拉里的结果：全部分类，最多 50 条 */
+  suggestions = $derived.by<SearchResult[]>(() => (this.query.trim() ? this.output.results.slice(0, 50) : []));
+
+  currentSuggestion = $derived.by<SearchResult | undefined>(() =>
+    this.suggestions.length ? this.suggestions[Math.max(0, Math.min(this.suggestIndex, this.suggestions.length - 1))] : undefined,
+  );
+
+  /** 主区域中栏：当前分类下的条目，不受搜索框影响（搜索结果在下拉里） */
   results = $derived.by<SearchResult[]>(() => {
     const b = this.bundle;
     if (!b) return [];
@@ -113,8 +131,6 @@ class AppStore {
           return e.categories.includes(this.category);
       }
     };
-    if (this.query.trim()) return this.output.results.filter((r) => inCategory(r.entry));
-
     const byId = this.entryMap;
     const visible = (e: Entry | undefined): e is Entry => !!e && !(this.hideAdvanced && e.level === 'advanced');
     const wrap = (e: Entry): SearchResult => ({ entry: e, score: 0, via: 'keyword' });
@@ -133,6 +149,9 @@ class AppStore {
   current = $derived.by<SearchResult | undefined>(() =>
     this.results.length ? this.results[Math.max(0, Math.min(this.selected, this.results.length - 1))] : undefined,
   );
+
+  /** 列表视图里键盘操作的对象：下拉展开时是下拉的选中项，否则是主区域的选中项 */
+  active = $derived.by<SearchResult | undefined>(() => (this.suggestOpen ? this.currentSuggestion : this.current));
 
   /** 详情页正在看的条目 */
   detail = $derived.by<Entry | undefined>(() => (this.detailId ? this.entryMap.get(this.detailId) : undefined));
@@ -171,6 +190,10 @@ class AppStore {
     });
     on('autostart-changed', (v) => {
       if (this.boot) this.boot.autostart = v;
+    });
+    on('popup-size-changed', ({ width, height }) => {
+      // 拖边缘改了大小：只更新本地副本（后端已记下），设置页滑块跟着变
+      if (this.settings) this.settings = { ...this.settings, popupWidth: width, popupHeight: height };
     });
     on('open-view', (v) => this.open(v === 'about' ? 'help' : 'settings'));
     this.ready = true;
@@ -238,6 +261,11 @@ class AppStore {
     this.pinned = next;
   }
 
+  /** 收起 / 展开主区域（分类、列表、预览），记在设置里 */
+  async toggleCollapsed() {
+    await this.saveSettings({ collapsed: !this.collapsed });
+  }
+
   async setCompact(compact: boolean) {
     await this.saveSettings({ compact });
     await backend.setCompact(compact);
@@ -288,7 +316,22 @@ class AppStore {
   setQuery(q: string) {
     if (!q.trim() && this.query.trim()) this.refreshRecentTop();
     this.query = q;
-    this.selected = 0;
+    this.suggestIndex = 0;
+    this.suggestDismissed = false;
+  }
+
+  /** 下拉里上下移动 */
+  moveSuggest(delta: number) {
+    const n = this.suggestions.length;
+    if (!n) return;
+    this.suggestIndex = Math.max(0, Math.min(n - 1, this.suggestIndex + delta));
+  }
+
+  /** 下拉里 Tab 循环移动 */
+  cycleSuggest(delta: number) {
+    const n = this.suggestions.length;
+    if (!n) return;
+    this.suggestIndex = (this.suggestIndex + delta + n) % n;
   }
 
   refreshRecentTop() {
@@ -327,9 +370,10 @@ class AppStore {
   // ---------- 详情 ----------
 
   openDetail(id?: string) {
-    const target = id ?? this.current?.entry.id;
+    const target = id ?? this.active?.entry.id;
     if (!target || !this.entryMap.has(target)) return;
-    if (this.view === 'list') this.detailList = this.results.map((r) => r.entry.id);
+    // n / p 按打开时所在列表（下拉或主区域）的顺序走
+    if (this.view === 'list') this.detailList = (this.suggestOpen ? this.suggestions : this.results).map((r) => r.entry.id);
     else if (!this.detailList.includes(target)) this.detailList = [];
     this.detailId = target;
     this.relatedFocus = -1;
@@ -348,6 +392,8 @@ class AppStore {
 
   /** 回到列表时，选中刚才看的那一条 */
   private syncSelection() {
+    const s = this.suggestions.findIndex((r) => r.entry.id === this.detailId);
+    if (s >= 0) this.suggestIndex = s;
     const i = this.results.findIndex((r) => r.entry.id === this.detailId);
     if (i >= 0) this.selected = i;
   }
@@ -414,7 +460,7 @@ class AppStore {
   }
 
   async copyKeys(result?: SearchResult): Promise<string | undefined> {
-    const r = result ?? this.current;
+    const r = result ?? this.active;
     if (!r) return;
     const keys = this.keysToCopy(r);
     try {
