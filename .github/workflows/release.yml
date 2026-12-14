@@ -1,0 +1,69 @@
+# 发布：推送版本标签（如 v0.1.0）时，在 GitHub 的 Windows / macOS 机器上构建安装包并附到 Release。
+# 不签名、不公证（个人使用）。macOS 打包时做临时（ad-hoc）签名，见 tauri.conf.json 的 signingIdentity: "-"。
+#
+# 发版步骤：
+#   1. 把 package.json、src-tauri/Cargo.toml、src-tauri/tauri.conf.json 里的 version 改成同一个版本号
+#   2. git tag v0.1.0 && git push origin v0.1.0
+# 也可以在 Actions 页面手动运行（workflow_dispatch），此时生成草稿 Release。
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: --target aarch64-apple-darwin
+            label: macOS Apple 芯片
+          - platform: macos-latest
+            args: --target x86_64-apple-darwin
+            label: macOS Intel
+          - platform: windows-latest
+            args: ''
+            label: Windows x64
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: './src-tauri -> target'
+
+      - run: npm ci
+
+      - uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: v__VERSION__
+          releaseName: VimTips v__VERSION__
+          releaseBody: |
+            下载对应系统的安装包：
+            - Windows：`VimTips_*_x64-setup.exe`
+            - macOS Apple 芯片（M1 及以后）：`VimTips_*_aarch64.dmg`
+            - macOS Intel：`VimTips_*_x64.dmg`
+
+            安装包没有签名。macOS 首次打开被拦时，到「系统设置 → 隐私与安全性」点「仍要打开」；
+            Windows 出现 SmartScreen 时点「更多信息 → 仍要运行」。详见 README「从 GitHub 下载安装」。
+          releaseDraft: ${{ github.event_name == 'workflow_dispatch' }}
+          prerelease: false
+          args: ${{ matrix.args }}

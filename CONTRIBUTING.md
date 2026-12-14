@@ -18,6 +18,8 @@ npm test               # Vitest：搜索、解析、内容包
 cd src-tauri && cargo check && cargo test   # Rust
 ```
 
+每个 PR 也会在 GitHub Actions 上自动跑同样的检查（`.github/workflows/ci.yml`）。
+
 在 Linux 上做 `cargo check` 需要先装 WebKitGTK 等依赖（见 Tauri 文档的 Linux 前置条件）；只改前端或内容的模块可以跳过 Rust 检查。
 
 ## 内容编写约定（模块 B）
