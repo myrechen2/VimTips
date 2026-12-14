@@ -125,25 +125,39 @@ pub fn set_pinned<R: Runtime>(app: &AppHandle<R>, pinned: bool) {
     if was == pinned {
         return;
     }
+    // 钉住 / 解除钉住都不移动窗口：用户在哪里切换，窗口就留在哪里。
+    // 只有紧凑模式（钉住时宽 420）需要改宽度，改宽度时左上角不动。
+    let compact = state.settings.lock().unwrap().compact;
+    let cur = logical_bounds(&w);
     if pinned {
-        let (bounds, compact, popup_h) = {
-            let s = state.settings.lock().unwrap();
-            (s.pinned_bounds.clone(), s.compact, s.popup_height)
-        };
-        if let Some(b) = bounds {
-            let width = if compact { COMPACT_WIDTH } else { b.width };
-            resize(app, &w, LogicalSize::new(width, target_height(app, b.height)).into());
-            if on_screen(app, &b) {
-                let _ = w.set_position(tauri::LogicalPosition::new(b.x, b.y));
+        if compact {
+            if let Some(b) = &cur {
+                resize(app, &w, LogicalSize::new(COMPACT_WIDTH, b.height).into());
             }
-        } else if compact {
-            resize(app, &w, LogicalSize::new(COMPACT_WIDTH, target_height(app, popup_h)).into());
         } else {
             apply_constraints(app, &w);
         }
+        // 钉住时的位置 / 大小从当前窗口开始记
+        if let Some(b) = logical_bounds(&w) {
+            let auto = state.auto_height.lock().unwrap().is_some();
+            let mut s = state.settings.lock().unwrap();
+            let height = if auto { s.pinned_bounds.as_ref().map(|p| p.height).unwrap_or(s.popup_height) } else { b.height };
+            let width = if compact { s.pinned_bounds.as_ref().map(|p| p.width).unwrap_or(s.popup_width) } else { b.width };
+            s.pinned_bounds = Some(Bounds { width, height, ..b });
+            state.bounds_dirty.store(true, Ordering::SeqCst);
+        }
     } else {
+        if let Some(b) = &cur {
+            if compact {
+                let popup_w = state.settings.lock().unwrap().popup_width;
+                resize(app, &w, LogicalSize::new(popup_w, b.height).into());
+            } else {
+                apply_constraints(app, &w);
+            }
+        }
+        // 记下当前位置：「弹出位置」为「上次位置」时下次就在这里弹出
+        remember_popup_position(app, &w);
         persist_bounds(app);
-        position_popup(app, &w);
     }
     platform::configure_panel(&w);
     let _ = app.emit_to(LABEL, "pinned-changed", pinned);
@@ -218,10 +232,17 @@ pub fn apply_constraints<R: Runtime>(app: &AppHandle<R>, w: &WebviewWindow<R>) {
 }
 
 /// 改窗口大小：先去掉大小限制（否则从收起切到展开时会被旧限制卡住），改完再按当前状态加回。
+///
+/// 改完把左上角放回原处：macOS 的 setContentSize 固定的是左下角，
+/// 不放回的话高度一变（收起 / 展开、钉住切换）窗口顶部就会上下跳。
 fn resize<R: Runtime>(app: &AppHandle<R>, w: &WebviewWindow<R>, size: Size) {
+    let pos = w.outer_position().ok();
     let _ = w.set_min_size(None::<Size>);
     let _ = w.set_max_size(None::<Size>);
     let _ = w.set_size(size);
+    if let Some(p) = pos {
+        let _ = w.set_position(p);
+    }
     apply_constraints(app, w);
 }
 
