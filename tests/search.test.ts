@@ -24,8 +24,11 @@ describe('search 入口', () => {
     expect(r.variantId).toBe('count');
   });
   it('多条命令：整体精确匹配在前，每条命令的匹配在后', () => {
-    const ids = search('ggdG', ctx()).results.map((r) => r.entry.id);
-    expect(ids.slice(0, 2)).toEqual(['delete.all', 'delete.to-file-end']);
+    // 只断言来源和分数，不依赖内容里有没有 gg 等其他条目
+    const results = search('ggdG', ctx()).results;
+    expect(results[0].entry.id).toBe('delete.all');
+    expect(results[0].score).toBe(100);
+    expect(results.find((r) => r.entry.id === 'delete.to-file-end')?.score).toBe(80);
   });
   it('命令行输入', () => {
     const out = search(':%s/foo/bar/gc', ctx());
