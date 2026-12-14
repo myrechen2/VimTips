@@ -1,5 +1,7 @@
 {
-  "language": { "name": "English" },
+  "language": {
+    "name": "English"
+  },
   "tray": {
     "showWithHotkey": "Show panel ({{hotkey}})",
     "showNoHotkey": "Show panel",
@@ -25,16 +27,21 @@
     "modeKeyword": "Keyword",
     "modeKeys": "Keys",
     "modeBoth": "Keyword + keys",
-    "forced": "(locked, Mod+M to switch)",
+    "forced": "Locked, {{mod}}+M to switch",
     "noResults": "No matching commands",
     "parseTitle": "Key breakdown",
-    "unknown": "not recognized"
+    "unknown": "not recognized",
+    "lockedTo": "Locked to {{mode}} mode, {{mod}}+M to switch",
+    "favoritesEmpty": "No favorites yet. Select a command and press {{mod}}+D.",
+    "recentEmpty": "Commands you open or copy show up here.",
+    "categoryEmpty": "Nothing in this category yet."
   },
   "category": {
     "all": "All",
     "favorites": "Favorites",
     "recent": "Recent",
-    "formula": "The formula"
+    "formula": "The formula",
+    "custom": "Custom"
   },
   "modeTag": {
     "normal": "Normal",
@@ -44,11 +51,16 @@
     "visual-block": "V-Block",
     "cmdline": "Cmdline"
   },
-  "level": { "basic": "Basic", "common": "Common", "advanced": "Advanced" },
+  "level": {
+    "basic": "Basic",
+    "common": "Common",
+    "advanced": "Advanced"
+  },
   "preview": {
     "variants": "Variants",
     "examples": "Examples",
-    "empty": "Select a command to see what it does"
+    "empty": "Select a command to see what it does",
+    "more": "Enter for full details"
   },
   "detail": {
     "variants": "All forms",
@@ -60,7 +72,11 @@
     "mnemonic": "Mnemonic",
     "pitfalls": "Common pitfalls",
     "related": "Related",
-    "details": "Details"
+    "details": "Details",
+    "originHint": "Where the letters come from: {{keys}}",
+    "originOpen": "press o",
+    "relatedHint": "Tab to select, Enter to open",
+    "favorited": "Favorite"
   },
   "status": {
     "move": "↑↓ select",
@@ -75,7 +91,18 @@
     "pinned": "Pinned",
     "copied": "Copied {{keys}}",
     "favorited": "Added to favorites",
-    "unfavorited": "Removed from favorites"
+    "unfavorited": "Removed from favorites",
+    "origin": "o letter origins",
+    "related": "Tab related",
+    "search": "/ search",
+    "gridMove": "hjkl move",
+    "gridOpen": "Enter open",
+    "settingsMove": "↑↓ select",
+    "settingsAdjust": "←→ adjust",
+    "settingsToggle": "Enter / Space toggle",
+    "originsAll": "a all letters",
+    "favorite": "{{mod}}+D favorite",
+    "select": "j/k select"
   },
   "settings": {
     "title": "Settings",
@@ -115,13 +142,65 @@
     "openUserEntries": "Open custom file",
     "reloadUserEntries": "Reload",
     "userEntriesLoaded": "Loaded {{count}} custom entries",
-    "userEntriesError": "Line {{line}}: {{message}}"
+    "userEntriesError": "Line {{line}}: {{message}}",
+    "section": {
+      "general": "General",
+      "appearance": "Appearance",
+      "data": "Data"
+    },
+    "width": "Panel width",
+    "height": "Panel height",
+    "sizeHint": "Takes effect next time the panel opens",
+    "on": "On",
+    "off": "Off",
+    "userEntriesHint": "Add entries to this file in the same format (ids start with user.), save it, then press Reload.",
+    "userEntriesNone": "No custom entries yet",
+    "userEntriesErrors": "{{count}} error(s); broken entries were skipped and built-in content still works:",
+    "userEntriesPath": "File: {{path}}",
+    "reloaded": "Reloaded",
+    "cleared": "Recent list cleared",
+    "run": "Run",
+    "hotkeyHint": "Many Windows programs use Alt+V for their View menu; once registered, Alt+V in those programs goes to VimTips instead. Vim in a terminal is not affected.",
+    "userEntriesFailed": "Custom entries: {{count}} error(s), see Settings"
   },
   "help": {
     "title": "Keyboard shortcuts",
     "about": "About",
     "version": "Version {{version}}",
-    "dataDir": "Data folder: {{dir}}"
+    "dataDir": "Data folder: {{dir}}",
+    "list": "List",
+    "detail": "Details",
+    "origin": "Letter origins",
+    "formula": "Formula",
+    "global": "Anywhere",
+    "action": {
+      "search": "Type keywords or keys to search",
+      "move": "Move selection",
+      "page": "Page up / down",
+      "open": "Open details",
+      "copy": "Copy the selected command's keys",
+      "category": "Switch category",
+      "jumpCategory": "Jump to category n (0 is All)",
+      "modeLock": "Lock search mode (keywords / keys)",
+      "scroll": "Scroll",
+      "back": "Go back",
+      "nextPrev": "Next / previous result",
+      "related": "Cycle related commands, Enter to open",
+      "yank": "Copy keys",
+      "origin": "Letter origins and mnemonics",
+      "toSearch": "Back to the search box",
+      "gridMove": "Move in the matrix",
+      "gridOpen": "Open the command (or parse the keys if there is no entry)",
+      "formula": "Command formula",
+      "origins": "Letter origins index",
+      "favorite": "Favorite / unfavorite",
+      "pin": "Pin / unpin (pinned panel stays when you switch away)",
+      "lang": "Switch language",
+      "settings": "Settings",
+      "help": "Keyboard help",
+      "escape": "Step back: sub-page → list → clear search → hide panel",
+      "allOrigins": "All letter origins"
+    }
   },
   "welcome": {
     "title": "VimTips is running in the background",
@@ -130,5 +209,30 @@
     "autostartQuestion": "Start VimTips automatically at login?",
     "yes": "Yes (Y)",
     "no": "Not now (N)"
+  },
+  "ui": {
+    "langShort": "EN",
+    "langSwitch": "Switch language ({{mod}}+L)",
+    "pinTip": "Pinned ({{mod}}+T to unpin)"
+  },
+  "tag": {
+    "custom": "Custom",
+    "recent": "Recent"
+  },
+  "origin": {
+    "title": "Letter origins and mnemonics",
+    "legend": "\"Etymology\" is a documented origin; \"Mnemonic\" is only a memory aid, not the real history.",
+    "none": "No letter origin notes for this command yet.",
+    "indexHint": "Press a to see all letters"
+  },
+  "origins": {
+    "title": "Letter origins index",
+    "empty": "No letter origin notes yet.",
+    "from": "From"
+  },
+  "formula": {
+    "matrixTitle": "Operator × range",
+    "hint": "Arrow keys or hjkl move between cells, Enter opens the command; combinations without an entry go to key parsing.",
+    "noEntry": "Enter to parse"
   }
 }

@@ -1,27 +1,40 @@
 // 键盘分发：所有快捷键在这里集中处理（方案文档「快捷键表」）。
 // Mod 在 Windows 上是 Ctrl，在 macOS 上是 ⌘。
+// 顺序：输入法组字 → 已被控件处理（defaultPrevented）→ 全局键 → 当前视图的键。
 import { app } from '../stores/app.svelte';
 import { favorites } from '../stores/userdata.svelte';
 import { t } from '../lib/i18n.svelte';
 import { isComposing } from './ime';
+import { gridMoveFromKey, moveInGrid, moveInList } from './grid';
+import { originIndex } from '../stores/origins';
 
 export function modKey(e: KeyboardEvent): boolean {
   return app.isMac ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey;
 }
+
+/** 没有任何修饰键（Shift 除外） */
+const plain = (e: KeyboardEvent) => !e.ctrlKey && !e.metaKey && !e.altKey;
 
 function stop(e: KeyboardEvent) {
   e.preventDefault();
   e.stopPropagation();
 }
 
+function copied(k: string | undefined) {
+  if (k) app.showToast(t('status.copied', { keys: k }));
+}
+
+/** 当前视图下「选中的条目」：收藏、复制等全局操作的对象 */
+function focusedEntryId(): string | undefined {
+  if (app.view === 'detail' || app.view === 'origin') return app.detailId ?? undefined;
+  if (app.view === 'list') return app.current?.entry.id;
+  return undefined;
+}
+
 /** 全局键（所有视图）。返回 true 表示已处理 */
 function handleGlobal(e: KeyboardEvent): boolean {
-  const mod = modKey(e);
-  if (e.key === 'F1') {
-    app.view = app.view === 'help' ? 'list' : 'help';
-    return true;
-  }
-  if (mod && !e.shiftKey && !e.altKey) {
+  if (e.key === 'F1') return app.toggleView('help'), true;
+  if (modKey(e) && !e.shiftKey && !e.altKey) {
     switch (e.key.toLowerCase()) {
       case 't':
         app.togglePinned();
@@ -30,10 +43,23 @@ function handleGlobal(e: KeyboardEvent): boolean {
         app.toggleLocale();
         return true;
       case ',':
-        app.view = 'settings';
+        app.toggleView('settings');
         return true;
+      case 'g':
+        app.toggleView('formula');
+        return true;
+      case 'o':
+        app.toggleView('origins');
+        return true;
+      case '0': case '1': case '2': case '3': case '4':
+      case '5': case '6': case '7': case '8': case '9': {
+        // 直接跳到第 n 个分类（任何视图都可用，回到列表）
+        const id = app.categoryIds[Number(e.key)];
+        if (id) app.setCategory(id);
+        return true;
+      }
       case 'd': {
-        const id = app.view === 'detail' ? app.detailId : app.current?.entry.id;
+        const id = focusedEntryId();
         if (id) app.showToast(t(favorites.toggle(id) ? 'status.favorited' : 'status.unfavorited'));
         return true;
       }
@@ -46,60 +72,236 @@ function handleGlobal(e: KeyboardEvent): boolean {
   return false;
 }
 
+/** 列表视图 */
 function handleList(e: KeyboardEvent): boolean {
   const mod = modKey(e);
-  const ctrl = e.ctrlKey && !e.metaKey;
+  const ctrl = e.ctrlKey && !e.metaKey && !e.altKey;
   const key = e.key;
   if (key === 'ArrowDown' || (ctrl && (key === 'n' || key === 'j'))) return app.move(1), true;
   if (key === 'ArrowUp' || (ctrl && (key === 'p' || key === 'k'))) return app.move(-1), true;
-  if (key === 'PageDown') return app.move(10), true;
-  if (key === 'PageUp') return app.move(-10), true;
-  if (key === 'Tab') return app.moveCategory(e.shiftKey ? -1 : 1), true;
-  if (key === 'Enter' && mod) {
-    app.copyKeys().then((k) => k && app.showToast(t('status.copied', { keys: k })));
-    return true;
-  }
-  if (key === 'Enter') return app.openDetail(), true;
-  if (mod && /^[0-9]$/.test(key)) {
-    const id = app.categoryIds[Number(key)];
-    if (id) app.setCategory(id);
-    return true;
-  }
-  if (mod && key.toLowerCase() === 'g') return (app.view = 'formula'), true;
-  if (mod && key.toLowerCase() === 'm') {
+  if (key === 'PageDown') return app.move(pageSize()), true;
+  if (key === 'PageUp') return app.move(-pageSize()), true;
+  if (key === 'Tab' && !mod && !e.altKey) return app.moveCategory(e.shiftKey ? -1 : 1), true;
+  if (key === 'Enter' && mod) return app.copyKeys().then(copied), true;
+  if (key === 'Enter' && plain(e)) return app.openDetail(), true;
+  if (mod && key.toLowerCase() === 'm' && !e.shiftKey) {
     const cur = app.forcedMode ?? (app.output.mode === 'keys' ? 'keys' : 'keyword');
     app.forcedMode = cur === 'keys' ? 'keyword' : 'keys';
+    const label = t(app.forcedMode === 'keys' ? 'search.modeKeys' : 'search.modeKeyword');
+    app.showToast(t('search.lockedTo', { mode: label, mod: app.isMac ? '⌘' : 'Ctrl' }));
+    return true;
+  }
+  // 焦点不在搜索框时（比如点了一下结果），直接打字也回到搜索框
+  const input = document.querySelector<HTMLInputElement>('[data-search-input]');
+  if (input && document.activeElement !== input && plain(e) && (key.length === 1 || key === 'Backspace')) input.focus();
+  return false;
+}
+
+/** 结果列表一页有几行 */
+function pageSize(): number {
+  const box = document.querySelector<HTMLElement>('[data-results]');
+  const row = box?.querySelector<HTMLElement>('li');
+  if (!box || !row || !row.offsetHeight) return 10;
+  return Math.max(1, Math.floor(box.clientHeight / row.offsetHeight) - 1);
+}
+
+/** 可滚动视图通用：j/k ↑↓ 滚动，空格 / PageDown 翻页，g / G 到顶 / 到底 */
+function handleScroll(e: KeyboardEvent): boolean {
+  const el = document.querySelector<HTMLElement>('[data-scroll]');
+  if (!el || !plain(e)) return false;
+  const line = 48;
+  const page = Math.max(line, el.clientHeight - line);
+  switch (e.key) {
+    case 'j':
+    case 'ArrowDown':
+      el.scrollBy({ top: line });
+      return true;
+    case 'k':
+    case 'ArrowUp':
+      el.scrollBy({ top: -line });
+      return true;
+    case ' ':
+    case 'PageDown':
+      el.scrollBy({ top: e.shiftKey ? -page : page });
+      return true;
+    case 'PageUp':
+      el.scrollBy({ top: -page });
+      return true;
+    case 'g':
+    case 'Home':
+      el.scrollTo({ top: 0 });
+      return true;
+    case 'G':
+    case 'End':
+      el.scrollTo({ top: el.scrollHeight });
+      return true;
+  }
+  return false;
+}
+
+/** 返回上一层：h / Backspace（Esc 在全局处理） */
+function isBackKey(e: KeyboardEvent) {
+  return plain(e) && (e.key === 'h' || e.key === 'Backspace' || e.key === 'ArrowLeft');
+}
+
+/** `/`：回到列表并聚焦搜索框 */
+function isSearchKey(e: KeyboardEvent) {
+  return plain(e) && e.key === '/';
+}
+
+function gotoSearch() {
+  app.toList();
+  requestAnimationFrame(() => window.dispatchEvent(new CustomEvent('vimtips:focus-search')));
+}
+
+function hasTextSelection() {
+  return !!window.getSelection()?.toString();
+}
+
+/** 详情视图 */
+function handleDetail(e: KeyboardEvent): boolean {
+  const key = e.key;
+  const entry = app.detail;
+  if (key === 'Tab' && !modKey(e) && !e.altKey) return app.cycleRelated(e.shiftKey ? -1 : 1), true;
+  if (key === 'Enter' && plain(e)) {
+    if (app.relatedFocus >= 0) app.openFocusedRelated();
+    return true;
+  }
+  if (isBackKey(e)) return app.back(), true;
+  if (isSearchKey(e)) return gotoSearch(), true;
+  if (plain(e) && (key === 'n' || key === 'p')) return app.stepDetail(key === 'n' ? 1 : -1), true;
+  if (plain(e) && key === 'o') return app.open('origin'), true;
+  if ((plain(e) && key === 'y') || (modKey(e) && key.toLowerCase() === 'c' && !hasTextSelection())) {
+    if (entry) app.copyKeys({ entry, score: 0, via: 'keyword' }).then(copied);
+    return true;
+  }
+  return handleScroll(e);
+}
+
+/** 单条命令的字母由来页 */
+function handleOrigin(e: KeyboardEvent): boolean {
+  if (isBackKey(e)) return app.back(), true;
+  if (isSearchKey(e)) return gotoSearch(), true;
+  if (plain(e) && e.key === 'a') return app.open('origins'), true;
+  return handleScroll(e);
+}
+
+/** 字母由来索引：所有命令的字母由来，j/k 选择，Enter 打开对应命令 */
+function handleOrigins(e: KeyboardEvent): boolean {
+  if (!app.bundle) return false;
+  const list = originIndex(app.bundle);
+  const n = list.length;
+  if (isBackKey(e)) return app.back(), true;
+  if (isSearchKey(e)) return gotoSearch(), true;
+  if (!plain(e)) return false;
+  const k = e.key;
+  if (k === 'j' || k === 'ArrowDown') return (app.originsSelected = moveInList(app.originsSelected, 1, n)), true;
+  if (k === 'k' || k === 'ArrowUp') return (app.originsSelected = moveInList(app.originsSelected, -1, n)), true;
+  if (k === 'PageDown' || k === ' ') return (app.originsSelected = moveInList(app.originsSelected, 10, n)), true;
+  if (k === 'PageUp') return (app.originsSelected = moveInList(app.originsSelected, -10, n)), true;
+  if (k === 'g' || k === 'Home') return (app.originsSelected = 0), true;
+  if (k === 'G' || k === 'End') return (app.originsSelected = Math.max(0, n - 1)), true;
+  if (k === 'Enter') {
+    const item = list[app.originsSelected];
+    if (item) app.openDetail(item.entryId);
     return true;
   }
   return false;
 }
 
-function handleDetail(e: KeyboardEvent): boolean {
-  const key = e.key;
-  const scroller = document.querySelector<HTMLElement>('[data-detail-scroll]');
-  if (key === 'j' || key === 'ArrowDown') return scroller?.scrollBy({ top: 60 }), true;
-  if (key === 'k' || key === 'ArrowUp') return scroller?.scrollBy({ top: -60 }), true;
-  if (key === 'h' || key === 'Backspace') return (app.view = 'list'), true;
-  if (key === 'n' || key === 'p') {
-    app.move(key === 'n' ? 1 : -1);
-    if (app.current) app.openDetail(app.current.entry.id);
+/** 组合公式矩阵：方向键 / hjkl 移动，Enter 打开对应条目 */
+function handleFormula(e: KeyboardEvent, cols: number, rows: number): boolean {
+  if (isSearchKey(e)) return gotoSearch(), true;
+  if (plain(e) && e.key === 'Backspace') return app.back(), true;
+  const mv = gridMoveFromKey(e);
+  if (mv) {
+    const p = moveInGrid({ row: app.formulaRow, col: app.formulaCol }, mv, rows, cols);
+    app.formulaRow = p.row;
+    app.formulaCol = p.col;
     return true;
   }
-  if (key === 'y' || (modKey(e) && key.toLowerCase() === 'c')) {
-    const entry = app.entry(app.detailId);
-    if (entry) app.copyKeys({ entry, score: 0, via: 'keyword' }).then((k) => k && app.showToast(t('status.copied', { keys: k })));
+  if (e.key === 'Enter' && plain(e)) {
+    if (app.openFormulaCell() === 'search') gotoSearch();
     return true;
   }
-  // Tab / Enter 在相关条目间切换并打开：交给按钮的默认焦点行为
   return false;
+}
+
+/** 设置页：↑↓ / j k 在设置项之间移动；←→、Enter、空格由每一行自己处理 */
+function handleSettings(e: KeyboardEvent): boolean {
+  if (!plain(e)) return false;
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-setting-row]')];
+  if (!rows.length) return false;
+  const cur = rows.findIndex((r) => r.contains(document.activeElement));
+  const go = (i: number) => {
+    const row = rows[Math.max(0, Math.min(rows.length - 1, i))];
+    const target = row.hasAttribute('data-focus-inner') ? (row.querySelector<HTMLElement>('button, input, [tabindex]') ?? row) : row;
+    target.focus();
+    target.scrollIntoView({ block: 'nearest' });
+  };
+  switch (e.key) {
+    case 'ArrowDown':
+    case 'j':
+      go(cur + 1);
+      return true;
+    case 'ArrowUp':
+    case 'k':
+      go(cur < 0 ? 0 : cur - 1);
+      return true;
+    case 'Home':
+    case 'g':
+      go(0);
+      return true;
+    case 'End':
+    case 'G':
+      go(rows.length - 1);
+      return true;
+    case 'Backspace':
+      app.back();
+      return true;
+  }
+  return false;
+}
+
+/** 帮助页 */
+function handleHelp(e: KeyboardEvent): boolean {
+  if (isBackKey(e)) return app.back(), true;
+  return handleScroll(e);
 }
 
 export function onKeydown(e: KeyboardEvent) {
   if (isComposing(e)) return;
-  // 设置页里的快捷键录入框自己处理按键
-  if ((e.target as HTMLElement | null)?.closest?.('[data-hotkey-recorder]')) return;
+  // 控件已经处理过的键（设置项的 ←→ / Enter、快捷键录入框）
+  if (e.defaultPrevented) return;
+  // 快捷键录入中：所有按键交给录入框
+  if ((e.target as HTMLElement | null)?.closest?.('[data-hotkey-recorder].recording')) return;
   let handled = handleGlobal(e);
-  if (!handled && app.view === 'list') handled = handleList(e);
-  else if (!handled && app.view === 'detail') handled = handleDetail(e);
+  if (!handled) {
+    switch (app.view) {
+      case 'list':
+        handled = handleList(e);
+        break;
+      case 'detail':
+        handled = handleDetail(e);
+        break;
+      case 'origin':
+        handled = handleOrigin(e);
+        break;
+      case 'origins':
+        handled = handleOrigins(e);
+        break;
+      case 'formula': {
+        const m = app.bundle?.formula.matrix;
+        handled = m ? handleFormula(e, m.ranges.length, m.operators.length) : false;
+        break;
+      }
+      case 'settings':
+        handled = handleSettings(e);
+        break;
+      case 'help':
+        handled = handleHelp(e);
+        break;
+    }
+  }
   if (handled) stop(e);
 }

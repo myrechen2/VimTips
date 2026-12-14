@@ -83,11 +83,14 @@ cd src-tauri && cargo test
 |---|---|
 | 直接输入 | 搜索：中文 / 英文关键词，或按键如 `dG`、`3yy`、`:%s/a/b/g` |
 | ↑ ↓ / Ctrl+P Ctrl+N / Ctrl+K Ctrl+J | 上下选择 |
-| Enter | 打开详情（Esc、h 或 Backspace 返回） |
+| Enter | 打开详情（Esc、h 或 Backspace 返回；详情里 j/k 滚动、n/p 上一条/下一条、Tab 选相关条目、y 复制） |
+| o（详情里） | 字母由来与记忆法（单独一页，区分「词源」和「记忆法」）；再按 a 看所有字母 |
+| / （详情、公式里） | 回到搜索框 |
 | Mod+Enter | 复制选中条目的按键 |
 | Tab / Shift+Tab | 切换分类 |
 | Mod+0 … Mod+9 | 跳到第 n 个分类 |
-| Mod+G | 组合公式 |
+| Mod+G | 组合公式（hjkl / 方向键选格子，Enter 打开对应命令） |
+| Mod+O | 字母由来索引 |
 | Mod+M | 锁定搜索模式（关键词 / 按键） |
 | Mod+D | 收藏 / 取消收藏 |
 | Mod+T | 钉住 / 取消钉住（钉住后切走不隐藏） |
