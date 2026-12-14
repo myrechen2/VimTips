@@ -199,7 +199,7 @@
         <kbd class="big">{current}</kbd>
         <div class="ptitle">
           <strong>{info.label}</strong>
-          <span class="cat">{t(`keymap.cat.${func.cat}`)}</span>
+          {#if t(`keymap.cat.${func.cat}`) !== info.label}<span class="cat">{t(`keymap.cat.${func.cat}`)}</span>{/if}
           {#if shiftOf}<small class="muted">{t('keymap.shift', { key: shiftOf })}</small>{/if}
         </div>
         <button class="x" tabindex="-1" title={t('keymap.close')} onclick={() => (app.keymapOpen = false)}>×</button>
@@ -255,13 +255,13 @@
   .key { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 1px; border-radius: 6px; border: 1px solid var(--border); border-bottom-width: 2px; background: var(--card); overflow: hidden; }
   .gap { flex: 1 1 0; min-width: 0; }
   /* 每半格：上面是字符，下面是说明（最多两行） */
-  .half { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; min-height: 3em; padding: 1px 4px 3px; text-align: left; background: var(--cb); color: var(--fg); min-width: 0; }
+  .half { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; min-height: 3.1em; padding: 0 4px 3px; text-align: left; background: var(--cb); color: var(--fg); min-width: 0; }
   .half:hover { filter: brightness(0.96); }
   .half.cur { outline: 2px solid var(--fg); outline-offset: -2px; border-radius: 4px; }
   .half.open { box-shadow: inset 0 0 0 1px var(--bg); }
   .half.dim { opacity: 0.25; }
-  .ch { font-family: var(--mono); font-weight: 700; font-size: 1em; line-height: 1.2; color: var(--c); }
-  .lbl { width: 100%; font-size: 0.7em; line-height: 1.15; color: var(--c); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+  .ch { font-family: var(--mono); font-weight: 700; font-size: 1em; line-height: 1.4; color: var(--c); }
+  .lbl { width: 100%; margin-top: 2px; font-size: 0.7em; line-height: 1.15; color: var(--c); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
   .lbl:lang(en) { overflow-wrap: normal; word-break: normal; }
   /* 窄窗口：只留字母，说明在气泡里看 */
   @container (max-width: 600px) {
